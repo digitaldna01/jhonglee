@@ -9,7 +9,7 @@ CUSTOM lists models registered with fastembed's add_custom_model before
 loading: ONNX files on Hugging Face that fastembed does not ship in its
 catalog (here the int8 build of a multilingual sentence-transformer —
 same 384-d space as the full model, ~60% of the RAM; measured on the
-2 GB Pi budget in docs/rag-design-notes.md).
+2 GB Pi budget in docs/rag-design-notes/retrieval.md).
 """
 from __future__ import annotations
 

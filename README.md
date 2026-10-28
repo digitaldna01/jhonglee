@@ -6,7 +6,7 @@ Raspberry Pi(arm64) 위 Docker Compose로 self-host.
 ```
 fe_src/     React + Vite (+ nginx, /api 프록시)  — 포스트(mdx)가 사이트 콘텐츠이자 RAG 코퍼스의 단일 소스
 be_src/     FastAPI — 콘텐츠 API · RAG 챗(SSE) · 데모 API      → be_src/README.md
-docs/       설계 결정 기록 — backend-architecture.md, rag-design-notes.md
+docs/       설계 결정 기록 — backend-architecture.md, rag-design-notes/
 ```
 
 ## 아키텍처 한눈에
@@ -19,7 +19,7 @@ mdx 포스트 ──(npm run corpus)──▶ corpus.json ──▶ 백엔드 �
 
 - 지식의 원본은 `fe_src/src/posts/*.mdx` + `fe_src/src/content/*.md` 하나뿐. 사이트 페이지·그래프 노드·챗 검색이 모두 여기서 파생
   (+ 빌더가 생성하는 프로젝트 목록 문서 하나 — "뭐 만들었어?"에 전체 목록으로 답하기 위해)
-- 임베딩: fastembed(ONNX) 다국어 MiniLM-L12 **int8**, 384차원 — 한국어 질문 → 영어 문서 cross-lingual 검색. 세부는 `docs/rag-design-notes.md`
+- 임베딩: fastembed(ONNX) 다국어 MiniLM-L12 **int8**, 384차원 — 한국어 질문 → 영어 문서 cross-lingual 검색. 세부는 `docs/rag-design-notes/retrieval.md`
 - 대화는 주소를 갖는다: 첫 답변 뒤 URL이 `/chat/<id>`가 되고, 그 링크로 누구나 읽을 수 있다(이어 말하기는 시작한 브라우저만). 주인은 `/admin`에서 `OWNER_TOKEN`으로 로그인해 전체 대화를 본다
 
 ## 실행
@@ -41,5 +41,5 @@ mdx 포스트 ──(npm run corpus)──▶ corpus.json ──▶ 백엔드 �
 ## 더 읽기
 
 - `docs/backend-architecture.md` — 패키지 구조, 규칙, 상태의 자리, 배포 메모
-- `docs/rag-design-notes.md` — 검색·인덱싱 기법 조사와 채택 결정, 로드맵
+- `docs/rag-design-notes/` — 검색·인덱싱 기법 조사와 채택 결정, 로드맵 (README가 목차, 주제별 파일)
 - `CLAUDE.md` · `.claude/` — Claude Code 작업 규칙, 훅(git 가드, 포스트 검사, lint), 스킬(`/post`, `/release`), 에이전트(`ko-reviewer`)
