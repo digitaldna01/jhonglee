@@ -2,9 +2,23 @@
 
   CORS_ORIGINS        comma-separated; only matters for cross-port local dev
                       (prod is same-origin behind the nginx /api proxy)
-  ANTHROPIC_API_KEY   enables real chat generation; without it the chat API
-                      still works but answers extractively from retrieval only
-  CHAT_MODEL          Anthropic model id for answer generation
+  CHAT_PROVIDER       "anthropic" (default) or "openai" — who writes the answer
+                      (chat/generation/providers.py)
+  ANTHROPIC_API_KEY / OPENAI_API_KEY
+                      the chosen provider's key enables real chat generation;
+                      without it the chat API still works but answers
+                      extractively from retrieval only
+  CHAT_MODEL          model id at that provider; defaults to claude-haiku-4-5
+                      for anthropic, none for openai (set one)
+  CHAT_EFFORT         thinking/reasoning effort ("none" openai only, "low", …),
+                      sent as output_config.effort (anthropic) or
+                      reasoning.effort (openai); unset = the model's default.
+                      Thinking counts against the answer's token cap — keep
+                      it low for chat. Haiku 4.5 rejects any effort
+  REWRITE_PROVIDER / REWRITE_MODEL / REWRITE_EFFORT
+                      the query rewriter (one short English search line per
+                      Korean or follow-up question); each defaults to the
+                      CHAT_* value — the model only when the provider matches
   EMBED_MODEL         embedding model for retrieval (fastembed catalog name or a
                       key of chat/embedding.CUSTOM). The Dockerfile bakes the same
                       default; changing it re-embeds the corpus on next start
@@ -34,8 +48,16 @@ class Settings:
         raw = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:4173")
         self.cors_origins = [o.strip() for o in raw.split(",") if o.strip()]
 
+        self.chat_provider = (os.getenv("CHAT_PROVIDER") or "anthropic").strip().lower()
         self.anthropic_api_key = os.getenv("ANTHROPIC_API_KEY", "")
-        self.chat_model = os.getenv("CHAT_MODEL", "claude-haiku-4-5")
+        self.openai_api_key = os.getenv("OPENAI_API_KEY", "")
+        default_model = "claude-haiku-4-5" if self.chat_provider == "anthropic" else ""
+        self.chat_model = os.getenv("CHAT_MODEL") or default_model  # compose passes "" when unset
+        self.chat_effort = os.getenv("CHAT_EFFORT", "").strip()
+        self.rewrite_provider = (os.getenv("REWRITE_PROVIDER") or self.chat_provider).strip().lower()
+        same = self.rewrite_provider == self.chat_provider
+        self.rewrite_model = os.getenv("REWRITE_MODEL") or (self.chat_model if same else "")
+        self.rewrite_effort = os.getenv("REWRITE_EFFORT", "").strip() or (self.chat_effort if same else "")
         self.embed_model = os.getenv("EMBED_MODEL", "Xenova/paraphrase-multilingual-MiniLM-L12-v2-q8")
         # cross-encoder over the retrieval candidates ("" disables). English-only
         # by design: the query rewrite anglicises Korean questions first.
@@ -44,7 +66,7 @@ class Settings:
         self.database_url = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./data/app.db")
         self.redis_url = os.getenv("REDIS_URL", "")
         self.chat_history_ttl_days = int(os.getenv("CHAT_HISTORY_TTL_DAYS", "7"))
-        self.chat_rate_per_minute = int(os.getenv("CHAT_RATE_PER_MINUTE", "10"))
+        self.chat_rate_per_minute = int(os.getenv("CHAT_RATE_PER_MINUTE", "15"))
         self.chat_rate_per_day = int(os.getenv("CHAT_RATE_PER_DAY", "100"))
         self.chat_rate_global_per_day = int(os.getenv("CHAT_RATE_GLOBAL_PER_DAY", "500"))
         self.owner_token = os.getenv("OWNER_TOKEN", "")

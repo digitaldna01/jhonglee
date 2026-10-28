@@ -27,7 +27,7 @@ import logging
 import re
 from typing import Any
 
-from ..core.config import get_settings
+from .generation import providers
 from .prompts import answer_language
 
 log = logging.getLogger(__name__)
@@ -101,17 +101,10 @@ def needs_rewrite(question: str, history: list[dict]) -> bool:
     return bool(history) and bool(_REFERENCE.search(question))
 
 
-async def _ask(model: str, messages: list[Any]) -> str:  # MessageParam-shaped dicts
-    """One non-streaming model call; split out so tests can stand in for the API."""
-    import anthropic
-
-    client = anthropic.AsyncAnthropic(
-        api_key=get_settings().anthropic_api_key, timeout=TIMEOUT_S, max_retries=1
-    )
-    response = await client.messages.create(
-        model=model, max_tokens=MAX_TOKENS, system=SYSTEM_PROMPT, messages=messages
-    )
-    return "".join(block.text for block in response.content if block.type == "text")
+async def _ask(model: str, messages: list[Any]) -> str:  # {"role", "content"} dicts
+    """One non-streaming call to the rewriter model (REWRITE_*, defaulting to
+    the answerer's); split out so tests can stand in for the API."""
+    return await providers.complete(providers.rewriter(), SYSTEM_PROMPT, messages, MAX_TOKENS, timeout=TIMEOUT_S)
 
 
 async def rewrite(question: str, history: list[dict]) -> str | None:
@@ -123,8 +116,8 @@ async def rewrite(question: str, history: list[dict]) -> str | None:
     not always what the answer talked about — a wrong hint outvoted a right
     conversation (2026-09-05 log #18: hint "Design Study", answer plainly
     Gill Sans, follow-up explained the wrong project 3/3; hintless: 3/3 right)."""
-    settings = get_settings()
-    if not settings.anthropic_api_key:
+    target = providers.rewriter()
+    if not target.available:
         return None
     turns = history[-HISTORY_MESSAGES:]
     convo = "\n".join(f"{t['role']}: {t['content']}" for t in turns)
@@ -133,10 +126,10 @@ async def rewrite(question: str, history: list[dict]) -> str | None:
         + f"Latest message: {question}"
     )
     try:
-        text = (await _ask(settings.chat_model, [{"role": "user", "content": prompt}])).strip()
+        text = (await _ask(target.model, [{"role": "user", "content": prompt}])).strip()
     except Exception as e:  # noqa: BLE001 — retrieval must go on with the original question
         log.warning("query rewrite via %s failed, searching the original: %s: %s",
-                    settings.chat_model, type(e).__name__, str(e)[:200])
+                    target.label, type(e).__name__, str(e)[:200])
         return None
     text = text.strip("\"' \n").splitlines()[0].strip("\"'→ ") if text.strip() else ""
     if text.upper().startswith(NO_RETRIEVAL):

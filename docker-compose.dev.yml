@@ -47,6 +47,13 @@ services:
       - WATCHFILES_FORCE_POLLING=true
       # optional: real chat answers in dev (put it in a local .env)
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CHAT_PROVIDER=${CHAT_PROVIDER:-}
+      - CHAT_MODEL=${CHAT_MODEL:-}
+      - CHAT_EFFORT=${CHAT_EFFORT:-}
+      - REWRITE_PROVIDER=${REWRITE_PROVIDER:-}
+      - REWRITE_MODEL=${REWRITE_MODEL:-}
+      - REWRITE_EFFORT=${REWRITE_EFFORT:-}
       - DATABASE_URL=postgresql+asyncpg://jhonglee:${POSTGRES_PASSWORD:-jhonglee}@db:5432/jhonglee
       - REDIS_URL=redis://redis:6379/0
       - OWNER_TOKEN=${OWNER_TOKEN:-}

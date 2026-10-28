@@ -1,7 +1,7 @@
 # 백엔드 아키텍처 — 뼈대와 원칙
 
 > be_src(FastAPI)의 구조 결정 기록. 기능을 추가하거나 저장소를 붙일 때 이 문서의 규칙을 따른다.
-> 마지막 업데이트: 2026-08-29
+> 마지막 업데이트: 2026-10-28
 
 ## 결정 (2026-08)
 
@@ -15,8 +15,8 @@
 | 정체성      | **익명 visitor 쿠키** (`core/deps.py`), OAuth 없음 | 좋아요 중복 방지·댓글 귀속에 충분. 세부(닉네임 등)는 social 구현 때 결정                           |
 | 챗 히스토리 | **서버 저장** — Redis, TTL 7일 (2026-08-29 구현)     | 클라이언트는 페이지당 `session_id`만 보냄. 옛 클라이언트의 history도 받되 서버 사본이 우선          |
 | 레이트 리밋 | 방문자 쿠키 **+ IP** 이중, 분/일 고정 윈도우 **+ 사이트 전역 일일 상한**(`CHAT_RATE_GLOBAL_PER_DAY`=500) (`core/ratelimit.py`) | Claude 호출은 돈. 전역 상한이 청구서의 하드캡(500 × ≈$0.003 = 하루 $1.5, 월 $45 이상 불가). 마지막에 세어 한 남용자가 남의 예산을 먹기 전에 자기 한도에 걸리게. 429에 `X-RateLimit-Scope`(visitor/ip/global)를 실어 프런트가 문구를 고름. IP는 `CF-Connecting-IP` → XFF → peer 순 |
-| 생성 모델   | **Claude Haiku 4.5** (`CHAT_MODEL`), 제공사 추상화 없음 — 2026-08-29 조사 후 유지 | 채팅 SSE는 첫 토큰 지연이 전부: Haiku 4.5는 추론 없음이 기본이라 설정 없이 TTFT <1s, 2026 경쟁 소형 모델(GPT-5.6 Luna, Gemini 3.5 Flash-Lite)은 기본이 reasoning이라 추론을 꺼야 하고 그 상태 품질 자료가 없음. 답변당 ≈$0.003 → 월 $5 수준이라 가격은 결정 요인 아님. Gemini 무료 티어는 방문자 질문이 학습 데이터로 쓰여 프로덕션 제외. 두 번째 제공사가 필요해지면 `generation/` 패키지로 승격(규칙 6). 키 발급 후 Sonnet 5 판정자로 답변 품질 골든셋 측정 예정 |
-| 검색 융합   | **점수 합** `cos(q) + 0.3·cos(q+앵커 제목) + 0.1·kw`, RRF 아님 — 2026-08-29 | 9문서 코퍼스에선 dense 후보가 곧 전체라 RRF가 평평해져 키워드 리스트 *소속*이 순위를 지배. 코사인 크기를 살리는 점수 합이 골든셋 전 항목에서 우위 (rag-design-notes §2.6). `rrf()`는 대안 융합으로 유지 |
+| 생성 모델   | **Claude Haiku 4.5** (`CHAT_MODEL`) — 2026-08-29 조사 후 유지. **2026-10-28 제공사·역할별 모델 선택 추가**: 답변 `CHAT_PROVIDER/MODEL/EFFORT`, 질문 재작성 `REWRITE_*`(기본은 답변 설정) — `chat/generation/providers.py`, 기본값은 그대로 | 채팅 SSE는 첫 토큰 지연이 전부: Haiku 4.5는 추론 없음이 기본이라 설정 없이 TTFT <1s, 2026 경쟁 소형 모델(GPT-5.6 Luna, Gemini 3.5 Flash-Lite)은 기본이 reasoning이라 추론을 꺼야 하고 그 상태 품질 자료가 없음. 답변당 ≈$0.003 → 월 $5 수준이라 가격은 결정 요인 아님. Gemini 무료 티어는 방문자 질문이 학습 데이터로 쓰여 프로덕션 제외. 두 번째 제공사가 필요해지면 `generation/` 패키지로 승격(규칙 6). 키 발급 후 Sonnet 5 판정자로 답변 품질 골든셋 측정 예정. 2026-10-28: 답변 톤 비교를 위해 OpenAI를 두 번째 제공사로 — 예고대로 `generation/` 패키지로 승격(규칙 6). 답변(스트리밍)과 질문 재작성(1콜)은 역할마다 `Target(provider, model, effort)`를 받아 같은 `providers.stream/complete`를 쓰고 그 위는 제공사를 모른다 — 재작성은 검색 한 줄이라 작은 모델로 충분해 따로 둠. OpenAI는 Responses API, `store: false`(방문자 질문을 OpenAI 쪽에 남기지 않음). 생각/추론 토큰이 답변 상한(`CHAT_MAX_TOKENS`, 2026-10-28 800 → 4000)을 같이 쓰므로 effort는 낮게(`low`, OpenAI는 `none`도). 어느 쪽으로 갈지는 judge_answers 비교 후 |
+| 검색 융합   | **점수 합** `cos(q) + 0.3·cos(q+앵커 제목) + 0.1·kw`, RRF 아님 — 2026-08-29 | 9문서 코퍼스에선 dense 후보가 곧 전체라 RRF가 평평해져 키워드 리스트 *소속*이 순위를 지배. 코사인 크기를 살리는 점수 합이 골든셋 전 항목에서 우위 (rag-design-notes/retrieval.md §2.6). `rrf()`는 대안 융합으로 유지 |
 | 대화 로그   | **Postgres `chat_logs`** append-only                 | 질문·검색 결과(id+score)·답·모델·시간. 골든셋 확장과 사후 검색 품질 판단의 재료. 쓰기 실패해도 답변은 안 깨짐 |
 
 ## 레이아웃
@@ -46,9 +46,10 @@ be_src/app/
     store.py            VectorStore 인터페이스: search(코사인)·keyword_search(tsvector | BM25) — PgVectorStore | MemoryStore(SQLite 폴백); 공용 토크나이저
     ingest.py           corpus.json → 청크 계획(해시) → 바뀐 것만 임베딩·삽입, 사라진 것 삭제. `python -m app.chat.ingest`
     models.py           rag_documents · rag_chunks (vector(384) HNSW + tsv 생성 컬럼 GIN) — corpus.json의 파생 인덱스; chat_sessions · chat_logs
-    rewrite.py          검색용 질문 재작성: 한국어·참조어 있는 후속 → 독립 영어 질문(Haiku 1콜, 검색에만 사용, 실패 시 원문)
-    generation.py       Claude 스트리밍(AsyncAnthropic) + 추출식 폴백 — (event, payload) async 제너레이터
-    prompts.py          시스템 프롬프트(페르소나·해요체·근거 규칙·미기재 처리, docs/rag-design-notes §2.11)·컨텍스트 조립 —
+    rewrite.py          검색용 질문 재작성: 한국어·참조어 있는 후속 → 독립 영어 질문(설정된 모델 1콜 — providers.complete, 검색에만 사용, 실패 시 원문)
+    generation/         패키지(2026-10-28 승격): __init__ generate() — (event, payload) async 제너레이터 + 추출식 폴백 /
+                        providers.py 모델 호출 한 곳: Anthropic(Messages) | OpenAI(Responses), 역할별 Target(answerer · rewriter) — stream·complete
+    prompts.py          시스템 프롬프트(페르소나·해요체·근거 규칙·미기재 처리, docs/rag-design-notes/generation.md §2.11)·컨텍스트 조립 —
                         톤 수정은 여기서, 판정은 scripts/judge_answers.py로
     history.py          모델의 작업 기억: 캐시 키 chat:session:{vid}:{sid}, 마지막 8교환 + last_sources — 캐시 미스면 chat_logs에서 재구성
     chatlog.py          conversation.service.record를 감싼 best-effort 래퍼 (chat_logs의 쓰기는 한 곳)
@@ -156,7 +157,7 @@ POST /api/social/posts/{slug}/likes  GET/POST /api/social/posts/{slug}/comments
     을 붙이면 첫 부팅에서 한 번 실행됨. macOS는 bootfs(FAT)만 마운트 가능, rootfs(ext4)는 못 읽음
   - Postgres `shared_buffers=32MB`·`max_connections=10`, Redis `maxmemory 48mb`
   - backend가 최대 소비자(onnxruntime + 임베딩 모델). fp32 다국어 모델(+560MB)은 불가라 **int8 양자화판(+354MB)** 채택
-    (rag-design-notes §임베딩 모델)
+    (rag-design-notes/retrieval.md §임베딩 모델)
 - 스키마: 컨테이너 entrypoint가 `alembic upgrade head` 실행 → 배포 = 마이그레이션 자동 적용
 - RAG 인덱스: 시작 시 `retrieval.warmup()`이 corpus.json과 `rag_chunks`를 해시로 대조해 바뀐 청크만 임베딩
   (첫 부팅 30청크 2.6s, 이후 0.0s). 임베딩 모델을 바꾸면 해시가 전부 달라져 자동 재임베딩 — 단 차원이
