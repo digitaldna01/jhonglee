@@ -1,14 +1,14 @@
 /* ── Navbar ──────────────────────────────────────────────
    Reference: v2-design-handoff/design/shared/chrome.css
-   Pages whose ground differs from --color-bg override the
-   navbar background via --nav-bg (e.g. WORK sets --ground-2). */
+   Pages whose ground differs from --ground override the
+   navbar background via --nav-bg (e.g. WORK sets --ground-low). */
 
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--nav-bg, var(--color-bg));
-  border-bottom: 1px solid var(--hairline);
+  background: var(--nav-bg, var(--ground));
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-sans);
 }
 .site-nav-bar {
@@ -121,8 +121,8 @@
 /* ---- Theme toggle ------------------------------------------ */
 .theme-toggle {
   appearance: none;
-  border: 1px solid var(--hairline);
-  background: var(--panel);
+  border: 1px solid var(--line);
+  background: var(--plate);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -172,7 +172,7 @@
   list-style: none;
   margin: 0;
   padding: 6px 0;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
 }
 .drawer-link {
   display: flex;

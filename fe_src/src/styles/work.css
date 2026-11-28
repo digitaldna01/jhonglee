@@ -6,13 +6,13 @@
 .proj-page {
   min-height: 100vh;
   /* one step below the site's paper so white figure blocks read as blocks */
-  background: var(--ground-2);
+  background: var(--ground-low);
 }
 /* the navbar must sit on the same ground or a white band appears across the top;
    body too, or overscroll and the strip below the shell show the site's paper
    (visible as an off-colour footer band in light mode) */
-:root.route-work { --nav-bg: var(--ground-2); }
-:root.route-work body { background: var(--ground-2); }
+:root.route-work { --nav-bg: var(--ground-low); }
+:root.route-work body { background: var(--ground-low); }
 .proj-container {
   max-width: 1280px;
   margin: 0 auto;
@@ -25,7 +25,7 @@
 .proj-header {
   position: relative;
   padding: 48px 0 40px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
 @media (min-width: 768px)  { .proj-header { padding: 80px 0 56px; } }
 @media (min-width: 1280px) { .proj-header { padding: 112px 0 72px; } }
@@ -108,10 +108,10 @@
   z-index: 40;
   padding: 12px 0;
   /* the page ground at 92% — same token as the page and the navbar, both themes */
-  background: color-mix(in srgb, var(--ground-2) 92%, transparent);
+  background: color-mix(in srgb, var(--ground-low) 92%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
 @media (min-width: 768px) {
   .proj-toolbar { padding: 16px 0; }
@@ -250,7 +250,7 @@
 }
 .proj-view-toggle {
   display: inline-flex;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--line);
 }
 .proj-view-btn {
   display: flex;
@@ -265,9 +265,9 @@
   font-family: inherit;
   transition: color var(--dur-base), background var(--dur-base);
 }
-.proj-view-btn + .proj-view-btn { border-left: 1px solid var(--hairline); }
+.proj-view-btn + .proj-view-btn { border-left: 1px solid var(--line); }
 .proj-view-btn:hover  { color: var(--fg-1); }
-.proj-view-btn.is-active { color: var(--fg-1); background: var(--color-bg-alt); }
+.proj-view-btn.is-active { color: var(--fg-1); background: var(--plate); }
 .proj-view-btn svg { display: block; }
 
 /* ── Results area ───────────────────────────────────────── */

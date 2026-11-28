@@ -275,7 +275,7 @@ export default function KMeansDemo() {
       readout={
         <>
           cost{" "}
-          <span className={cost != null ? "font-semibold text-secondary" : ""}>
+          <span className={cost != null ? "font-semibold text-accent" : ""}>
             {cost != null ? cost.toFixed(1) : "—"}
           </span>
         </>
@@ -337,7 +337,7 @@ export default function KMeansDemo() {
       </div>
 
       {/* footer */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         <Button
           variant="outline"
           onClick={handleStep}

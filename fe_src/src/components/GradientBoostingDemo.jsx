@@ -272,7 +272,7 @@ export default function GradientBoostingDemo() {
       readout={
         <>
           mse{" "}
-          <span className={mse != null ? "font-semibold text-secondary" : ""}>
+          <span className={mse != null ? "font-semibold text-accent" : ""}>
             {mse != null ? mse.toFixed(3) : "—"}
           </span>
         </>
@@ -306,7 +306,7 @@ export default function GradientBoostingDemo() {
       </div>
 
       {/* footer */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         <Button
           variant="outline"
           onClick={() => addTrees(1)}

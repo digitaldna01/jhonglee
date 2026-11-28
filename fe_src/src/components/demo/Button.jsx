@@ -8,10 +8,10 @@ const BASE =
   "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
 const VARIANTS = {
-  fill: "bg-secondary text-[var(--accent-fill-fg)] hover:bg-secondary-dark",
-  outline: "border border-secondary text-secondary hover:bg-secondary hover:text-[var(--accent-fill-fg)]",
-  quiet: "border border-[var(--hairline)] text-[var(--fg-2)] hover:border-secondary hover:text-secondary",
-  ghost: "text-[var(--fg-2)] hover:bg-[var(--line-soft)] hover:text-secondary",
+  fill: "bg-accent-fill text-[var(--accent-fill-fg)] hover:bg-accent-fill-hover",
+  outline: "border border-accent text-accent hover:border-accent-fill hover:bg-accent-fill hover:text-[var(--accent-fill-fg)]",
+  quiet: "border border-[var(--line)] text-[var(--fg-2)] hover:border-accent hover:text-accent",
+  ghost: "text-[var(--fg-2)] hover:bg-[var(--line-soft)] hover:text-accent",
 };
 
 export default function Button({ variant = "outline", type = "button", ...props }) {

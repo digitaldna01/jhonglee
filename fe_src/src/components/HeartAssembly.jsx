@@ -74,7 +74,7 @@ function disposeScene(scene) {
 
 function AssemblyControls({ status, playing, stage, onToggle, onScrub }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-[var(--hairline)] px-4 py-3">
+    <div className="flex flex-wrap items-center gap-3 border-t border-[var(--line)] px-4 py-3">
       <Button
         variant="fill"
         onClick={onToggle}
@@ -247,7 +247,7 @@ export default function HeartAssembly() {
       title="cogs and gears · the heart"
       readout={
         <>
-          verse <span className="font-semibold text-secondary">{stage}</span>/{STAGES}
+          verse <span className="font-semibold text-accent">{stage}</span>/{STAGES}
         </>
       }
     >

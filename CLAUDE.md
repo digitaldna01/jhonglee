@@ -55,8 +55,9 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 
 ## 프론트 / 디자인
 
-- **강조색은 잉크 블루 하나.** 토큰은 `fe_src/src/index.css`(`--accent`, `--accent-2`, `--accent-fill*`, `--ground-2`, `--mat`).
-  두 번째 색조를 들이지 않는다. 얇은 것은 `--accent`, 채운 컨트롤은 `--accent-fill`. 원칙: 페이지는 비우고 이미지만 채도를 가진다.
+- **강조색은 잉크 블루 하나.** 토큰은 `fe_src/src/index.css`(`--accent`, `--accent-hover`, `--accent-fill*`, `--ground-low`, `--mat`).
+  두 번째 색조를 들이지 않는다. 얇은 것은 `--accent`, 채운 컨트롤은 `--accent-fill`(Tailwind `text-accent`·`border-accent` / `bg-accent-fill`,
+  `text-accent-fill`은 없다). 원칙: 페이지는 비우고 이미지만 채도를 가진다.
   오류·실패도 빨강 없이 `--fg-2` 글씨 + `role="alert"`, 차트의 두 계열은 색이 아니라 선 모양으로 가른다(2026-11-29).
   데모 캔버스 안의 데이터 색(군집 팔레트 등)은 작업물이라 예외.
 - 모바일 레이아웃 확인은 `screenshot.mjs --width 390`(Playwright 터치 기기 에뮬레이션 — `(hover: none)`도 폰처럼 맞는다).

@@ -26,8 +26,8 @@
 /* …except while the mobile drawer is open: bar + drawer become one opaque
    sheet, or CV / WORK print straight over the hero text */
 :root.route-landing .site-nav.open {
-  background: var(--color-bg);
-  border-bottom-color: var(--hairline);
+  background: var(--ground);
+  border-bottom-color: var(--line);
   box-shadow: 0 12px 28px -16px rgba(var(--scrim), 0.35); /* reads as a sheet above the map */
 }
 
@@ -77,7 +77,7 @@
   transition: opacity 0.35s var(--ease-out);
 }
 .corner a { text-decoration: none; color: inherit; transition: color 0.2s var(--ease-out); }
-.corner a:hover { color: var(--accent-2); }
+.corner a:hover { color: var(--accent-hover); }
 @media (max-width: 720px) { .corner { display: none; } }
 
 /* ---- Vertical composition ----------------------------------
@@ -138,7 +138,7 @@
   all: unset;                /* first — it would reset everything below */
   pointer-events: auto;
   cursor: pointer;
-  color: var(--accent-2);
+  color: var(--accent-hover);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -173,7 +173,7 @@
   z-index: 15;
   display: none;
   flex-direction: column;
-  background: var(--color-bg);
+  background: var(--ground);
 }
 .landing.is-chat .chat { display: flex; }
 .landing.is-chat .dock { top: auto; bottom: 20px; } /* joins the conversation at its foot */
@@ -238,14 +238,14 @@
 .msg.bot .body p:last-child { margin-bottom: 0; }
 .msg.bot .body .dim { color: var(--fg-3); }
 .msg.bot .body .icite {
-  color: var(--accent-2);
+  color: var(--accent-hover);
   font-weight: 500;
   cursor: pointer;
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s;
 }
 .msg.bot .body .icite:hover,
-.msg.bot .body .icite.active { border-color: var(--accent-2); }
+.msg.bot .body .icite.active { border-color: var(--accent-hover); }
 
 .caret {
   display: inline-block;
@@ -275,7 +275,7 @@
 .msg.bot .meta .dotsep { color: var(--fg-4); }
 /* a cited title is a link to that post — and, on hover, lights its node */
 .cite {
-  color: var(--accent-2);
+  color: var(--accent-hover);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -290,8 +290,8 @@
 .seeds { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
 .seeds.gone { display: none; }
 .seed {
-  background: var(--panel);
-  border: 1px solid var(--hairline);
+  background: var(--plate);
+  border: 1px solid var(--line);
   color: var(--fg-2);
   border-radius: 999px;
   padding: 6px 13px;
@@ -310,7 +310,7 @@
   align-items: center;
   gap: 8px;
   background: var(--field);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 7px 8px 7px 14px;
   box-shadow: var(--shadow);
@@ -318,7 +318,7 @@
 }
 .composer:focus-within {
   border-color: var(--accent-fill);
-  box-shadow: var(--shadow), 0 0 0 3px var(--accent-fill-bg);
+  box-shadow: var(--shadow), 0 0 0 3px var(--accent-fill-halo);
 }
 .composer input:focus-visible { outline: none; }
 /* someone else's conversation (or none): the composer's box, a sentence instead */
@@ -330,7 +330,7 @@
   letter-spacing: 0.04em;
   color: var(--fg-3);
 }
-.composer.is-readonly a { color: var(--accent-2); text-decoration: none; white-space: nowrap; }
+.composer.is-readonly a { color: var(--accent-hover); text-decoration: none; white-space: nowrap; }
 .composer.is-readonly a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .thread-note {
   margin: 0 0 26px;
@@ -367,7 +367,7 @@
   place-items: center;
   transition: background 0.2s var(--ease-out), opacity 0.2s;
 }
-.composer .send:hover { background: var(--accent-fill-2); }
+.composer .send:hover { background: var(--accent-fill-hover); }
 .composer .send:disabled { opacity: 0.4; cursor: default; }
 .composer .send:focus-visible { outline-offset: 3px; }
 .composer .send svg { width: 15px; height: 15px; }

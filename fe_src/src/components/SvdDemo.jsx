@@ -171,8 +171,8 @@ export default function SvdDemo() {
               onClick={() => setK(p)}
               className={`rounded-full border px-2.5 py-0.5 font-mono text-xs tabular-nums transition-colors disabled:opacity-40 ${
                 p === k
-                  ? "border-secondary text-secondary"
-                  : "border-[var(--hairline)] bg-[var(--panel)] text-[var(--fg-2)] hover:border-secondary hover:text-secondary"
+                  ? "border-accent text-accent"
+                  : "border-[var(--line)] bg-[var(--plate)] text-[var(--fg-2)] hover:border-accent hover:text-accent"
               }`}
             >
               {p}
@@ -192,7 +192,7 @@ export default function SvdDemo() {
       </div>
 
       {/* spectrum + numbers */}
-      <div className="border-t border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-3">
+      <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         {spectrum && (
           <svg viewBox={`0 0 ${K} 40`} preserveAspectRatio="none" className="block h-10 w-full" aria-label="Singular values, log scale">
             {spectrum.map((v, r) => (

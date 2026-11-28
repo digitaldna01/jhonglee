@@ -12,40 +12,40 @@
 .admin-field input {
   font: inherit;
   padding: 10px 12px;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--mat);
   color: var(--fg-1);
 }
-.admin-field input:focus-visible { outline: none; border-color: var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-fill-bg); }
+.admin-field input:focus-visible { outline: none; border-color: var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-fill-halo); }
 .admin-error { margin: 0 0 14px; color: var(--fg-2); font-size: 14px; }
 .admin-btn {
   font: inherit;
   font-size: 14px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: var(--panel);
+  border: 1px solid var(--line);
+  background: var(--plate);
   color: var(--fg-1);
   cursor: pointer;
 }
 .admin-btn:hover { border-color: var(--fg-3); }
 .admin-btn:disabled { opacity: 0.4; cursor: default; }
-.admin-link { all: unset; cursor: pointer; color: var(--accent-2); }
+.admin-link { all: unset; cursor: pointer; color: var(--accent-hover); }
 .admin-link:hover { text-decoration: underline; }
 
-.admin-list { list-style: none; margin: 0 auto 24px; padding: 0; max-width: 34em; border-top: 1px solid var(--hairline); }
+.admin-list { list-style: none; margin: 0 auto 24px; padding: 0; max-width: 34em; border-top: 1px solid var(--line); }
 .admin-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
   color: var(--fg-1);
   text-decoration: none;
 }
-.admin-row:hover .admin-title { color: var(--accent-2); }
+.admin-row:hover .admin-title { color: var(--accent-hover); }
 .admin-title { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-title em { color: var(--fg-3); font-style: normal; }
 .admin-meta {

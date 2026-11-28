@@ -148,8 +148,8 @@ export default function SvdFeaturesDemo() {
               onClick={() => setK(p)}
               className={`rounded-full border px-2.5 py-0.5 font-mono text-xs tabular-nums transition-colors disabled:opacity-40 ${
                 p === k
-                  ? "border-secondary text-secondary"
-                  : "border-[var(--hairline)] bg-[var(--panel)] text-[var(--fg-2)] hover:border-secondary hover:text-secondary"
+                  ? "border-accent text-accent"
+                  : "border-[var(--line)] bg-[var(--plate)] text-[var(--fg-2)] hover:border-accent hover:text-accent"
               }`}
             >
               {p}
@@ -169,7 +169,7 @@ export default function SvdFeaturesDemo() {
       </div>
 
       {/* the curve */}
-      <div className="border-t border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-3">
+      <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         {data && <Curve sweep={data.meta.sweep} k={k} showWrong={showWrong} />}
         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-3)]">
           <span>test accuracy vs axes kept, log scale</span>
@@ -197,7 +197,7 @@ export default function SvdFeaturesDemo() {
 
       {/* the axes */}
       {axes && (
-        <div className="border-t border-[var(--hairline)] px-4 py-3">
+        <div className="border-t border-[var(--line)] px-4 py-3">
           <div className="grid grid-cols-8 gap-1.5">
             {axes.map((px, i) => (
               <Tile key={i} pixels={px} offset={0} side={side} title={`axis ${i + 1}`} />

@@ -21,7 +21,7 @@ export default function Sparkline({ values, index }) {
   return (
     <svg width={w} height={h} aria-hidden="true">
       {index != null && (
-        <path d={path(values.length - 1)} fill="none" stroke="var(--hairline)" strokeWidth="1.5" />
+        <path d={path(values.length - 1)} fill="none" stroke="var(--line)" strokeWidth="1.5" />
       )}
       <path d={path(at)} fill="none" style={{ stroke: "var(--accent)" }} strokeWidth="1.5" />
       <circle cx={x(at)} cy={y(values[at])} r="2.5" style={{ fill: "var(--accent)" }} />
