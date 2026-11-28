@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { pad2, fmtDate } from "../utils/format";
+import { pad2 } from "../utils/format";
+import PostCard, { PostRow } from "../components/PostCard";
 import { ALL_POSTS as blogData } from "../posts";
 import "../styles/work.css";
 
@@ -178,130 +178,7 @@ function Toolbar({ filter, sort, view, counts, onFilter, onSort, onView }) {
   );
 }
 
-function PostCard({ post, index, onPick }) {
-  const isFeatured = index === 0;
-  const cls =
-    `proj-card is-${post.subcategory ?? "blog"} is-${post.medium ?? "figure"}` +
-    `${post.thumbnail ? "" : " is-noimage"}${isFeatured ? " is-featured" : ""}`;
-  const cleanKeywords = post.keywords?.filter((k) => k.trim()) ?? [];
-
-  return (
-    <article
-      className={cls}
-      onClick={() => onPick(post.slug)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onPick(post.slug)}
-    >
-      <div className="proj-card-body">
-        <div className="proj-card-thumb">
-          {post.thumbnail && (
-            <img
-              className="proj-card-thumb-img"
-              src={post.thumbnail}
-              alt={post.title}
-            />
-          )}
-          <span className="proj-card-index">— {pad2(index + 1)}</span>
-          <span className="proj-card-hemi">
-            <span className="proj-card-hemi-dot" />
-            {post.category}
-          </span>
-          <div className="proj-card-overlay">
-            <span className="proj-card-cta">
-              Read Post
-              <svg
-                className="proj-card-cta-arrow"
-                width="24"
-                height="8"
-                viewBox="0 0 24 8"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M0 4h20M16 1l4 3-4 3"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </div>
-        </div>
-        <div className="proj-card-meta-block">
-          <p className="proj-card-meta">
-            {fmtDate(post.date)}
-            <span className="proj-card-meta-divider" />
-            {post.category}
-          </p>
-          <h2 className="proj-card-title">{post.title}</h2>
-          {post.excerpt && <p className="proj-card-excerpt">{post.excerpt}</p>}
-          {cleanKeywords.length > 0 && (
-            <div className="proj-card-keywords">
-              {cleanKeywords.map((kw, i) => (
-                <span key={i} className="proj-card-keyword">
-                  {kw}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function PostRow({ post, index, onPick }) {
-  const cls =
-    `proj-row is-${post.subcategory ?? "blog"} is-${post.medium ?? "figure"}` +
-    `${post.thumbnail ? "" : " is-noimage"}`;
-  const cleanKeywords = post.keywords?.filter((k) => k.trim()) ?? [];
-
-  return (
-    <div
-      className={cls}
-      onClick={() => onPick(post.slug)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onPick(post.slug)}
-    >
-      <span className="proj-row-index">— {pad2(index + 1)}</span>
-      <div className="proj-row-thumb">
-        {post.thumbnail && <img src={post.thumbnail} alt={post.title} />}
-      </div>
-      <div className="proj-row-titlebox">
-        <p className="proj-row-title">{post.title}</p>
-        {post.excerpt && <p className="proj-row-sub">{post.excerpt}</p>}
-      </div>
-      <div className="proj-row-keywords">
-        {cleanKeywords.slice(0, 2).join(" · ")}
-      </div>
-      <div className="proj-row-date">{fmtDate(post.date)}</div>
-      <div className="proj-row-arrow">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
-          <line
-            x1="0"
-            y1="6"
-            x2="18"
-            y2="6"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M13 1l5 5-5 5"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 export default function Work() {
-  const navigate = useNavigate();
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState("newest");
   const [view, setView] = useState("grid");
@@ -336,8 +213,6 @@ export default function Work() {
     return list;
   }, [filter, sort]);
 
-  const onPick = (slug) => navigate(`/posts/${slug}`);
-
   return (
     <div className="proj-page">
       <Header counts={counts} />
@@ -360,13 +235,13 @@ export default function Work() {
           ) : view === "grid" ? (
             <div className="proj-grid">
               {filtered.map((post, i) => (
-                <PostCard key={post.slug} post={post} index={i} onPick={onPick} />
+                <PostCard key={post.slug} post={post} number={i + 1} featured={i === 0} />
               ))}
             </div>
           ) : (
             <div className="proj-list">
               {filtered.map((post, i) => (
-                <PostRow key={post.slug} post={post} index={i} onPick={onPick} />
+                <PostRow key={post.slug} post={post} number={i + 1} />
               ))}
             </div>
           )}
