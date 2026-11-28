@@ -215,7 +215,11 @@ export default function SvdDemo() {
               <span className="text-[var(--fg-2)]">energy {(stats.energy * 100).toFixed(2)}%</span>
             </>
           )}
-          {error && <span className="text-[#c0392b]">{error}</span>}
+          {error && (
+            <span role="alert" className="text-[var(--fg-2)]">
+              {error}
+            </span>
+          )}
           {!data && !error && <span>loading…</span>}
         </div>
       </div>

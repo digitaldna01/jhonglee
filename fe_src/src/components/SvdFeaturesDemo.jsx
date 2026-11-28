@@ -178,12 +178,19 @@ export default function SvdFeaturesDemo() {
               <span className="text-[var(--fg-2)]">rank {k}: accuracy ≈ {(at.acc * 100).toFixed(1)}%</span>
               <span className="text-[var(--fg-2)]">training ≈ {fmtTime(at.time)}</span>
               {showWrong && at.wrong != null && (
-                <span className="text-[#c0392b]">first attempt ≈ {(at.wrong * 100).toFixed(1)}%</span>
+                <span className="inline-flex items-baseline gap-1.5 text-[var(--fg-2)]">
+                  <DashKey />
+                  first attempt ≈ {(at.wrong * 100).toFixed(1)}%
+                </span>
               )}
               {raw && <span>all 784: {(raw.acc * 100).toFixed(1)}% · {fmtTime(raw.time)}</span>}
             </>
           )}
-          {error && <span className="text-[#c0392b]">{error}</span>}
+          {error && (
+            <span role="alert" className="text-[var(--fg-2)]">
+              {error}
+            </span>
+          )}
           {!data && !error && <span>loading…</span>}
         </div>
       </div>
@@ -258,6 +265,17 @@ function useCanvas(pixels, offset, side) {
   return setEl;
 }
 
+/* The legend key for the first-attempt curve: the same dash, in the text's
+   colour. The two curves differ by stroke (solid accent vs dashed grey), not by
+   a second hue. */
+function DashKey() {
+  return (
+    <svg width="14" height="6" aria-hidden="true" className="self-center">
+      <line x1="0" x2="14" y1="3" y2="3" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
+    </svg>
+  );
+}
+
 function Curve({ sweep, k, showWrong }) {
   const W = 400, H = 90, padL = 6, padR = 6, padT = 6, padB = 6;
   const kmin = 1, kmax = sweep[sweep.length - 1].k;
@@ -276,10 +294,10 @@ function Curve({ sweep, k, showWrong }) {
         </g>
       ))}
       {showWrong && (
-        <polyline points={pts("wrong_acc")} fill="none" stroke="#c0392b" strokeWidth="1.5" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+        <polyline points={pts("wrong_acc")} fill="none" stroke="var(--fg-2)" strokeWidth="1.5" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
       )}
       <polyline points={pts("acc")} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-      <line x1={x(k)} x2={x(k)} y1={padT} y2={H - padB} stroke="var(--fg-2)" strokeWidth="1" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      <line x1={x(k)} x2={x(k)} y1={padT} y2={H - padB} stroke="var(--fg-3)" strokeWidth="1" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

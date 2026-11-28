@@ -129,7 +129,9 @@ export default function LsaDemo() {
       {/* results */}
       <div className="border-t border-[var(--hairline)] px-4 py-3">
         {error ? (
-          <p className="py-4 text-center font-mono text-xs text-[#c0392b]">{error}</p>
+          <p role="alert" className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
+            {error}
+          </p>
         ) : !data ? (
           <p className="py-4 text-center font-mono text-xs text-[var(--fg-3)]">
             search 18,846 newsgroup posts by meaning — 100 numbers per document

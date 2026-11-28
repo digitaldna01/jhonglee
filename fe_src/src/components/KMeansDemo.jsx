@@ -255,10 +255,8 @@ export default function KMeansDemo() {
   const cost = cur ? cur.inertia : null;
 
   let status;
-  let statusTone = "text-[var(--fg-2)]";
   if (error) {
     status = error;
-    statusTone = "text-[#c0392b]";
   } else if (busy) {
     status = "running…";
   } else if (total === 0) {
@@ -365,7 +363,14 @@ export default function KMeansDemo() {
           {total > 1 && stepIndex >= 0 && (
             <Sparkline values={steps.map((s) => s.inertia)} index={stepIndex} />
           )}
-          <span className={`font-mono text-[11px] tabular-nums ${statusTone}`}>{status}</span>
+          {/* a new element when an error appears, so screen readers announce it */}
+          <span
+            key={error ? "error" : "status"}
+            role={error ? "alert" : undefined}
+            className="font-mono text-[11px] tabular-nums text-[var(--fg-2)]"
+          >
+            {status}
+          </span>
         </div>
       </div>
     </Frame>
