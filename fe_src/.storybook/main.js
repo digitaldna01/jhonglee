@@ -12,5 +12,8 @@ export default {
   addons: ['@storybook/addon-docs'],
   // images referenced by absolute path (/images/…, favicons) resolve as on the site
   staticDirs: ['../public'],
-  core: { disableTelemetry: true },
+  // a design-system catalogue, not a getting-started workspace: no onboarding
+  // checklist in the sidebar or menu, no release notices
+  core: { disableTelemetry: true, disableWhatsNewNotifications: true },
+  features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
 };

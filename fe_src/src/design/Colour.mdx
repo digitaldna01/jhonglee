@@ -1,0 +1,89 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from './blocks/Palette';
+
+<Meta title="Foundations/Colour" />
+
+# Colour
+
+One accent: **ink blue**, an ultramarine — the pigment blue that leans violet, not the cyan "link blue"
+of developer tools. Its Korean anchor is 쪽빛, indigo from the dye plant.
+
+Everything else is drained toward it. The grounds and greys carry the accent's hue at almost no chroma, so
+light is a cool paper and dark is ink-navy, one family. On any page the work — photographs, renders, demos —
+is the only saturated thing.
+
+Every value below is read from `src/index.css` when this page opens, and each contrast ratio is computed from
+those values (WCAG 2), so nothing here can drift from what the site ships. Light and dark sit side by side
+whatever the toolbar says.
+
+## Accent
+
+The rule is about **size**. Thin things — a link, a 1px underline, the one hot node on the map, a focus
+ring — use `--accent`. Large things — a filled button, a control that lights its whole border — use
+`--accent-fill`. In dark mode the mark blue is too light to hold white text, which is why the fill is a
+separate, deeper token there. One control never mixes the two: the chat composer lights its border with the
+fill, and its Send button is the fill.
+
+In Tailwind the names carry the rule: `text-accent` and `border-accent` for marks, `bg-accent-fill` for fields
+(and `hover:bg-accent-fill-hover`); there is no `text-accent-fill`. All follow the theme.
+
+<TokenTable
+  rows={[
+    { token: '--accent', kind: 'text', role: 'marks: links, underlines, the hot node, focus rings' },
+    { token: '--accent-hover', kind: 'text', role: 'hover / pressed mark — deeper in light, lighter in dark' },
+    { token: '--accent-fill', kind: 'fill', text: '--accent-fill-fg', role: 'fields: filled buttons, large controls that light up' },
+    { token: '--accent-fill-hover', kind: 'fill', text: '--accent-fill-fg', role: 'hover of a fill' },
+    { token: '--accent-tint', kind: 'tint', role: 'chip tint, selection' },
+    { token: '--accent-fill-halo', kind: 'tint', role: 'halo of a large control (composer focus)' },
+  ]}
+/>
+
+`--accent-rgb` holds the same blue as bare numbers for `rgba()` tints.
+
+## Grounds
+
+The light page is a cool paper, never pure white; white is kept for the plates that sit on it. The dark page
+is ink-navy rather than black — pure black made the map's labels vanish and the page feel like a void.
+
+<TokenTable
+  rows={[
+    { token: '--ground', kind: 'ground', role: 'the page' },
+    { token: '--ground-low', kind: 'ground', role: 'one step below the page — WORK, so its white plates read as blocks' },
+    { token: '--plate', kind: 'ground', role: 'white plates: bars inside a card (demo headers, code) and small raised controls (the composer, chips, inputs)' },
+    { token: '--mat', kind: 'ground', role: 'what work hangs on: demo frames, dark-mode WORK thumbnails' },
+  ]}
+/>
+
+## Text
+
+Four greys, each a step further from the page. The line that matters is between `--fg-2` and `--fg-3`:
+**small text that carries information uses `--fg-2`**. `--fg-3` is for decoration — labels that repeat what
+is already visible, captions on a picture's frame — and `--fg-4` only divides (the `·` between items, the
+`/` before a count).
+
+<TokenTable
+  rows={[
+    { token: '--fg-1', kind: 'text', role: 'headings, emphasis, the text a control acts on' },
+    { token: '--fg-2', kind: 'text', role: 'body, and any small text that carries information' },
+    { token: '--fg-3', kind: 'text', role: 'decoration only' },
+    { token: '--fg-4', kind: 'text', role: 'separators' },
+  ]}
+/>
+
+## Lines
+
+<TokenTable
+  rows={[
+    { token: '--line', kind: 'line', role: 'borders and dividers' },
+    { token: '--line-soft', kind: 'line', role: 'hover fills, the faintest rules' },
+  ]}
+/>
+
+## No second hue
+
+Blue carries no destructive meaning, so the accent may fill a button. Errors and "wrong" carry no colour
+either (2026-11-29): an error is `--fg-2` text with `role="alert"`, and when a chart has to set a wrong
+series against a right one, the two differ by stroke — solid accent against a dashed grey — not by hue.
+
+The one place saturated colour is free is inside the work: a demo's canvas paints its own light plot area,
+like a printed figure, and the data on it (k-means clusters, boosting residuals) may use any palette.

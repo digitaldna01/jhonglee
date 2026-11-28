@@ -1,5 +1,6 @@
 import { MemoryRouter } from 'react-router-dom';
 import '../src/index.css';
+import ThemedDocs from './ThemedDocs';
 
 /* Theme works as on the site: data-theme on <html> switches every token in
    src/index.css. The toolbar sets it; the canvas background is the site's own
@@ -35,6 +36,7 @@ export default {
   initialGlobals: { theme: 'light' },
   decorators: [withTheme, withRouter],
   parameters: {
+    docs: { container: ThemedDocs },
     backgrounds: { disable: true },
     viewport: {
       // the two widths every layout is checked at (CLAUDE.md: phones at 390)
