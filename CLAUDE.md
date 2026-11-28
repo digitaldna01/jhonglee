@@ -17,6 +17,7 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 | 개발 스택 (보통 이미 떠 있음) | `docker compose -f docker-compose.dev.yml up --build` → http://localhost:5173 (백엔드 :8000) |
 | 백엔드 테스트 | `cd be_src && .venv/bin/python -m pytest -q` — 약 2분 30초 (임베딩 모델 로드). 관련 파일만 돌리려면 `tests/test_<x>.py` |
 | 프론트 lint | `cd fe_src && npm run lint` — 깨끗한 상태가 기준 |
+| Storybook | `cd fe_src && npm run storybook` → :6006 (호스트에서. dev 컨테이너 밖). 정적 빌드는 `npm run build-storybook` |
 | 코퍼스 재생성 | `cd fe_src && npm run corpus` — 포스트를 고친 뒤. 결과물 두 개는 gitignore, CI가 배포 때 다시 만든다 |
 | 검색 회귀 확인 | `cd be_src && PYTHONPATH=. .venv/bin/python scripts/eval_retrieval.py --rerank` (골든셋) |
 | 스크린샷 | `node fe_src/scripts/screenshot.mjs <url> <out.png> [--width N --click SEL --eval EXPR --scroll --desktop]` |

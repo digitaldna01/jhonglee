@@ -18,6 +18,10 @@ export default defineConfig({
   plugins: [
     react(),
     mdx({
+      // Posts are the only MDX this pipeline owns. Storybook's docs pages
+      // (src/design/*.mdx) are compiled by @storybook/addon-docs instead;
+      // without this scope both plugins would compile them and collide.
+      include: /\/src\/posts\/[^/]+\.mdx$/,
       // YAML frontmatter is the single source of post metadata; it is
       // exported as `metadata` so pages keep their existing contract,
       // and the corpus build script reads the same YAML for the RAG side.

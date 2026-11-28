@@ -29,6 +29,7 @@ mdx 포스트 ──(npm run corpus)──▶ corpus.json ──▶ 백엔드 �
 | 개발 (핫 리로드) | `docker compose -f docker-compose.dev.yml up --build` | http://localhost:5173 |
 | 프로덕션 동형 (nginx) | `docker compose -f docker-compose.local.yml up --build` | http://localhost:8080 |
 | Pi (CI가 실행) | `docker compose up -d` — `main` 푸시 → GHCR 빌드 → self-hosted runner | https://jhonglee.com |
+| 디자인 시스템 (Storybook, 호스트에서) | `cd fe_src && npm run storybook` — 토큰·규칙은 `src/design/*.mdx`, 컴포넌트는 옆의 `*.stories.jsx` | http://localhost:6006 |
 
 - 로컬 시크릿은 compose 파일 옆 `.env` (`.env.example` 참고). **프로덕션은 GitHub Actions Secrets**
   (`ANTHROPIC_API_KEY`, `POSTGRES_PASSWORD`) — 배포 워크플로가 Pi에서 `.env`를 생성. 키가 없으면 챗은 검색 결과만으로 답함

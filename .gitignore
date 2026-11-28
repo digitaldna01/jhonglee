@@ -23,6 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .vite/
+storybook-static/
+debug-storybook.log
 
 # Claude — .claude/ (settings, hooks, skills, agents) and CLAUDE.md are shared;
 # personal overrides and the private-context file stay local

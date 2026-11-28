@@ -5,9 +5,9 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist', '.vite'] },  // .vite/deps: the dev container's pre-bundle cache
+  { ignores: ['dist', '.vite', 'storybook-static'] },  // .vite/deps: the dev container's pre-bundle cache
   // build tooling runs in Node, not the browser
-  { files: ['vite.config.js', 'scripts/**'], languageOptions: { globals: globals.node } },
+  { files: ['vite.config.js', 'scripts/**', '.storybook/main.js'], languageOptions: { globals: globals.node } },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
