@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Button, Frame } from "./demo";
 
 // Interactive LSA search demo — a search box over 20 Newsgroups, embedded in
 // the post. Talks to the be_src backend at /api/lsa/search (Vite proxies
@@ -71,16 +72,10 @@ export default function LsaDemo() {
   const results = data?.results ?? [];
 
   return (
-    <div className="not-prose my-7 w-full overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--mat)] shadow-[var(--shadow-card)]">
-      {/* header */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-2.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--fg-2)]">
-          lsa search · 20 newsgroups
-        </span>
-        <span className="font-mono text-xs tabular-nums text-[var(--fg-3)]">
-          {data ? `${data.n_documents.toLocaleString()} docs` : "18,846 docs"} · 100 dims
-        </span>
-      </div>
+    <Frame
+      title="lsa search · 20 newsgroups"
+      readout={<>{data ? `${data.n_documents.toLocaleString()} docs` : "18,846 docs"} · 100 dims</>}
+    >
 
       {/* search row */}
       <div className="flex flex-col gap-2.5 px-4 pb-3 pt-3">
@@ -100,13 +95,9 @@ export default function LsaDemo() {
             maxLength={300}
             className="min-w-0 flex-1 rounded-md border border-[var(--hairline)] bg-[var(--panel)] px-3 py-1.5 text-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-3)] focus:border-secondary"
           />
-          <button
-            type="submit"
-            disabled={busy || !query.trim()}
-            className="inline-flex items-center gap-1 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-[var(--accent-fill-fg)] transition-colors hover:bg-secondary-dark disabled:cursor-not-allowed disabled:opacity-40"
-          >
+          <Button variant="fill" type="submit" disabled={busy || !query.trim()}>
             {busy ? "…" : "Search"}
-          </button>
+          </Button>
           {(query || data || error) && (
             <button
               type="button"
@@ -197,6 +188,6 @@ export default function LsaDemo() {
           )}
         </div>
       )}
-    </div>
+    </Frame>
   );
 }

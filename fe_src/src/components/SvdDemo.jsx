@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Frame } from "./demo";
 
 // Interactive SVD image-compression demo — a rank slider over one photograph.
 // Nothing is computed on a server: scripts/build_svd_demo.py factorised the
@@ -118,16 +119,11 @@ export default function SvdDemo() {
   const h = data?.meta.h ?? 288;
 
   return (
-    <div className="not-prose wide my-7 w-full overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--mat)] shadow-[var(--shadow-card)]">
-      {/* header */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-2.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--fg-2)]">
-          svd compression · one photograph
-        </span>
-        <span className="font-mono text-xs tabular-nums text-[var(--fg-3)]">
-          {w}×{h} · rank {k}
-        </span>
-      </div>
+    <Frame
+      title="svd compression · one photograph"
+      wide
+      readout={`${w}×${h} · rank ${k}`}
+    >
 
       {/* the two pictures */}
       <div className="grid grid-cols-1 gap-3 px-4 pt-4 sm:grid-cols-2">
@@ -223,6 +219,6 @@ export default function SvdDemo() {
           {!data && !error && <span>loading…</span>}
         </div>
       </div>
-    </div>
+    </Frame>
   );
 }

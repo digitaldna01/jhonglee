@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Button, Frame, Segmented, Sparkline, Stepper } from "./demo";
 
 // Interactive KMeans demo — a small "lab instrument" embedded in the post.
 // Talks to the be_src backend at /api/kmeans/* (Vite proxies /api → :8000 in dev;
@@ -58,113 +59,6 @@ function fitView(points) {
 
 const project = (v, x, y) => [v.tx + x * v.scale, v.ty - y * v.scale];
 const unproject = (v, px, py) => [(px - v.tx) / v.scale, (v.ty - py) / v.scale];
-
-// — Segmented toggle (replaces a native <select>) —
-function Segmented({ options, value, onChange, disabled }) {
-  return (
-    <div className="inline-flex flex-wrap gap-0.5 rounded-md border border-[var(--hairline)] bg-[var(--panel)] p-0.5">
-      {options.map((o) => {
-        const active = o.value === value;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            disabled={disabled}
-            onClick={() => onChange(o.value)}
-            className={`rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 ${
-              active
-                ? "bg-secondary text-[var(--accent-fill-fg)]"
-                : "text-[var(--fg-2)] hover:bg-[var(--line-soft)] hover:text-secondary"
-            }`}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-// — Chevron glyph for the steppers (an SVG centers cleanly in the box; a text
-//   ‹ / › glyph sits on the baseline and reads slightly high) —
-function Chevron({ dir }) {
-  return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      className={dir === "right" ? "rotate-180" : ""}
-    >
-      <path
-        d="M9 3 5 7 9 11"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-// — Numeric stepper ( ‹ n › ) —
-function Stepper({ label, value, min, max, step = 1, onChange, disabled }) {
-  const set = (v) => onChange(Math.max(min, Math.min(max, v)));
-  const tick =
-    "flex h-6 w-6 items-center justify-center rounded text-[var(--fg-2)] transition-colors hover:bg-[var(--line-soft)] hover:text-secondary disabled:opacity-30";
-  return (
-    <div className="inline-flex items-center gap-1.5">
-      <span className="text-[11px] uppercase tracking-wider text-[var(--fg-3)]">{label}</span>
-      <div className="inline-flex items-center rounded-md border border-[var(--hairline)] bg-[var(--panel)]">
-        <button
-          type="button"
-          className={tick}
-          disabled={disabled || value <= min}
-          onClick={() => set(value - step)}
-          aria-label={`decrease ${label}`}
-        >
-          <Chevron dir="left" />
-        </button>
-        <span className="w-9 text-center text-sm tabular-nums text-[var(--fg-1)]">{value}</span>
-        <button
-          type="button"
-          className={tick}
-          disabled={disabled || value >= max}
-          onClick={() => set(value + step)}
-          aria-label={`increase ${label}`}
-        >
-          <Chevron dir="right" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// — Cost (inertia) sparkline across the steps computed so far —
-function Sparkline({ values, index }) {
-  if (values.length < 2) return null;
-  const w = 88;
-  const h = 22;
-  const p = 3;
-  const max = Math.max(...values);
-  const min = Math.min(...values);
-  const span = max - min || 1;
-  const x = (i) => p + (i / (values.length - 1)) * (w - 2 * p);
-  const y = (v) => p + (1 - (v - min) / span) * (h - 2 * p);
-  const path = (upto) =>
-    values
-      .slice(0, upto + 1)
-      .map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)
-      .join(" ");
-  return (
-    <svg width={w} height={h} aria-hidden="true">
-      <path d={path(values.length - 1)} fill="none" stroke="var(--hairline)" strokeWidth="1.5" />
-      <path d={path(index)} fill="none" style={{ stroke: "var(--accent)" }} strokeWidth="1.5" />
-      <circle cx={x(index)} cy={y(values[index])} r="2.5" style={{ fill: "var(--accent)" }} />
-    </svg>
-  );
-}
 
 export default function KMeansDemo() {
   const canvasRef = useRef(null);
@@ -377,23 +271,18 @@ export default function KMeansDemo() {
       (atEnd ? (converged ? " · converged" : " · max-iter") : "");
   }
 
-  const btn =
-    "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
-
   return (
-    <div className="not-prose my-7 w-full overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--mat)] shadow-[var(--shadow-card)]">
-      {/* header */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-2.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--fg-2)]">
-          k-means · lloyd
-        </span>
-        <span className="font-mono text-xs tabular-nums text-[var(--fg-3)]">
+    <Frame
+      title="k-means · lloyd"
+      readout={
+        <>
           cost{" "}
           <span className={cost != null ? "font-semibold text-secondary" : ""}>
             {cost != null ? cost.toFixed(1) : "—"}
           </span>
-        </span>
-      </div>
+        </>
+      }
+    >
 
       {/* controls */}
       <div className="flex flex-col gap-2.5 px-4 pb-1 pt-3">
@@ -426,14 +315,13 @@ export default function KMeansDemo() {
             onChange={setNumPoints}
             disabled={busy}
           />
-          <button
-            type="button"
+          <Button
+            variant="quiet"
             onClick={() => fetchDataset(numPoints, dataset)}
             disabled={busy}
-            className={`${btn} border border-[var(--hairline)] text-[var(--fg-2)] hover:border-secondary hover:text-secondary`}
           >
             ↻ new data
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -452,30 +340,27 @@ export default function KMeansDemo() {
 
       {/* footer */}
       <div className="flex flex-wrap items-center gap-2 border-t border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-3">
-        <button
-          type="button"
+        <Button
+          variant="outline"
           onClick={handleStep}
           disabled={busy || !points.length}
-          className={`${btn} border border-secondary text-secondary hover:bg-secondary hover:text-[var(--accent-fill-fg)]`}
         >
           ▸ Step
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="fill"
           onClick={handleRun}
           disabled={busy || !points.length}
-          className={`${btn} bg-secondary text-[var(--accent-fill-fg)] hover:bg-secondary-dark`}
         >
           ▸▸ Run
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
           onClick={resetRun}
           disabled={busy}
-          className={`${btn} text-[var(--fg-2)] hover:bg-[var(--line-soft)] hover:text-secondary`}
         >
           Reset
-        </button>
+        </Button>
         <div className="ml-auto flex items-center gap-2.5">
           {total > 1 && stepIndex >= 0 && (
             <Sparkline values={steps.map((s) => s.inertia)} index={stepIndex} />
@@ -483,6 +368,6 @@ export default function KMeansDemo() {
           <span className={`font-mono text-[11px] tabular-nums ${statusTone}`}>{status}</span>
         </div>
       </div>
-    </div>
+    </Frame>
   );
 }

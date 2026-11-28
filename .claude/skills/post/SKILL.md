@@ -60,8 +60,11 @@ defaultLocale: en
    serves with numpy only. For tens of MB or a model the browser can't hold. Budget the Pi's RAM first.
 3. **Backend API** (kmeans): the server computes per request.
 
-Build scripts run with `be_src/.venv/bin/python` and are deterministic. Component root gets `not-prose`;
-place it outside Lang blocks right after the paragraph it illustrates. Demo photos are the owner's pick.
+Build scripts run with `be_src/.venv/bin/python` and are deterministic. Build the component from
+`fe_src/src/components/demo` — `Frame` (title, one live readout, `wide` to break out of the column; it carries
+`not-prose`) and the controls `Segmented`, `Stepper`, `Sparkline`, `Button` (`fill` / `outline` / `quiet` / `ghost`) —
+so every demo reads as one family. Place it outside Lang blocks right after the paragraph it illustrates.
+Demo photos are the owner's pick.
 
 ## After writing
 

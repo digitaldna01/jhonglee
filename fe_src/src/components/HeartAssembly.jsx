@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Button, Frame } from "./demo";
 
 // The assembled heart from cogs and gears, viewable in place. The Blender
 // export groups every part under Stage1..Stage25 empties — one stage per
@@ -72,18 +73,15 @@ function disposeScene(scene) {
 }
 
 function AssemblyControls({ status, playing, stage, onToggle, onScrub }) {
-  const btn =
-    "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
   return (
     <div className="flex flex-wrap items-center gap-3 border-t border-[var(--hairline)] px-4 py-3">
-      <button
-        type="button"
+      <Button
+        variant="fill"
         onClick={onToggle}
         disabled={status !== "ready"}
-        className={`${btn} bg-secondary text-[var(--accent-fill-fg)] hover:opacity-90`}
       >
         {playing ? "pause" : "▶ assemble"}
-      </button>
+      </Button>
       <input
         type="range"
         min="1"
@@ -245,15 +243,14 @@ export default function HeartAssembly() {
   };
 
   return (
-    <div className="not-prose my-7 w-full overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--mat)] shadow-[var(--shadow-card)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline)] bg-[var(--color-bg-alt)] px-4 py-2.5">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--fg-2)]">
-          cogs and gears · the heart
-        </span>
-        <span className="font-mono text-xs tabular-nums text-[var(--fg-3)]">
+    <Frame
+      title="cogs and gears · the heart"
+      readout={
+        <>
           verse <span className="font-semibold text-secondary">{stage}</span>/{STAGES}
-        </span>
-      </div>
+        </>
+      }
+    >
 
       <div ref={mountRef} className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
         {status !== "ready" && (
@@ -270,6 +267,6 @@ export default function HeartAssembly() {
         onToggle={toggle}
         onScrub={scrub}
       />
-    </div>
+    </Frame>
   );
 }
