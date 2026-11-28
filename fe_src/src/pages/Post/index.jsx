@@ -10,7 +10,6 @@ import BackLink from '../../components/BackLink';
 import useChatReturn from '../../hooks/useChatReturn';
 import NotFound from '../NotFound';
 import { markZoomable, zoomTarget } from '../../components/Lightbox/zoomable';
-import '../../styles/work.css';
 import '../../styles/post.css';
 import { loadPost } from '../../posts';
 
