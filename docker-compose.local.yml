@@ -1,71 +1,46 @@
-# Local development only — NOT used on the Raspberry Pi.
-# Builds the images from local source (fe_src/ + be_src/) instead of pulling
-# from GHCR, so you can test the full stack — including the nginx /api proxy,
-# Postgres+pgvector and Redis — exactly as it runs in production.
+# Production parity on this machine — NOT used on the Raspberry Pi.
+# An overlay on docker-compose.yml: the Pi's services, memory limits, Postgres
+# tuning and Redis settings, with the web and backend images built from local
+# source instead of pulled from GHCR. On Apple silicon the builds are arm64,
+# the Pi's architecture, so `docker stats` here is the Pi's memory picture.
 #
-#   docker compose -f docker-compose.local.yml up --build
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 #
-# Then open http://localhost:8080. Postgres is on localhost:5433 and Redis on
-# localhost:6380 for inspection (psql / redis-cli). The plain
-# docker-compose.yml (which the Pi uses) is left untouched.
+# Needs a .env next to the compose files (copy .env.example) with
+# POSTGRES_PASSWORD set, as on the Pi. Open http://localhost:8080; Postgres is
+# on localhost:5433 and Redis on localhost:6380 for psql / redis-cli.
+# Shares those two ports with docker-compose.dev.yml — run one stack at a time.
 services:
   web:
     build: ./fe_src
+    image: jhonglee-web:local
     container_name: jhonglee-web-local
-    ports:
-      - "8080:80"
-    depends_on:
-      - backend
+    restart: "no"
 
   backend:
     build: ./be_src
+    image: jhonglee-backend:local
     container_name: jhonglee-backend-local
+    restart: "no"
     environment:
       - CORS_ORIGINS=http://localhost:8080
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - CHAT_PROVIDER=${CHAT_PROVIDER:-}
-      - CHAT_MODEL=${CHAT_MODEL:-}
-      - CHAT_EFFORT=${CHAT_EFFORT:-}
-      - REWRITE_PROVIDER=${REWRITE_PROVIDER:-}
-      - REWRITE_MODEL=${REWRITE_MODEL:-}
-      - REWRITE_EFFORT=${REWRITE_EFFORT:-}
-      - DATABASE_URL=postgresql+asyncpg://jhonglee:${POSTGRES_PASSWORD:-jhonglee}@db:5432/jhonglee
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
 
   db:
-    image: pgvector/pgvector:pg17
     container_name: jhonglee-db-local
-    environment:
-      - POSTGRES_USER=jhonglee
-      - POSTGRES_DB=jhonglee
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-jhonglee}
+    restart: "no"
     ports:
       - "5433:5432"
     volumes:
       - db-data-local:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jhonglee -d jhonglee"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
 
   redis:
-    image: redis:7-alpine
     container_name: jhonglee-redis-local
-    command: redis-server --maxmemory 64mb --maxmemory-policy allkeys-lru --save "" --appendonly no
+    restart: "no"
     ports:
       - "6380:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+    volumes:
+      - redis-data-local:/data
 
 volumes:
   db-data-local:
+  redis-data-local:

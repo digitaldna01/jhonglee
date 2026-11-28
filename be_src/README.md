@@ -90,6 +90,11 @@ pytest                                      # add TEST_DATABASE_URL=postgresql+a
 
 ## Environment
 
+Compose hands the backend the whole `.env` next to the compose files (`env_file`), so every variable here can be set
+there; an empty value means the default (except `RERANK_MODEL`, where empty turns the reranker off). Compose fixes
+`DATABASE_URL`, `REDIS_URL` and `CORS_ORIGINS` itself. In production `deploy.yml` writes that `.env`: secrets from
+Actions secrets, everything else from the `BACKEND_ENV` repository variable (one `KEY=value` per line).
+
 | Variable | Default | Notes |
 |---|---|---|
 | `DATABASE_URL` | `sqlite+aiosqlite:///./data/app.db` | Postgres in compose: `postgresql+asyncpg://jhonglee:<pw>@db:5432/jhonglee` |
@@ -103,6 +108,7 @@ pytest                                      # add TEST_DATABASE_URL=postgresql+a
 | `CHAT_RATE_GLOBAL_PER_DAY` | `500` | site-wide daily cap = the hard ceiling on the Claude bill (500 × ≈$0.003 ≈ $1.5/day). 429 carries `X-RateLimit-Scope: global` |
 | `CHAT_HISTORY_TTL_DAYS` | `7` | working-memory lifetime in the cache; the transcript itself stays in `chat_logs` |
 | `OWNER_TOKEN` | *(unset → owner login disabled)* | long random secret; `POST /api/auth/owner {token}` makes that browser the owner (lists/reads every conversation) |
+| `RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-6-v2` | cross-encoder over the retrieval candidates; empty disables. English-only — the query rewrite anglicises Korean first |
 | `EMBED_MODEL` | `Xenova/paraphrase-multilingual-MiniLM-L12-v2-q8` | fastembed catalog name or a `chat/embedding.CUSTOM` key; the Dockerfile `ARG` bakes the same default. 384-d is baked into `rag_chunks.embedding` |
 
 ## API surface

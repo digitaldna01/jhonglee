@@ -94,16 +94,32 @@ jobs:
         uses: actions/checkout@v4
 
       # actions/checkout runs `git clean -ffdx`, which deletes any .env left in
-      # the checkout — so runtime secrets come from repository secrets and are
-      # written fresh on every deploy (Settings → Secrets and variables → Actions).
-      # OWNER_TOKEN is the site owner's login (POST /api/auth/owner); optional.
+      # the checkout — so the backend's settings are written fresh on every
+      # deploy (Settings → Secrets and variables → Actions), and compose hands
+      # the whole file to the backend (env_file):
+      #   secrets    ANTHROPIC_API_KEY, OPENAI_API_KEY (optional), POSTGRES_PASSWORD,
+      #              OWNER_TOKEN (the owner's login, POST /api/auth/owner; optional)
+      #   variable   BACKEND_ENV — every non-secret setting, one KEY=value per line
+      #              (CHAT_MODEL=…, CHAT_EFFORT=…, CHAT_RATE_GLOBAL_PER_DAY=…; the
+      #              names are in .env.example). Unset = the app's defaults.
+      #              No secrets in it: variables are readable by collaborators.
+      # Values go through env, not ${{ }} in the script, so a quote can't break it.
       # POSTGRES_PASSWORD must never change after the first deploy: the
       # database volume keeps the password it was initialised with.
-      - name: Write runtime secrets
+      - name: Write runtime settings
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          OWNER_TOKEN: ${{ secrets.OWNER_TOKEN }}
+          BACKEND_ENV: ${{ vars.BACKEND_ENV }}
         run: |
           umask 077
-          printf 'ANTHROPIC_API_KEY=%s\nPOSTGRES_PASSWORD=%s\nOWNER_TOKEN=%s\n' \
-            "${{ secrets.ANTHROPIC_API_KEY }}" "${{ secrets.POSTGRES_PASSWORD }}" "${{ secrets.OWNER_TOKEN }}" > .env
+          {
+            printf 'ANTHROPIC_API_KEY=%s\nOPENAI_API_KEY=%s\nPOSTGRES_PASSWORD=%s\nOWNER_TOKEN=%s\n' \
+              "$ANTHROPIC_API_KEY" "$OPENAI_API_KEY" "$POSTGRES_PASSWORD" "$OWNER_TOKEN"
+            printf '%s\n' "$BACKEND_ENV"
+          } > .env
 
       - name: Pull and restart containers
         run: |

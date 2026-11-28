@@ -128,10 +128,16 @@ POST /api/social/posts/{slug}/likes  GET/POST /api/social/posts/{slug}/comments
 
 - `docker-compose.yml` (Pi): `backend` + `db`(`pgvector/pgvector:pg17`, arm64) + `redis`(`redis:7-alpine`).
   backend는 두 서비스의 healthcheck를 기다린 뒤 시작. 볼륨: `db-data`, `redis-data`
-- **프로덕션 시크릿은 GitHub Actions Secrets** (`ANTHROPIC_API_KEY`, `POSTGRES_PASSWORD`) — deploy.yml이 매 배포마다
-  `.env`를 새로 씀. Pi에 직접 둔 `.env`는 `actions/checkout`의 `git clean -ffdx`에 지워지므로 소용없음
+- **프로덕션 설정은 deploy.yml이 매 배포마다 `.env`로 새로 씀** — 비밀은 GitHub Actions Secrets(`ANTHROPIC_API_KEY`,
+  `OPENAI_API_KEY`, `POSTGRES_PASSWORD`, `OWNER_TOKEN`), 나머지는 저장소 변수 `BACKEND_ENV`(한 줄에 `KEY=value` 하나).
+  Pi에 직접 둔 `.env`는 `actions/checkout`의 `git clean -ffdx`에 지워지므로 소용없음
   (2026-08-29 확인: 프로덕션 backend에 ANTHROPIC_API_KEY가 비어 있었음). `POSTGRES_PASSWORD`는 첫 배포 후 **변경 금지**
   (DB 볼륨이 초기 비밀번호를 보존). 로컬 템플릿은 루트 `.env.example`
+- **backend는 `.env` 전체를 받는다(`env_file`, 2026-11-29)**. 그 전에는 compose 세 파일이 변수 8–11개를 손으로 전달해서
+  `CHAT_RATE_*`·`RERANK_MODEL`·`CHAT_HISTORY_TTL_DAYS`·`EMBED_MODEL`은 `.env`에 써도 무시됐고, deploy.yml은 비밀 3개만 써서
+  `CHAT_MODEL`이 프로덕션에 닿을 길이 없었다. 이제 compose가 정하는 건 `CORS_ORIGINS`·`DATABASE_URL`·`REDIS_URL`뿐(`.env`보다 우선).
+  프로덕션 파일은 짧은 형식 `env_file: .env`(모든 Compose v2에서 동작, 배포가 늘 파일을 씀), dev는 `required: false`(파일 없이도 뜸).
+  빈 값은 기본값으로 읽는다(`config._int` — 전달 목록이 사라지며 `CHAT_RATE_PER_MINUTE=` 같은 빈 줄이 들어올 수 있어서)
 - **Pi는 2GB** (Pi 4 B Rev 1.5, `free -h` 1.8Gi; 2026-08-29 확인). 2026-08-29에 다음을 적용함:
   - 메모리 cgroup 활성화 (`/boot/firmware/cmdline.txt`에 `cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1`) —
     이게 없으면 `docker stats`가 0B이고 compose `mem_limit`도 무시됨
@@ -168,6 +174,8 @@ POST /api/social/posts/{slug}/likes  GET/POST /api/social/posts/{slug}/comments
   키 오류(401)·크레딧 소진(400)·모델 퇴역(404)은 전부 추출식 폴백으로 서비스가 유지되며 이유는 backend 로그 WARNING에 남는다
 - `chat_logs`는 디스크(Docker 볼륨, microSD)에만 쌓이고 요청 경로에서 읽지 않는다 — 행당 ~1 KB, 하루 50질문이면 연 20 MB.
   Postgres RAM은 `shared_buffers=32MB`·`mem_limit 256m`로 고정. 골든셋 채굴은 `docker compose exec -T backend python scripts/mine_golden.py --out -`
-- 로컬: `docker-compose.local.yml`(프로덕션 동형, Postgres 5433·Redis 6380 노출) / `docker-compose.dev.yml`(핫 리로드).
+- 로컬: `docker compose -f docker-compose.yml -f docker-compose.local.yml up --build`(프로덕션 파일 위의 오버레이 — 같은 메모리 제한·
+  Postgres 튜닝·Redis 설정, 이미지만 로컬 빌드. Apple silicon이라 arm64. 2026-11-29부터. 그 전의 독립 파일은 mem_limit·OWNER_TOKEN이 없어
+  "동형"이 아니었음. Postgres 5433·Redis 6380 노출) / `docker-compose.dev.yml`(핫 리로드).
   Docker 없이 `pytest`·uvicorn만 돌리면 SQLite + MemoryCache로 폴백
 - 2026-08-29 이전의 `backend-data` 볼륨(SQLite)은 더 이상 마운트하지 않음 — 데이터 없었음(social 미구현)

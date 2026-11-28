@@ -48,7 +48,10 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 - **규모에 맞게.** 이 사이트 트래픽에 맞는 가장 단순한 정책을 고르고, 더 엄격하게 바꿀 때 한 줄이면 되는 구조만 남긴다
   (예: `be_src/app/chat/conversation/policy.py`). 내 제안이 과했으면 과했다고 말한다.
 - **메모리가 제약.** Pi 2 GB에 OS·dockerd·runner·Postgres·Redis·임베딩 모델이 같이 산다. 컨테이너나 모델을 더하기 전에
-  arm64 이미지로 prod compose를 로컬에서 띄우고 `docker stats`로 실측한다. compose `mem_limit`은 유지.
+  `docker compose -f docker-compose.yml -f docker-compose.local.yml up --build`(prod 파일 + 로컬 arm64 빌드)로 띄우고
+  `docker stats`로 실측한다. compose `mem_limit`은 유지.
+- **설정은 `.env` 하나.** backend가 파일 전체를 받는다(`env_file`). 새 설정은 `core/config.py`와 `.env.example`에만 더하면 되고
+  compose에 전달 목록을 만들지 않는다. 프로덕션에선 비밀은 Actions Secrets, 나머지는 저장소 변수 `BACKEND_ENV`.
 
 ## 프론트 / 디자인
 

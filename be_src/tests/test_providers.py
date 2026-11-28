@@ -26,7 +26,7 @@ def test_a_target_needs_its_own_providers_key_and_a_model(monkeypatch):
 
 def _settings(monkeypatch, **env) -> Settings:
     for k in ("CHAT_PROVIDER", "CHAT_MODEL", "CHAT_EFFORT", "REWRITE_PROVIDER", "REWRITE_MODEL", "REWRITE_EFFORT"):
-        monkeypatch.setenv(k, env.get(k, ""))  # compose passes empty strings for unset vars
+        monkeypatch.setenv(k, env.get(k, ""))  # an empty line in .env (`CHAT_MODEL=`) arrives as ""
     return Settings()
 
 

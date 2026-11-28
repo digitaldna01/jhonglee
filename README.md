@@ -27,12 +27,14 @@ mdx 포스트 ──(npm run corpus)──▶ corpus.json ──▶ 백엔드 �
 | 목적 | 명령 | 주소 |
 |---|---|---|
 | 개발 (핫 리로드) | `docker compose -f docker-compose.dev.yml up --build` | http://localhost:5173 |
-| 프로덕션 동형 (nginx) | `docker compose -f docker-compose.local.yml up --build` | http://localhost:8080 |
+| 프로덕션 동형 (nginx, Pi의 메모리 제한 그대로) | `docker compose -f docker-compose.yml -f docker-compose.local.yml up --build` — 프로덕션 파일 위에 로컬 빌드를 얹는 오버레이. `.env`에 `POSTGRES_PASSWORD` 필요 | http://localhost:8080 |
 | Pi (CI가 실행) | `docker compose up -d` — `main` 푸시 → GHCR 빌드 → self-hosted runner | https://jhonglee.com |
 | 디자인 시스템 (Storybook, 호스트에서) | `cd fe_src && npm run storybook` — 토큰·규칙은 `src/design/*.mdx`, 컴포넌트는 옆의 `*.stories.jsx` | http://localhost:6006 |
 
-- 로컬 시크릿은 compose 파일 옆 `.env` (`.env.example` 참고). **프로덕션은 GitHub Actions Secrets**
-  (`ANTHROPIC_API_KEY`, `POSTGRES_PASSWORD`) — 배포 워크플로가 Pi에서 `.env`를 생성. 키가 없으면 챗은 검색 결과만으로 답함
+- 설정은 compose 파일 옆 `.env` 하나 (`.env.example` 참고) — backend가 파일 전체를 받으므로(`env_file`) `config.py`의 모든 변수가 통한다.
+  **프로덕션은 배포 워크플로가 Pi에서 `.env`를 생성**: 비밀은 GitHub Actions Secrets(`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
+  `POSTGRES_PASSWORD`, `OWNER_TOKEN`), 나머지(`CHAT_MODEL`, 레이트 리밋 등)는 저장소 변수 `BACKEND_ENV`에 한 줄에 하나씩.
+  키가 없으면 챗은 검색 결과만으로 답함
 - 일상 작업은 `develop`에서(로컬 체크아웃·dev 도커가 서빙하는 브랜치). `main`은 PR(develop → main)로만 바뀌고,
   머지 = 배포(관리자 포함 직접 push 불가, 승인 0명이라 혼자 머지 가능)
 - 로컬 스택에서 Postgres는 `localhost:5433`, Redis는 `localhost:6380`으로 노출 (DB 뷰어 연결용)

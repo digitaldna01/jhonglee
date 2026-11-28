@@ -17,9 +17,13 @@ then the self-hosted runner on the Pi pulls and restarts. Never push, check out,
 - Backend touched? `cd be_src && .venv/bin/python -m pytest -q` (~2.5 min).
 - Posts touched? The `/post` after-writing checks were done (corpus, golden set).
 - **New container, model, dependency, or anything that changes memory** → measure before the Pi does:
-  build arm64 images locally (`docker buildx build --platform linux/arm64 …`, override the image tags),
-  run the prod `docker-compose.yml` with them, read `docker stats`. That has caught a Dockerfile syntax
+  `docker compose -f docker-compose.yml -f docker-compose.local.yml up --build` runs the prod file with local
+  builds (arm64 on Apple silicon, same mem_limits), then read `docker stats`. That has caught a Dockerfile syntax
   error and a 1.7 GB onnxruntime arena before they reached a 2 GB machine.
+- **Settings that should go live** (a model, effort, rate limit): non-secret ones go in the `BACKEND_ENV` repository
+  variable (one `KEY=value` per line), keys in Actions secrets — the deploy writes both into the Pi's `.env`.
+  `gh variable list` / `gh secret list` shows what is set; changing either needs a deploy (or a re-run) to land.
+  Say in the PR which values the owner should set before merging.
 - Migrations: a new Alembic revision runs on backend start; say so in the PR.
 
 ## 2. The PR

@@ -14,8 +14,11 @@
 # The RAG index syncs on every start too (only changed chunks are re-embedded);
 # by hand: `docker compose -f docker-compose.dev.yml exec backend python -m app.chat.ingest`
 #
-# For production-parity (nginx serving the static build + /api proxy), use
-# docker-compose.local.yml instead.
+# Settings: an optional .env next to this file (copy .env.example) — every
+# variable in it reaches the backend.
+#
+# For production parity (nginx serving the static build + /api proxy, the Pi's
+# limits), run docker-compose.yml with the docker-compose.local.yml overlay.
 name: jhonglee-dev
 
 services:
@@ -41,22 +44,17 @@ services:
     build: ./be_src
     container_name: jhonglee-backend-dev
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    # the whole .env reaches the app (keys, CHAT_*, rates, OWNER_TOKEN, …);
+    # optional, so dev runs without one. The entries below win over it.
+    env_file:
+      - path: .env
+        required: false
     environment:
       - CORS_ORIGINS=http://localhost:5173
       # macOS Docker bind mounts need polling for --reload to detect edits.
       - WATCHFILES_FORCE_POLLING=true
-      # optional: real chat answers in dev (put it in a local .env)
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - CHAT_PROVIDER=${CHAT_PROVIDER:-}
-      - CHAT_MODEL=${CHAT_MODEL:-}
-      - CHAT_EFFORT=${CHAT_EFFORT:-}
-      - REWRITE_PROVIDER=${REWRITE_PROVIDER:-}
-      - REWRITE_MODEL=${REWRITE_MODEL:-}
-      - REWRITE_EFFORT=${REWRITE_EFFORT:-}
       - DATABASE_URL=postgresql+asyncpg://jhonglee:${POSTGRES_PASSWORD:-jhonglee}@db:5432/jhonglee
       - REDIS_URL=redis://redis:6379/0
-      - OWNER_TOKEN=${OWNER_TOKEN:-}
     volumes:
       - ./be_src/app:/app/app                # live source
       - ./be_src/migrations:/app/migrations  # so new revisions land in the repo
