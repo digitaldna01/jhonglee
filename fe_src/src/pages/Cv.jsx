@@ -1,5 +1,6 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import BackLink from '../components/BackLink';
+import useChatReturn from '../hooks/useChatReturn';
 import cvData from '../data/cv.json';
 import { pad2, fmtDate } from '../utils/format';
 import { ALL_POSTS } from '../posts';
@@ -64,9 +65,8 @@ function CvRow({ item }) {
 }
 
 export default function Cv() {
-  // reached from a chat citation → the way back is that conversation (same as Post)
-  const from = useLocation().state;
-  const chatAddress = from?.from === 'chat' ? (from.sid ? `/chat/${from.sid}` : '/') : null;
+  // reached from a chat citation → the way back is that conversation
+  const chatAddress = useChatReturn();
   return (
     <main className="cv">
       {chatAddress && <BackLink to={chatAddress} inFlow>back to chat</BackLink>}
