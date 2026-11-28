@@ -11,8 +11,7 @@ import NotFound from '../NotFound';
 import { markZoomable, zoomTarget } from '../../components/Lightbox/zoomable';
 import '../../styles/work.css';
 import '../../styles/post.css';
-
-const postModules = import.meta.glob('../../posts/*.mdx');
+import { loadPost } from '../../posts';
 
 function LangToggle({ locales }) {
   const { locale, setLocale } = useLang();
@@ -73,12 +72,12 @@ export default function Post() {
   const bodyRef = useRef(null);
 
   useEffect(() => {
-    const loader = postModules[`../../posts/${slug}.mdx`];
-    if (!loader) {
+    const loading = loadPost(slug);
+    if (!loading) {
       setState({ status: '404', meta: null, Component: null });
       return;
     }
-    loader().then((mod) => {
+    loading.then((mod) => {
       setState({ status: 'ok', meta: mod.metadata ?? {}, Component: mod.default });
       window.scrollTo(0, 0);
     });

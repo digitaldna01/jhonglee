@@ -1,15 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { pad2, fmtDate } from "../utils/format";
+import { ALL_POSTS as blogData } from "../posts";
 import "../styles/work.css";
-
-const mdxModules = import.meta.glob("../posts/*.mdx", { eager: true });
-const blogData = Object.entries(mdxModules)
-  .map(([path, mod]) => ({
-    slug: path.replace("../posts/", "").replace(".mdx", ""),
-    ...(mod.metadata ?? {}),
-  }))
-  .filter((p) => p.title);
 
 const FILTERS = [
   { key: "all", label: "All" },

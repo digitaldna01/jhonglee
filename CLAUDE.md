@@ -41,6 +41,8 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
   (`pages/Post.jsx` → `pages/Post/index.jsx`).
   - 파일을 폴더로 바꾼 뒤 dev Vite는 옛 해석을 캐시한다 → import하는 파일을 `touch`(또는 `restart web`)하고 나서 화면을 믿을 것.
     CSS side-effect import(`import '../x.css'`)는 `from`이 없어서 `from '../` 치환에 안 걸린다.
+- **포스트 목록은 `src/posts/index.js`로만**(`ALL_POSTS`는 frontmatter만 담은 `?meta` 모듈, 본문은 `loadPost`).
+  다른 곳에서 `.mdx`를 정적 import하면 모든 포스트 본문이 메인 번들로 돌아온다(2026-11-29 분리 때 796 → 301 kB).
 - **문서는 변경의 일부.** `README.md`, `be_src/README.md`, `docs/*.md`를 코드와 같은 커밋에서 맞춘다.
   결정이 바뀌면 docs에 날짜와 함께 기록. 추정치가 아니라 실측값(메모리, 시간, 차원)을 적는다.
 - **규모에 맞게.** 이 사이트 트래픽에 맞는 가장 단순한 정책을 고르고, 더 엄격하게 바꿀 때 한 줄이면 되는 구조만 남긴다

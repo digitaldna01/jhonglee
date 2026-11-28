@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { ALL_POSTS } from './posts';
+import { ALL_POSTS } from '../../posts';
 
 /* Newer / older by date — the same order as the WORK list, so the two
    links always mean "the one above / below this on that page". */
