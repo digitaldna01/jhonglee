@@ -20,7 +20,7 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 | Storybook | `cd fe_src && npm run storybook` → :6006 (호스트에서. dev 컨테이너 밖). 정적 빌드는 `npm run build-storybook` |
 | 코퍼스 재생성 | `cd fe_src && npm run corpus` — 포스트를 고친 뒤. 결과물 두 개는 gitignore, CI가 배포 때 다시 만든다 |
 | 검색 회귀 확인 | `cd be_src && PYTHONPATH=. .venv/bin/python scripts/eval_retrieval.py --rerank` (골든셋) |
-| 스크린샷 | `node fe_src/scripts/screenshot.mjs <url> <out.png> [--width N --click SEL --eval EXPR --scroll --desktop]` |
+| 스크린샷 | `node fe_src/scripts/screenshot.mjs <url> <out.png> [--width N --click SEL --eval EXPR --scroll --desktop --theme light|dark --wait-for SEL]` — Playwright. 기기마다 한 번 `cd fe_src && npx playwright install --only-shell chromium` |
 | 포스트 기계 검사 | `python3 .claude/hooks/check_post.py [file.mdx]` (편집할 때마다 훅으로도 돈다) |
 
 ## 브랜치와 배포
@@ -54,8 +54,9 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 
 - **강조색은 잉크 블루 하나.** 토큰은 `fe_src/src/index.css`(`--accent`, `--accent-2`, `--accent-fill*`, `--ground-2`, `--mat`).
   두 번째 색조를 들이지 않는다. 얇은 것은 `--accent`, 채운 컨트롤은 `--accent-fill`. 원칙: 페이지는 비우고 이미지만 채도를 가진다.
-- 모바일 레이아웃 확인은 `screenshot.mjs --width 390`(CDP 기기 에뮬레이션). 헤드리스 Chrome의 `--window-size`는
-  약 500px 아래로 안 내려가서 잘린 이미지가 가짜 오버플로처럼 보인다.
+- 모바일 레이아웃 확인은 `screenshot.mjs --width 390`(Playwright 터치 기기 에뮬레이션 — `(hover: none)`도 폰처럼 맞는다).
+  출력의 `scrollWidth · innerWidth`가 390이 아니면 진짜 가로 넘침이다. 헤드리스 Chrome의 `--window-size`는 약 500px 아래로
+  안 내려가서 잘린 이미지가 가짜 오버플로처럼 보이니 쓰지 말 것. 설치된 Chrome을 직접 띄우면 macOS가 "앱 수정 차단" 알림을 낸다.
 - 터치 기기에선 탭 뒤 `:hover`가 고정된다. hover 전용 UI는 `@media (hover: none)`으로 처리.
 
 ## 포스트
