@@ -105,9 +105,10 @@ function Toolbar({ filter, sort, view, counts, onFilter, onSort, onView }) {
           </label>
           <div className="proj-tools">
             <label className="proj-sort">
-              <span>Sort</span>
+              <span className="proj-sort-label">Sort</span>
               <select
                 className="proj-sort-select"
+                aria-label="Sort posts"
                 value={sort}
                 onChange={(e) => onSort(e.target.value)}
               >

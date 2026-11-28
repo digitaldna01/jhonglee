@@ -99,15 +99,13 @@
 }
 
 /* ── Filter toolbar ─────────────────────────────────────── */
+/* A plain block, so its .proj-container spans the page like the grid's and the
+   row inside runs edge to edge. (As a flex box it shrank the container to its
+   content: a centred cluster on desktop, and 8px too wide on a 390px phone.) */
 .proj-toolbar {
   position: sticky;
   top: 60px;
   z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
   padding: 12px 0;
   /* the page ground at 92% — same token as the page and the navbar, both themes */
   background: color-mix(in srgb, var(--ground-2) 92%, transparent);
@@ -152,6 +150,7 @@
   min-width: 0;
 }
 .proj-filter-mobile-select {
+  min-width: 0;             /* on the narrowest phones the filter gives way, not the page */
   font-family: inherit;
   font-size: var(--body-sm);
   font-weight: 600;
@@ -226,6 +225,12 @@
 }
 @media (min-width: 768px) {
   .proj-sort { font-size: 11px; }
+}
+/* the word "Sort" only where there is room; the select is self-explanatory
+   ("Newest ▾") and keeps its name through aria-label */
+.proj-sort-label { display: none; }
+@media (min-width: 768px) {
+  .proj-sort-label { display: inline; }
 }
 .proj-sort-select {
   font-family: inherit;
