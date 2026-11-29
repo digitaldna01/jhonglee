@@ -122,7 +122,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.78em;
   letter-spacing: 0.1em;
-  color: var(--fg-3);
+  color: var(--fg-2);
   margin: -0.9em auto 2.2em;
 }
 
@@ -186,7 +186,7 @@
   font-size: 0.82em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--fg-2);
 }
 
 /* ── Post meta + language toggle ────────────────────────── */

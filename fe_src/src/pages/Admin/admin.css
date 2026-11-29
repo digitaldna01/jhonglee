@@ -7,7 +7,7 @@
   font-size: var(--text-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--fg-2);
 }
 .admin-field input {
   font: inherit;
@@ -47,12 +47,12 @@
 }
 .admin-row:hover .admin-title { color: var(--accent-hover); }
 .admin-title { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.admin-title em { color: var(--fg-3); font-style: normal; }
+.admin-title em { color: var(--fg-2); font-style: normal; }
 .admin-meta {
   flex: none;
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  color: var(--fg-3);
+  color: var(--fg-2);
   font-variant-numeric: tabular-nums;
 }
 .admin-meta .sep { margin: 0 6px; color: var(--fg-4); }

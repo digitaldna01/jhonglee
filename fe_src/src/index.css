@@ -44,6 +44,42 @@
   --gutter: 22px;
 }
 
+/* ── Palette — primitives (2026-11-29) ──────────────────
+   Named for what the colour is, not where it goes. Components never use
+   these: they use the role tokens below, which point here per theme.
+   Designed in OKLCH on ink blue's hue (264.8°); the parameters and the
+   reasoning are on Storybook's Foundations/Palette page
+   (src/design/blocks/scales.js).
+   Blue: one step = 5.75 of OKLCH L, anchored on the brand at 700 (L 47.3);
+   chroma is the most sRGB can show at each step, capped at the brand's 0.223.
+   Grey: the same hue, drained — chroma highest mid-scale, least at the ends.
+   Grounds sit in small steps at both ends; the text steps are spaced so each
+   text role has the same APCA contrast in light and dark (fg-2 ≈ Lc 75,
+   fg-3 ≈ 50, fg-4 ≈ 30). No grey-700: no role uses it. */
+:root {
+  --blue-100: #a7c3ff;   /* L 81.8 */
+  --blue-200: #8bafff;   /* L 76.1 */
+  --blue-300: #6f9bff;   /* L 70.3 */
+  --blue-400: #5385ff;   /* L 64.6 */
+  --blue-500: #386efe;   /* L 58.8 */
+  --blue-600: #295bea;   /* L 53.1 */
+  --blue-700: #1a47d6;   /* L 47.3 — the brand, ink blue */
+  --blue-800: #0c32c2;   /* L 41.6 */
+  --blue-900: #0419ae;   /* L 35.8 */
+
+  --grey-50:  #f4f5f8;   /* L 97   light page */
+  --grey-100: #ebedf1;   /* L 94.5 light WORK ground · dark fg-1 */
+  --grey-200: #caced6;   /* L 85   dark fg-2 */
+  --grey-300: #b9bec7;   /* L 80   light fg-4 */
+  --grey-400: #959ba8;   /* L 69   fg-3, both themes */
+  --grey-500: #747a88;   /* L 58   dark fg-4 */
+  --grey-600: #5a616e;   /* L 49   light fg-2 */
+  --grey-800: #262b37;   /* L 29   dark mat */
+  --grey-850: #1a1e27;   /* L 23.5 dark plates */
+  --grey-900: #14171f;   /* L 20.5 dark page · light fg-1 */
+  --grey-950: #0c0f16;   /* L 17   dark WORK ground, one step below the page */
+}
+
 /* ── Semantic aliases ────────────────────────────────────
    Colour rule (see v2-design-handoff/DESIGN_RULES.md):
    ONE accent — ink blue (ultramarine). Thin things (links,
@@ -55,22 +91,23 @@
 :root {
   color-scheme: light;
 
-  --fg-1: #16181f;  --fg-2: #5b5f6c;  --fg-3: #767b8a;  --fg-4: #a4a8b4;   /* fg-3 ≈ 3.9:1 — decoration only; small text that carries information uses fg-2 */
+  /* fg-2 carries information; fg-3 (2.6:1) only decorates; fg-4 only divides */
+  --fg-1: var(--grey-900);  --fg-2: var(--grey-600);  --fg-3: var(--grey-400);  --fg-4: var(--grey-300);
   --line: rgba(22,24,40,0.12);
   --line-soft: rgba(22,24,40,0.06);
-  --ground: #f3f4f7;            /* cool paper, NOT white */
-  --ground-low: #eceef2;        /* one step below — WORK, so white plates read as blocks */
+  --ground: var(--grey-50);     /* cool paper, NOT white */
+  --ground-low: var(--grey-100);  /* one step below — WORK, so white plates read as blocks */
   --plate: #ffffff;             /* bars inside cards, small raised controls (composer, chips, inputs) */
   --mat: #ffffff;               /* what every image hangs on */
 
   /* ACCENT — ink blue. Marks: links, underlines, one hot node, focus rings. */
-  --accent: #1a47d6;
-  --accent-hover: #0f34b0;      /* hover / pressed (deeper) */
-  --accent-rgb: 26,71,214;
+  --accent: var(--blue-700);
+  --accent-hover: var(--blue-800);   /* hover / pressed (deeper) */
+  --accent-rgb: 26,71,214;           /* blue-700 as numbers, for rgba() */
   --accent-tint: rgba(26,71,214,0.08);
 
   /* the same blue as a FIELD: filled buttons, large controls that light up */
-  --accent-fill: #1a47d6;  --accent-fill-hover: #0f34b0;  --accent-fill-fg: #ffffff;
+  --accent-fill: var(--blue-700);  --accent-fill-hover: var(--blue-800);  --accent-fill-fg: #ffffff;
   --accent-fill-halo: rgba(26,71,214,0.12);
 
   --ease-out: cubic-bezier(0.22,0.61,0.36,1);
@@ -82,19 +119,22 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --fg-1: #e9ebf0;  --fg-2: #9aa0ae;  --fg-3: #737988;  --fg-4: #4b505c;
+  --fg-1: var(--grey-100);  --fg-2: var(--grey-200);  --fg-3: var(--grey-400);  --fg-4: var(--grey-500);
   --line: rgba(233,235,240,0.13);
   --line-soft: rgba(233,235,240,0.07);
-  --ground: #11151c;            /* ink-navy: the accent with the colour drained out */
-  --ground-low: #11151c;
-  --plate: #181d26;
-  --mat: #262c37;
+  --ground: var(--grey-900);    /* ink-navy: the accent with the colour drained out */
+  --ground-low: var(--grey-950);  /* one step below the page, as in light */
+  --plate: var(--grey-850);
+  --mat: var(--grey-800);
 
-  --accent: #6f9bff;  --accent-hover: #8fb1ff;   /* hover / pressed (lighter) */
-  --accent-rgb: 111,155,255;  --accent-tint: rgba(111,155,255,0.14);
+  --accent: var(--blue-300);  --accent-hover: var(--blue-200);   /* hover / pressed (lighter) */
+  --accent-rgb: 111,155,255;         /* blue-300 as numbers */
+  --accent-tint: rgba(111,155,255,0.14);
 
-  /* the light-blue mark can't hold white text, so fills use a deeper blue */
-  --accent-fill: #2f5fe0;  --accent-fill-hover: #3f6ff2;  --accent-fill-fg: #ffffff;
+  /* the light-blue mark can't hold white text, so fills use a deeper blue.
+     A hover moves away from what it sits on: marks lighten on the dark page,
+     fills deepen under their white text (blue-500 here would be 4.35:1). */
+  --accent-fill: var(--blue-600);  --accent-fill-hover: var(--blue-700);  --accent-fill-fg: #ffffff;
   --accent-fill-halo: rgba(111,155,255,0.20);
 }
 
@@ -121,7 +161,7 @@
 .prose code { font-size: 0.9em; background: var(--plate); padding: 2px 6px; border-radius: 3px; }
 .prose pre  { background: var(--plate); border: 1px solid var(--line); border-radius: 6px; padding: 1em; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
-.prose blockquote { border-left: 3px solid var(--line); margin: 1.5em 0; padding: 0.5em 0 0.5em 1em; color: var(--fg-3); }
+.prose blockquote { border-left: 3px solid var(--line); margin: 1.5em 0; padding: 0.5em 0 0.5em 1em; color: var(--fg-2); }
 /* KaTeX display equations: centered (from katex.css) + scroll on small screens */
 .prose .katex-display { margin: 1.5em 0; padding: 0.25em 0; overflow-x: auto; overflow-y: hidden; }
 /* Shiki code blocks (rehype-pretty-code): dark theme bg comes inline; tune the frame */

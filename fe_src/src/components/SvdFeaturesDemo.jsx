@@ -125,7 +125,7 @@ export default function SvdFeaturesDemo() {
       {/* controls */}
       <div className="flex flex-col gap-3 px-4 pb-4 pt-4">
         <div className="flex items-center gap-3">
-          <span className="w-8 shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--fg-3)]">k</span>
+          <span className="w-8 shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--fg-2)]">k</span>
           <input
             type="range"
             min={1}
@@ -171,7 +171,7 @@ export default function SvdFeaturesDemo() {
       {/* the curve */}
       <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         {data && <Curve sweep={data.meta.sweep} k={k} showWrong={showWrong} />}
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-3)]">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-2)]">
           <span>test accuracy vs axes kept, log scale</span>
           {at && (
             <>
@@ -203,7 +203,7 @@ export default function SvdFeaturesDemo() {
               <Tile key={i} pixels={px} offset={0} side={side} title={`axis ${i + 1}`} />
             ))}
           </div>
-          <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-3)]">
+          <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">
             the first {AXES_SHOWN} axes · grey is zero, white positive, black negative
           </div>
         </div>
@@ -227,7 +227,7 @@ function DigitRow({ label, pixels, n, side, className = "" }) {
           <Tile key={i} pixels={pixels} offset={i * side * side} side={side} />
         ))}
       </div>
-      <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-3)]">{label}</div>
+      <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">{label}</div>
     </div>
   );
 }

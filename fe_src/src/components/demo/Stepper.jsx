@@ -5,7 +5,7 @@ export default function Stepper({ label, value, min, max, step = 1, onChange, di
     "flex h-6 w-6 items-center justify-center rounded text-[var(--fg-2)] transition-colors hover:bg-[var(--line-soft)] hover:text-accent disabled:opacity-30";
   return (
     <div className="inline-flex items-center gap-1.5">
-      <span className="text-[11px] uppercase tracking-wider text-[var(--fg-3)]">{label}</span>
+      <span className="text-[11px] uppercase tracking-wider text-[var(--fg-2)]">{label}</span>
       <div className="inline-flex items-center rounded-md border border-[var(--line)] bg-[var(--plate)]">
         <button
           type="button"

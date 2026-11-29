@@ -285,11 +285,11 @@ export default function KMeansDemo() {
       {/* controls */}
       <div className="flex flex-col gap-2.5 px-4 pb-1 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-[11px] uppercase tracking-wider text-[var(--fg-3)]">init</span>
+          <span className="w-9 text-[11px] uppercase tracking-wider text-[var(--fg-2)]">init</span>
           <Segmented options={INIT_METHODS} value={init} onChange={handleInitChange} disabled={busy} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-[11px] uppercase tracking-wider text-[var(--fg-3)]">data</span>
+          <span className="w-9 text-[11px] uppercase tracking-wider text-[var(--fg-2)]">data</span>
           <Segmented options={DATASETS} value={dataset} onChange={handleDatasetChange} disabled={busy} />
         </div>
         <div className="flex flex-wrap items-center gap-4 pt-0.5">

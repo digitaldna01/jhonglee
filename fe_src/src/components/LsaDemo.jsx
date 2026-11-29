@@ -93,7 +93,7 @@ export default function LsaDemo() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="type a query…"
             maxLength={300}
-            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 py-1.5 text-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-3)] focus:border-accent-fill"
+            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 py-1.5 text-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-2)] focus:border-accent-fill"
           />
           <Button variant="fill" type="submit" disabled={busy || !query.trim()}>
             {busy ? "…" : "Search"}
@@ -104,7 +104,7 @@ export default function LsaDemo() {
               onClick={reset}
               disabled={busy}
               aria-label="Reset the search"
-              className="rounded-md border border-[var(--line)] bg-[var(--plate)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-3)] transition-colors hover:border-[var(--fg-3)] hover:text-[var(--fg-1)] disabled:opacity-40"
+              className="rounded-md border border-[var(--line)] bg-[var(--plate)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)] transition-colors hover:border-[var(--fg-2)] hover:text-[var(--fg-1)] disabled:opacity-40"
             >
               reset
             </button>
@@ -133,11 +133,11 @@ export default function LsaDemo() {
             {error}
           </p>
         ) : !data ? (
-          <p className="py-4 text-center font-mono text-xs text-[var(--fg-3)]">
+          <p className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
             search 18,846 newsgroup posts by meaning — 100 numbers per document
           </p>
         ) : results.length === 0 ? (
-          <p className="py-4 text-center font-mono text-xs text-[var(--fg-3)]">
+          <p className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
             none of those words are in the 20k-term vocabulary — the query
             vector is all zeros
           </p>
@@ -184,7 +184,7 @@ export default function LsaDemo() {
             {data.matched_terms.length ? data.matched_terms.join(" · ") : "—"}
           </span>
           {dropped.length > 0 && (
-            <span className="font-mono text-xs text-[var(--fg-3)] line-through">
+            <span className="font-mono text-xs text-[var(--fg-2)] line-through">
               {dropped.join(" · ")}
             </span>
           )}

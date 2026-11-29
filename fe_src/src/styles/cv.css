@@ -88,7 +88,7 @@
   line-height: 1.5;
   overflow-wrap: anywhere; /* never run under the title, whatever a post's stack says */
 }
-.cv-sub { display: block; color: var(--fg-3); } /* a project's stack, under its date */
+.cv-sub { display: block; color: var(--fg-2); } /* a project's stack, under its date */
 .cv-title {
   font-size: var(--body-md);
   color: var(--fg-1);

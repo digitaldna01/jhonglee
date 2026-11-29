@@ -129,13 +129,13 @@ export default function SvdDemo() {
       <div className="grid grid-cols-1 gap-3 px-4 pt-4 sm:grid-cols-2">
         <figure className="m-0">
           <canvas ref={origRef} width={w} height={h} className="block w-full rounded-md" style={{ aspectRatio: `${w} / ${h}` }} />
-          <figcaption className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-3)]">
+          <figcaption className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">
             original · {(w * h * 3).toLocaleString()} numbers
           </figcaption>
         </figure>
         <figure className="m-0">
           <canvas ref={reconRef} width={w} height={h} className="block w-full rounded-md" style={{ aspectRatio: `${w} / ${h}` }} />
-          <figcaption className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-3)]">
+          <figcaption className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">
             <span>
               {showResidual ? `thrown away at rank ${k} · ×${RESIDUAL_GAIN}` : `rank ${k}`}
               {stats && !showResidual && ` · ${(stats.numbers * 3).toLocaleString()} numbers`}
@@ -148,7 +148,7 @@ export default function SvdDemo() {
       {/* controls */}
       <div className="flex flex-col gap-3 px-4 pb-4 pt-4">
         <div className="flex items-center gap-3">
-          <span className="w-8 shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--fg-3)]">k</span>
+          <span className="w-8 shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--fg-2)]">k</span>
           <input
             type="range"
             min={1}
@@ -207,7 +207,7 @@ export default function SvdDemo() {
             ))}
           </svg>
         )}
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-3)]">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-2)]">
           <span>singular values σ₁…σ{K}, log scale</span>
           {stats && (
             <>
