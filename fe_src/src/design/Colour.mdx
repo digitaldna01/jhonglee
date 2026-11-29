@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from './blocks/Palette';
+import { TokenTable } from './blocks/TokenTable';
 
 <Meta title="Foundations/Colour" />
 
@@ -56,10 +56,11 @@ is ink-navy rather than black — pure black made the map's labels vanish and th
 
 ## Text
 
-Four greys, each a step further from the page. The line that matters is between `--fg-2` and `--fg-3`:
-**small text that carries information uses `--fg-2`**. `--fg-3` is for decoration — labels that repeat what
-is already visible, captions on a picture's frame — and `--fg-4` only divides (the `·` between items, the
-`/` before a count).
+Four greys from the Palette's grey scale, each a step further from the page. The line that matters is between
+`--fg-2` and `--fg-3`: **anything a reader needs is `--fg-2`** — body, captions, figure labels, the names of
+controls, status and empty-state lines, placeholders. `--fg-3` only decorates — eyebrows, section labels, index
+numbers, a gloss like 이재홍 beside the name — and `--fg-4` only divides (the `·` between items, the `/` before a
+count). Each role has the same APCA contrast in light and dark.
 
 <TokenTable
   rows={[
