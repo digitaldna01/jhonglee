@@ -11,7 +11,7 @@ export default function Segmented({ options, value, onChange, disabled }) {
             type="button"
             disabled={disabled}
             onClick={() => onChange(o.value)}
-            className={`rounded px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 ${
+            className={`rounded px-2.5 py-1 text-caption font-medium transition-colors disabled:opacity-40 ${
               active
                 ? "bg-accent-fill text-[var(--accent-fill-fg)]"
                 : "text-[var(--fg-2)] hover:bg-[var(--line-soft)] hover:text-accent"

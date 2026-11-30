@@ -92,7 +92,7 @@ function AssemblyControls({ status, playing, stage, onToggle, onScrub }) {
         className="min-w-32 flex-1 accent-[var(--accent)]"
         aria-label="assembly stage"
       />
-      <span className="text-[11px] text-[var(--fg-2)]">drag to orbit</span>
+      <span className="text-label text-[var(--fg-2)]">drag to orbit</span>
     </div>
   );
 }
@@ -254,7 +254,7 @@ export default function HeartAssembly() {
 
       <div ref={mountRef} className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
         {status !== "ready" && (
-          <div className="absolute inset-0 flex items-center justify-center text-xs text-[var(--fg-2)]">
+          <div className="absolute inset-0 flex items-center justify-center text-caption text-[var(--fg-2)]">
             {status === "loading" ? "loading the heart…" : "3D isn’t available in this browser"}
           </div>
         )}

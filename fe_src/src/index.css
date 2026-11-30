@@ -8,6 +8,27 @@
   --font-noto:  "Noto Sans KR", Arial, sans-serif;
   --font-mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
+
+/* ── Fixed type sizes ────────────────────────────────────
+   One ladder for body text and one for the chrome; they don't breathe with the
+   window. Declared in Tailwind's text-* namespace so JSX gets the same steps as
+   classes (text-body-sm, text-caption, text-label, text-meta…) and the CSS files
+   use the variables; `static` keeps every step emitted, used or not. The two
+   line-heights keep what text-sm / text-xs set before these replaced them. */
+@theme static {
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: calc(1.25 / 0.875);
+  --text-caption: 12px;
+  --text-caption--line-height: calc(1 / 0.75);
+
+  --text-wordmark: 15px;
+  --text-ui: 13px;        /* nav links, seed chips, CV role and contact links */
+  --text-meta: 11.5px;    /* mono meta: eyebrows, CV dates + section labels, contact corner */
+  --text-label: 11px;     /* mono labels: chat source line, card meta, control names */
+  --text-hint: 10.5px;    /* the smallest: wordmark home hint, counts, map labels on phones */
+}
 /* Brand utilities follow the theme-switching tokens below (inline so
    text-accent compiles to color: var(--accent), i.e. theme-aware). The names
    say the size rule: text-accent / border-accent for marks, bg-accent-fill for
@@ -22,25 +43,21 @@
 /* ── Fluid type & layout tokens ──────────────────────────
    Display sizes flow with the viewport instead of stepping at
    breakpoints: each clamp() is a straight line from its minimum
-   at 360px to its maximum at 1440px, held flat beyond. Body/UI
-   sizes stay fixed — chrome should not breathe with the window.
-   (slope = (max − min) / 10.8 per vw; intercept = min − 3.6 × slope) */
+   at 360px to its maximum at 1440px, held flat beyond. Body and chrome
+   sizes stay fixed (the ladders above) — chrome should not breathe with the window.
+   (slope = (max − min) / 10.8 per vw; intercept = min − 3.6 × slope)
+   Every step stays on the ladder whether or not anything uses it yet —
+   a new size picks a step; Storybook's Type page checks each is on its line. */
 :root {
   --d1: clamp(40px, 29.33px + 2.963vw, 72px);   /* 40 → 72 */
-  --h1: clamp(32px, 22.67px + 2.593vw, 60px);   /* 32 → 60 */
+  --h1: clamp(32px, 22.67px + 2.593vw, 60px);   /* 32 → 60 — kept as the ladder's step, used or not */
   --h2: clamp(28px, 21.33px + 1.852vw, 48px);   /* 28 → 48 */
   --h3: clamp(22px, 17.33px + 1.296vw, 36px);   /* 22 → 36 */
   --h4: clamp(20px, 16.67px + 0.926vw, 30px);   /* 20 → 30 */
-  --body-lg: 18px;  --body-md: 16px;  --body-sm: 14px;  --caption: 12px;
   --layout-margin: clamp(20px, 6vw, 80px);          /* page side padding */
   --layout-gutter: clamp(16px, 12px + 1vw, 24px);   /* grid gaps */
 
-  /* v2 chrome type scale + fixed page gutter (navbar, CV, landing dock) */
-  --text-wordmark: 15px;
-  --text-ui: 13px;        /* nav links, seed chips */
-  --text-label: 11px;     /* mono labels: node labels, cite chips, drawer links */
-  --text-meta: 11.5px;    /* mono meta: eyebrows, CV dates + section labels, contact corner */
-  --text-hint: 10.5px;    /* wordmark home hint, chat foot */
+  /* fixed page gutter of the chrome (navbar, CV, landing dock) */
   --gutter: 22px;
 }
 
@@ -55,7 +72,8 @@
    Grey: the same hue, drained — chroma highest mid-scale, least at the ends.
    Grounds sit in small steps at both ends; the text steps are spaced so each
    text role has the same APCA contrast in light and dark (fg-2 ≈ Lc 75,
-   fg-3 ≈ 50, fg-4 ≈ 30). No grey-700: no role uses it. */
+   fg-3 ≈ 50, fg-4 ≈ 30). Like every ladder here, a step stays whether or
+   not a role uses it yet (grey-700, the blues 100/400/900). */
 :root {
   --blue-100: #a7c3ff;   /* L 81.8 */
   --blue-200: #8bafff;   /* L 76.1 */
@@ -74,6 +92,7 @@
   --grey-400: #959ba8;   /* L 69   fg-3, both themes */
   --grey-500: #747a88;   /* L 58   dark fg-4 */
   --grey-600: #5a616e;   /* L 49   light fg-2 */
+  --grey-700: #3f4551;   /* L 39   not used yet */
   --grey-800: #262b37;   /* L 29   dark mat */
   --grey-850: #1a1e27;   /* L 23.5 dark plates */
   --grey-900: #14171f;   /* L 20.5 dark page · light fg-1 */
@@ -154,7 +173,7 @@
 .prose h1 { font-size: var(--h2); }
 .prose h2 { font-size: var(--h3); }
 .prose h3 { font-size: var(--h4); }
-.prose h4, .prose h5 { font-size: var(--body-lg); }
+.prose h4, .prose h5 { font-size: var(--text-body-lg); }
 .prose p  { margin: 0 0 1em; }
 .prose a  { color: var(--accent); text-underline-offset: 3px; }
 .prose a:hover { color: var(--accent-hover); }

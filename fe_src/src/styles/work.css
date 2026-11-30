@@ -44,7 +44,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--body-sm);
+  font-size: var(--text-body-sm);
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -67,14 +67,14 @@
 .proj-title .ampersand { font-weight: 300; } /* one emphasis per headline: "Ideas" */
 
 .proj-lede {
-  font-size: var(--body-md);
+  font-size: var(--text-body-md);
   line-height: 1.65;
   color: var(--fg-2);
   margin: 20px 0 0;
   max-width: 56ch;
   font-weight: 300;
 }
-@media (min-width: 1280px) { .proj-lede { font-size: var(--body-lg); } }
+@media (min-width: 1280px) { .proj-lede { font-size: var(--text-body-lg); } }
 
 .proj-stats {
   display: grid;
@@ -91,7 +91,7 @@
   color: var(--fg-1);
 }
 .proj-stat-label {
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -142,7 +142,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -152,7 +152,7 @@
 .proj-filter-mobile-select {
   min-width: 0;             /* on the narrowest phones the filter gives way, not the page */
   font-family: inherit;
-  font-size: var(--body-sm);
+  font-size: var(--text-body-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -174,7 +174,7 @@
 .proj-filter {
   position: relative;
   padding: 8px 4px;
-  font-size: var(--body-sm);
+  font-size: var(--text-body-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -200,7 +200,7 @@
 .proj-filter-count {
   display: inline-block;
   margin-left: 6px;
-  font-size: 10px;
+  font-size: var(--text-hint);
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--fg-4);
@@ -217,14 +217,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: var(--text-hint);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-2);
 }
 @media (min-width: 768px) {
-  .proj-sort { font-size: 11px; }
+  .proj-sort { font-size: var(--text-label); }
 }
 /* the word "Sort" only where there is room; the select is self-explanatory
    ("Newest ▾") and keeps its name through aria-label */
@@ -234,7 +234,7 @@
 }
 .proj-sort-select {
   font-family: inherit;
-  font-size: var(--body-sm);
+  font-size: var(--text-body-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -300,5 +300,5 @@
 /* Empty state */
 .proj-empty { text-align: center; padding: 96px 0; color: var(--fg-2); }
 .proj-empty-title { font-size: var(--h4); font-weight: 400; color: var(--fg-2); margin: 0 0 8px; }
-.proj-empty p { margin: 0; font-size: var(--body-sm); }
+.proj-empty p { margin: 0; font-size: var(--text-body-sm); }
 

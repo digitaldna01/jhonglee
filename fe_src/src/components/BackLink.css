@@ -16,7 +16,7 @@
   padding: 0;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-caption);
   letter-spacing: 0.02em;
   color: var(--fg-2);
   text-decoration: none;

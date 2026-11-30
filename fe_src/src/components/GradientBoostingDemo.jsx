@@ -282,7 +282,7 @@ export default function GradientBoostingDemo() {
       {/* controls */}
       <div className="flex flex-col gap-2.5 px-4 pb-1 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-[11px] uppercase tracking-wider text-[var(--fg-2)]">data</span>
+          <span className="w-9 text-label uppercase tracking-wider text-[var(--fg-2)]">data</span>
           <Segmented options={DATASETS} value={dataset} onChange={setDataset} />
           <Button
             variant="quiet"
@@ -294,7 +294,7 @@ export default function GradientBoostingDemo() {
         <div className="flex flex-wrap items-center gap-4 pt-0.5">
           <Stepper label="depth" value={depth} min={1} max={3} onChange={(v) => setDepth(v)} />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] uppercase tracking-wider text-[var(--fg-2)]">η rate</span>
+            <span className="text-label uppercase tracking-wider text-[var(--fg-2)]">η rate</span>
             <Segmented options={RATES} value={eta} onChange={setEta} />
           </div>
         </div>
@@ -327,7 +327,7 @@ export default function GradientBoostingDemo() {
         </Button>
         <div className="ml-auto flex items-center gap-2.5">
           {state && state.mses.length > 1 && <Sparkline values={state.mses} />}
-          <span className="font-mono text-[11px] tabular-nums text-[var(--fg-2)]">
+          <span className="font-mono text-label tabular-nums text-[var(--fg-2)]">
             {state ? `${state.trees} trees` : ""}
           </span>
         </div>

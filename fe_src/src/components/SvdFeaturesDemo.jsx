@@ -125,7 +125,7 @@ export default function SvdFeaturesDemo() {
       {/* controls */}
       <div className="flex flex-col gap-3 px-4 pb-4 pt-4">
         <div className="flex items-center gap-3">
-          <span className="w-8 shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--fg-2)]">k</span>
+          <span className="w-8 shrink-0 font-mono text-caption uppercase tracking-wider text-[var(--fg-2)]">k</span>
           <input
             type="range"
             min={1}
@@ -136,17 +136,17 @@ export default function SvdFeaturesDemo() {
             aria-label="Number of axes"
             className="w-full accent-[var(--accent)]"
           />
-          <span className="w-10 shrink-0 text-right font-mono text-sm tabular-nums text-[var(--fg-1)]">{k}</span>
+          <span className="w-10 shrink-0 text-right font-mono text-body-sm tabular-nums text-[var(--fg-1)]">{k}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] uppercase tracking-wider text-[var(--fg-3)]">try</span>
+          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">try</span>
           {PRESETS.map((p) => (
             <button
               key={p}
               type="button"
               disabled={!data}
               onClick={() => setK(p)}
-              className={`rounded-full border px-2.5 py-0.5 font-mono text-xs tabular-nums transition-colors disabled:opacity-40 ${
+              className={`rounded-full border px-2.5 py-0.5 font-mono text-caption tabular-nums transition-colors disabled:opacity-40 ${
                 p === k
                   ? "border-accent text-accent"
                   : "border-[var(--line)] bg-[var(--plate)] text-[var(--fg-2)] hover:border-accent hover:text-accent"
@@ -155,7 +155,7 @@ export default function SvdFeaturesDemo() {
               {p}
             </button>
           ))}
-          <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-[var(--fg-2)]">
+          <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-caption text-[var(--fg-2)]">
             <input
               type="checkbox"
               checked={showWrong}
@@ -171,7 +171,7 @@ export default function SvdFeaturesDemo() {
       {/* the curve */}
       <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
         {data && <Curve sweep={data.meta.sweep} k={k} showWrong={showWrong} />}
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--fg-2)]">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-label tabular-nums text-[var(--fg-2)]">
           <span>test accuracy vs axes kept, log scale</span>
           {at && (
             <>
@@ -203,7 +203,7 @@ export default function SvdFeaturesDemo() {
               <Tile key={i} pixels={px} offset={0} side={side} title={`axis ${i + 1}`} />
             ))}
           </div>
-          <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">
+          <div className="mt-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-2)]">
             the first {AXES_SHOWN} axes · grey is zero, white positive, black negative
           </div>
         </div>
@@ -227,7 +227,7 @@ function DigitRow({ label, pixels, n, side, className = "" }) {
           <Tile key={i} pixels={pixels} offset={i * side * side} side={side} />
         ))}
       </div>
-      <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)]">{label}</div>
+      <div className="mt-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-2)]">{label}</div>
     </div>
   );
 }
@@ -284,20 +284,28 @@ function Curve({ sweep, k, showWrong }) {
   const pts = (key) => sweep.filter((r) => r[key] != null).map((r) => `${x(r.k).toFixed(1)},${y(r[key]).toFixed(1)}`).join(" ");
   const guides = [0.5, 0.9];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-24 w-full" aria-label="Accuracy against number of axes">
+    <div className="relative">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-24 w-full" aria-label="Accuracy against number of axes">
+        {guides.map((g) => (
+          <line key={g} x1={padL} x2={W - padR} y1={y(g)} y2={y(g)} stroke="var(--line-soft)" strokeWidth="0.5" />
+        ))}
+        {showWrong && (
+          <polyline points={pts("wrong_acc")} fill="none" stroke="var(--fg-2)" strokeWidth="1.5" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+        )}
+        <polyline points={pts("acc")} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <line x1={x(k)} x2={x(k)} y1={padT} y2={H - padB} stroke="var(--fg-3)" strokeWidth="1" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      {/* the % labels sit outside the SVG: it stretches to the frame's width
+          (preserveAspectRatio="none"), and text inside would stretch with it */}
       {guides.map((g) => (
-        <g key={g}>
-          <line x1={padL} x2={W - padR} y1={y(g)} y2={y(g)} stroke="var(--line-soft)" strokeWidth="0.5" />
-          <text x={W - padR} y={y(g) - 2} textAnchor="end" fontSize="8" fill="var(--fg-3)" fontFamily="ui-monospace, monospace">
-            {Math.round(g * 100)}%
-          </text>
-        </g>
+        <span
+          key={g}
+          className="pointer-events-none absolute font-mono text-label leading-none text-[var(--fg-3)]"
+          style={{ right: `${(padR / W) * 100}%`, top: `${((y(g) - 2) / H) * 100}%`, transform: "translateY(-100%)" }}
+        >
+          {Math.round(g * 100)}%
+        </span>
       ))}
-      {showWrong && (
-        <polyline points={pts("wrong_acc")} fill="none" stroke="var(--fg-2)" strokeWidth="1.5" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
-      )}
-      <polyline points={pts("acc")} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-      <line x1={x(k)} x2={x(k)} y1={padT} y2={H - padB} stroke="var(--fg-3)" strokeWidth="1" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-    </svg>
+    </div>
   );
 }

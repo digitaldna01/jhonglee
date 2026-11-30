@@ -5,7 +5,7 @@
      ghost    Reset
    Other <button> props pass through; `type` defaults to "button". */
 const BASE =
-  "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+  "inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-caption font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
 const VARIANTS = {
   fill: "bg-accent-fill text-[var(--accent-fill-fg)] hover:bg-accent-fill-hover",

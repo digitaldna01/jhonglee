@@ -23,7 +23,7 @@
 }
 .cv-name {
   margin: 0;
-  font-size: clamp(30px, 5vw, 46px);
+  font-size: var(--h1);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.04;
@@ -33,7 +33,7 @@
 .cv-role {
   margin: 18px 0 0;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--text-ui);
   letter-spacing: 0.04em;
   color: var(--accent-hover);
   text-transform: lowercase;
@@ -41,7 +41,7 @@
 .cv-intro {
   margin: 22px 0 0;
   max-width: 62ch;
-  font-size: 15.5px;
+  font-size: var(--text-body-md);
   line-height: 1.66;
   color: var(--fg-2);
   text-wrap: pretty;
@@ -49,7 +49,7 @@
 .cv-contacts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
 .cv-contacts a {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--text-ui);
   color: var(--accent-hover);
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -90,7 +90,7 @@
 }
 .cv-sub { display: block; color: var(--fg-2); } /* a project's stack, under its date */
 .cv-title {
-  font-size: var(--body-md);
+  font-size: var(--text-body-md);
   color: var(--fg-1);
   line-height: 1.45;
   text-wrap: pretty;

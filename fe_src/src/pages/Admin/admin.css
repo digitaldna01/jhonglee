@@ -18,10 +18,10 @@
   color: var(--fg-1);
 }
 .admin-field input:focus-visible { outline: none; border-color: var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-fill-halo); }
-.admin-error { margin: 0 0 14px; color: var(--fg-2); font-size: 14px; }
+.admin-error { margin: 0 0 14px; color: var(--fg-2); font-size: var(--text-body-sm); }
 .admin-btn {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-body-sm);
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -46,7 +46,7 @@
   text-decoration: none;
 }
 .admin-row:hover .admin-title { color: var(--accent-hover); }
-.admin-title { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-title { font-size: var(--text-body-md); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-title em { color: var(--fg-2); font-style: normal; }
 .admin-meta {
   flex: none;

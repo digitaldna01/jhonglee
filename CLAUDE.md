@@ -63,6 +63,9 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
   읽는 사람에게 필요한 글씨(캡션·이름표·상태·placeholder 포함)는 `--fg-2`, `--fg-3`은 장식, `--fg-4`는 구분점만.
   근거와 수치는 Storybook Foundations/Palette·Colour.
   데모 캔버스 안의 데이터 색(군집 팔레트 등)은 작업물이라 예외.
+- **글자 크기는 Type 사다리에서만.** CSS는 `var(--text-body-sm)`·`var(--text-label)`·`var(--h2)` 같은 토큰, JSX는 같은 이름의 Tailwind 클래스
+  (`text-body-sm`, `text-caption`, `text-label`…). `font-size: 13px`, `text-[11px]`, `text-xs`처럼 숫자로 쓰지 않는다(작품 안 캔버스·StudyBook은 예외).
+  칸은 안 써도 남긴다 — 새 크기는 칸을 고른다. 사다리와 규칙은 Storybook Foundations/Type.
 - 모바일 레이아웃 확인은 `screenshot.mjs --width 390`(Playwright 터치 기기 에뮬레이션 — `(hover: none)`도 폰처럼 맞는다).
   출력의 `scrollWidth · innerWidth`가 390이 아니면 진짜 가로 넘침이다. 헤드리스 Chrome의 `--window-size`는 약 500px 아래로
   안 내려가서 잘린 이미지가 가짜 오버플로처럼 보이니 쓰지 말 것. 설치된 Chrome을 직접 띄우면 macOS가 "앱 수정 차단" 알림을 낸다.

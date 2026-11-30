@@ -93,7 +93,7 @@ export default function LsaDemo() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="type a query…"
             maxLength={300}
-            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 py-1.5 text-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-2)] focus:border-accent-fill"
+            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 py-1.5 text-body-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-2)] focus:border-accent-fill"
           />
           <Button variant="fill" type="submit" disabled={busy || !query.trim()}>
             {busy ? "…" : "Search"}
@@ -104,21 +104,21 @@ export default function LsaDemo() {
               onClick={reset}
               disabled={busy}
               aria-label="Reset the search"
-              className="rounded-md border border-[var(--line)] bg-[var(--plate)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--fg-2)] transition-colors hover:border-[var(--fg-2)] hover:text-[var(--fg-1)] disabled:opacity-40"
+              className="rounded-md border border-[var(--line)] bg-[var(--plate)] px-2.5 py-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-2)] transition-colors hover:border-[var(--fg-2)] hover:text-[var(--fg-1)] disabled:opacity-40"
             >
               reset
             </button>
           )}
         </form>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] uppercase tracking-wider text-[var(--fg-3)]">try</span>
+          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">try</span>
           {EXAMPLES.map((q) => (
             <button
               key={q}
               type="button"
               disabled={busy}
               onClick={() => runExample(q)}
-              className="rounded-full border border-[var(--line)] bg-[var(--plate)] px-2.5 py-0.5 text-xs text-[var(--fg-2)] transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
+              className="rounded-full border border-[var(--line)] bg-[var(--plate)] px-2.5 py-0.5 text-caption text-[var(--fg-2)] transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
             >
               {q}
             </button>
@@ -129,15 +129,15 @@ export default function LsaDemo() {
       {/* results */}
       <div className="border-t border-[var(--line)] px-4 py-3">
         {error ? (
-          <p role="alert" className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
+          <p role="alert" className="py-4 text-center font-mono text-caption text-[var(--fg-2)]">
             {error}
           </p>
         ) : !data ? (
-          <p className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
+          <p className="py-4 text-center font-mono text-caption text-[var(--fg-2)]">
             search 18,846 newsgroup posts by meaning — 100 numbers per document
           </p>
         ) : results.length === 0 ? (
-          <p className="py-4 text-center font-mono text-xs text-[var(--fg-2)]">
+          <p className="py-4 text-center font-mono text-caption text-[var(--fg-2)]">
             none of those words are in the 20k-term vocabulary — the query
             vector is all zeros
           </p>
@@ -146,13 +146,13 @@ export default function LsaDemo() {
             {results.map((r) => (
               <li key={r.doc_id} className="flex flex-col gap-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[11px] tabular-nums text-[var(--fg-3)]">
+                  <span className="font-mono text-label tabular-nums text-[var(--fg-3)]">
                     {r.rank}
                   </span>
-                  <span className="font-mono text-xs font-semibold text-accent">
+                  <span className="font-mono text-caption font-semibold text-accent">
                     {r.category}
                   </span>
-                  <span className="ml-auto font-mono text-[11px] tabular-nums text-[var(--fg-2)]">
+                  <span className="ml-auto font-mono text-label tabular-nums text-[var(--fg-2)]">
                     cos {r.score.toFixed(3)}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export default function LsaDemo() {
                     }}
                   />
                 </div>
-                <p className="line-clamp-3 text-[13px] leading-snug text-[var(--fg-2)]">
+                <p className="line-clamp-3 text-body-sm leading-snug text-[var(--fg-2)]">
                   {r.snippet || <em>(empty post)</em>}
                 </p>
               </li>
@@ -177,14 +177,14 @@ export default function LsaDemo() {
       {/* footer — what the search actually saw */}
       {data && asked && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-2.5">
-          <span className="text-[11px] uppercase tracking-wider text-[var(--fg-3)]">
+          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">
             searched as
           </span>
-          <span className="font-mono text-xs text-[var(--fg-1)]">
+          <span className="font-mono text-caption text-[var(--fg-1)]">
             {data.matched_terms.length ? data.matched_terms.join(" · ") : "—"}
           </span>
           {dropped.length > 0 && (
-            <span className="font-mono text-xs text-[var(--fg-2)] line-through">
+            <span className="font-mono text-caption text-[var(--fg-2)] line-through">
               {dropped.join(" · ")}
             </span>
           )}
