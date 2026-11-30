@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/demo/Chip.stories';
+
+<Meta of={Stories} />
+
+# Chip
+
+A suggestion to try — a preset value or an example query — as a pill. A press sets a value or runs a query; a
+chip never holds a value of its own.
+
+<Canvas of={Stories.Presets} />
+
+## Two kinds
+
+| Kind | `selected` | Example |
+|---|---|---|
+| **Preset** | given — the one in force is marked | SVD's ranks 1 · 5 · 20 · 50 · 100, beside the rank slider |
+| **Example** | left out — nothing stays selected | LSA's example queries, which fill the search and run it |
+
+<Canvas of={Stories.Examples} />
+
+## Look
+
+- **24px tall** — smaller than a control (32), because chips are suggestions, in a row of their own after a
+  `Label` ("TRY").
+- **Pill** (`rounded-full`): the only round-ended thing in the kit, so a suggestion never looks like a button.
+- **Selected** is the same pale wash of ink as [Segmented](?path=/docs/components-demo-segmented--docs), with an ink
+  border. At rest: `--plate`, `--line` border, `--fg-2` words; on hover the border and words turn ink.
+- Numbers take `font-mono tabular-nums`, so a row of them lines up; queries stay in the sans.
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Props
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Accessibility
+
+- A preset with `selected` is a toggle button (`aria-pressed`); an example is a plain button.
+- 24px meets WCAG 2.2's minimum target.
+
+## Don't
+
+- Don't make chips the only way to set a value — presets sit beside the slider that holds it.
+- Don't use a chip for the main action; that is a `fill` [Button](?path=/docs/components-demo-button--docs).

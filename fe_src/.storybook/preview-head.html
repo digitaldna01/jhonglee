@@ -5,3 +5,10 @@
   href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
   rel="stylesheet"
 />
+<style>
+  /* docs tables follow the site's lines in both themes — Storybook's own zebra
+     stripe is a fixed mid-grey that glares on the dark ground */
+  .sbdocs.sbdocs-content table tr:nth-of-type(2n) { background: var(--line-soft); }
+  .sbdocs.sbdocs-content table th,
+  .sbdocs.sbdocs-content table td { border-color: var(--line); }
+</style>

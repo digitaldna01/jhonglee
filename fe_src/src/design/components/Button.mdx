@@ -1,0 +1,68 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from '../../components/demo/Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+A demo's action — the thing the reader presses to make the work move. Four looks, one per role, all 32px tall so
+they sit level with every other control in the kit.
+
+<Canvas of={ButtonStories.Variants} />
+
+## Which one
+
+- **`fill`** — the main action: Run, Add 10, Search, Assemble. **One per frame**: solid ink is the one thing to press,
+  so the eye finds it first.
+- **`outline`** — the step beside the main action: Step, Add tree. On hover it takes a pale wash of ink, never the
+  fill, so it doesn't become a second main action.
+- **`quiet`** — a side action among the controls, not in the action bar: New data.
+- **`ghost`** — Reset. Undoing is not the way forward, so it carries no border and no colour until hovered.
+
+In the action bar the order is the reading order of a run — the step, the main action, then Reset.
+
+<Canvas of={ButtonStories.InABar} />
+
+## Icons
+
+An icon goes before the words and says what the press does, not what the demo is about. They come from IBM Carbon
+(`components/Icon.jsx`), at 14px in the text's colour.
+
+<Canvas of={ButtonStories.Icons} />
+
+- **`play`** — one step forward (Step, Add tree), or start playing (Assemble).
+- **`skip`** — jump ahead: to the converged result (Run), or several steps at once (Add 10). Run does not animate,
+  so it is a skip, not a play.
+- **`pause`** — while something plays; the same button swaps back to `play`.
+- **`renew`** — draw new data.
+
+## States
+
+<Canvas of={ButtonStories.States} />
+
+- **Hover** (pointer devices only — touch screens skip it): `fill` deepens to `--accent-fill-hover`; `outline` takes
+  `--accent-tint`; `quiet` turns its border and words ink; `ghost` takes `--line-soft` and ink words.
+- **Focus**: the site's focus ring, a 2px ink outline 2px out, from the keyboard only.
+- **Disabled**: 40% opacity and a not-allowed cursor. Nothing changes colour, and the words stay, so the reader can
+  still see what will be possible.
+
+## Props
+
+Change a prop below and the button above it follows.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Accessibility
+
+- It is a real `<button>`, `type="button"` unless it submits a form.
+- Icons are decoration (`aria-hidden`); the words name the action. The kit has no icon-only button — if one is ever
+  needed, it takes an `aria-label`.
+- 32px tall, above WCAG 2.2's 24px minimum target.
+
+## Don't
+
+- Don't put a second `fill` in a frame — the action beside the main one is `outline`.
+- Don't use an icon without words, or an icon for decoration.
+- Don't style a `<button>` by hand in a demo; if a look is missing, add a variant here.

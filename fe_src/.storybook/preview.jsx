@@ -36,6 +36,19 @@ export default {
   initialGlobals: { theme: 'light' },
   decorators: [withTheme, withRouter],
   parameters: {
+    // the sidebar reads like the system: the idea, then the values, then the parts
+    options: {
+      storySort: {
+        order: [
+          'Introduction',
+          'Foundations',
+          ['Colour', 'Palette', 'Type', 'Space', 'Shape', 'Motion'],
+          'Components',
+          ['Demo', ['Overview', 'Frame', 'Button', 'Segmented', 'Stepper', 'Chip'], '*'],
+          '*',
+        ],
+      },
+    },
     docs: { container: ThemedDocs },
     backgrounds: { disable: true },
     viewport: {

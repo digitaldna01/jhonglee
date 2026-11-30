@@ -42,6 +42,7 @@
     "playwright": "^1.65.1",
     "rehype-pretty-code": "^0.14.3",
     "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^5.2.0",
     "shiki": "^4.1.0",
     "storybook": "^10.6.7",

@@ -1,0 +1,42 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FrameStories from '../../components/demo/Frame.stories';
+
+<Meta title="Components/Demo/Overview" />
+
+# Demo kit
+
+The parts every post demo is built from, in `components/demo`, so six demos read as one family. Each demo keeps
+only what is its own — its plot, its data, its wording.
+
+<Canvas of={FrameStories.Anatomy} />
+
+| Part | What it is | Page |
+|---|---|---|
+| `Frame` | the card: the demo's name, one live readout | [Frame](?path=/docs/components-demo-frame--docs) |
+| `Section` | a band ruled off below the header; `plate` for the instrument | [Frame](?path=/docs/components-demo-frame--docs) |
+| `Label` | the name of a control or a readout | [Frame](?path=/docs/components-demo-frame--docs) |
+| `Sparkline` | a run's history in a line | [Frame](?path=/docs/components-demo-frame--docs) |
+| `Button` | the actions: `fill` · `outline` · `quiet` · `ghost`, with an icon | [Button](?path=/docs/components-demo-button--docs) |
+| `Segmented` | a few mutually exclusive choices | [Segmented](?path=/docs/components-demo-segmented--docs) |
+| `Stepper` | a number moved a step at a time | [Stepper](?path=/docs/components-demo-stepper--docs) |
+| `Chip` | a preset or an example to try | [Chip](?path=/docs/components-demo-chip--docs) |
+
+## Rules
+
+These hold across the parts; each part's page has its own detail.
+
+- **One solid ink per frame.** The `fill` button is the one thing to press; everything else stays quiet, so the
+  eye finds it first.
+- **Selection is a pale wash of ink** — the chosen segment, the chip in force, the outline button's hover:
+  `--accent-tint` behind `--accent`. A selection is a state, not an action, so it is never a fill.
+- **One height.** Buttons, Segmented and Stepper are 32px, so a row of mixed controls sits level; chips are 24px.
+- **The plate is the instrument, the mat holds the work.**
+- **Labels are readable**: `Label`, in `--fg-2`, never `--fg-3`.
+- **Disabled** is 40% opacity; nothing changes colour.
+- Sliders and checkboxes stay native, tinted with `accent-color`.
+
+## Don't
+
+- Don't give a frame a second `fill` button — the step beside the main action is `outline`.
+- Don't hand-make a pill, a band or a label in a demo; if the kit lacks a part, add it here.
+- Don't write a control's height or padding by hand next to kit parts — it will sit off their line.

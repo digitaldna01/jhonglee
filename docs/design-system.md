@@ -26,6 +26,10 @@
 - **모서리·그림자**: `var(--radius-*)`(JSX는 `rounded-*`), 원은 50%. 그림자는 높이로 고른다(`--shadow-1` 놓임,
   `--shadow-2` 떠 있음, `--shadow-3` 덮음, 포커스는 `--ring`).
 - **움직임**: 곡선은 `--ease-out` 하나, 시간은 `--dur-fast`·`--dur-base`·`--dur-slow`·`--dur-slower` 중 하나. 반복 애니메이션은 예외.
+- **컴포넌트 페이지**: 부품마다 문서 한 장(`fe_src/src/design/components/<이름>.mdx`가 `<Meta of={스토리}>`로 붙는다). 스토리는
+  `tags: ['!dev']`로 사이드바에서 숨기고 문서 안에서만 보인다. 순서는 소개와 대표 화면 → 언제 쓰나 → 해부(값) → 상태 →
+  Props(조작 표) → 접근성 → Don't. 작은 부품은 쓰이는 곳의 페이지에 묶는다(Section·Label·Sparkline은 Frame). Overview에는 부품을
+  넘나드는 규칙만. 표는 GFM(Storybook 문서에만 켰다 — 포스트에는 없다).
 - **검사**: Storybook의 Foundations 페이지마다 첫 줄이 사이트의 CSS·JSX 원본을 읽어, 사다리 밖 값을 파일:줄로 보여 준다.
   고친 뒤 그 줄이 "All … sit on the ladder"인지 본다.
 - **대비**: 새 글씨 색은 Storybook Colour 표의 WCAG 비율과 APCA Lc로 확인한다. 정보를 담은 작은 글씨는 `--fg-2`.
@@ -232,5 +236,5 @@
 - 값: `fe_src/src/index.css`(팔레트, 역할, 글자 사다리). 팔레트의 매개변수: `fe_src/src/design/blocks/scales.js`.
 - 보기와 검사: Storybook Foundations/Colour(역할, WCAG·APCA), Palette(스케일, 역할 → 단계, `index.css`와의 일치 검사),
   Type(글꼴, 사다리 그래프, 직선·순서 검사), Space·Shape·Motion(사다리와 규칙). Type·Space·Shape·Motion은 사이트 소스 검사도.
-  2단계부터 컴포넌트별 페이지.
+  컴포넌트: Components/Demo — Overview(구성도, 공통 규칙), Frame(Section·Label·Sparkline 포함), Button, Segmented, Stepper, Chip.
 - 요약 규칙: `CLAUDE.md`의 "프론트 / 디자인".

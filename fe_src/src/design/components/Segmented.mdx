@@ -1,0 +1,67 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/demo/Segmented.stories';
+
+<Meta of={Stories} />
+
+# Segmented
+
+A few mutually exclusive choices — a dataset, an init method, a learning rate — laid out at once, so the reader
+sees every option without opening anything. It takes the place of a `<select>` in a demo.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+| The value is… | Use |
+|---|---|
+| one of two to five named choices that fit on a line | **Segmented** |
+| a number in a small range, moved a step at a time | [Stepper](?path=/docs/components-demo-stepper--docs) |
+| a number in a wide range the reader sweeps (rank 1–200) | a native slider, with Chips for presets beside it |
+| a suggestion to try once (an example query) | [Chip](?path=/docs/components-demo-chip--docs) |
+
+A native `<select>` hides its options and looks different on every system, so demos don't use one.
+
+## Selection
+
+The chosen segment is a **pale wash of ink** — `--accent-tint` behind `--accent` words — never a fill, because solid
+ink is kept for the frame's one main action. The others are `--fg-2`; on hover they take `--line-soft` and ink
+words.
+
+Values need not be strings; the label is what shows.
+
+<Canvas of={Stories.Numbers} />
+
+## Anatomy
+
+| Part | Value |
+|---|---|
+| Box | 32px tall, `--plate`, 1px `--line` border, `rounded-md` (6px), 2px inside |
+| Segment | 26px tall, 10px each side, `rounded` (4px = 6 − 2, so the corners nest) |
+| Gap | 2px between segments |
+| Words | `text-caption`, medium |
+
+[Stepper](?path=/docs/components-demo-stepper--docs) is built the same way, so the two sit level in a row.
+
+## States
+
+<Canvas of={Stories.States} />
+
+Disabled turns off every segment at once, at 40% — the demos do this while they compute.
+
+## Props
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Accessibility
+
+- The box is a named group (`role="group"`, `aria-label` from `label`), so a screen reader hears "data, group".
+- Each segment is a toggle button: the chosen one is `aria-pressed="true"`.
+- Pass `label` the same word as the `Label` beside it — the visible word is not linked to the group by itself.
+
+## Don't
+
+- Don't fill the chosen segment with solid ink.
+- Don't use it for more choices than fit on a phone's line — on 390px it wraps, and past five it stops reading as
+  one control.
