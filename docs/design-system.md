@@ -239,6 +239,6 @@
 
 - 값: `fe_src/src/index.css`(팔레트, 역할, 글자 사다리). 팔레트의 매개변수: `fe_src/src/design/blocks/scales.js`.
 - 보기와 검사: Storybook Foundations/Colour(역할, WCAG·APCA), Palette(스케일, 역할 → 단계, `index.css`와의 일치 검사),
-  Type(글꼴, 사다리 그래프, 직선·순서 검사), Space·Shape·Motion(사다리와 규칙). Type·Space·Shape·Motion은 사이트 소스 검사도.
+  Type(글꼴, 사다리 그래프, 직선·순서 검사), Space·Shape·Motion(사다리와 규칙), Icons(세트, 크기, 규칙). Type·Space·Shape·Motion·Icons는 사이트 소스 검사도.
   컴포넌트: Components/Demo — Overview(구성도, 공통 규칙), Frame(Section·Label·Sparkline 포함), Button, Segmented, Stepper, Chip.
 - 요약 규칙: `CLAUDE.md`의 "프론트 / 디자인".

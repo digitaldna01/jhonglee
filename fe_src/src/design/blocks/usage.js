@@ -117,4 +117,27 @@ export function typeOffLadder() {
   return { checked: decls.length, off };
 }
 
+/* Icons: every icon is the Icon component (Carbon) or the one OnwardArrow. No
+   hand-drawn <svg> outside the drawings — the Icon component itself, Sparkline
+   and the demos' own charts — and no arrow or play sign typed as a character,
+   which the sans would leave to some other font. Comments are left out. */
+const DRAWINGS = /(\/Icon\/index|\/demo\/Sparkline|Demo|\/HeartAssembly)\.jsx$/;
+const GLYPHS = /[▸▶◀↻✕☰↗↖←→⟶‹›]/;
+export function iconsOffLadder() {
+  const off = [];
+  let uses = 0;
+  for (const [path, raw] of Object.entries(JSX)) {
+    const text = raw.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' ')).replace(/(^|[^:])\/\/.*$/gm, '$1');
+    uses += (text.match(/<(Icon|OnwardArrow)\b/g) ?? []).length;
+    text.split('\n').forEach((line, i) => {
+      if (/<svg\b/.test(line) && !DRAWINGS.test(path)) off.push(`${short(path)}:${i + 1} a hand-drawn <svg>`);
+      if (GLYPHS.test(line)) off.push(`${short(path)}:${i + 1} a typed ${line.match(GLYPHS)[0]}`);
+    });
+  }
+  for (const d of declarations(/^content$/)) {
+    if (GLYPHS.test(d.value)) off.push(`${d.file}:${d.line} ${d.selector} { content: ${d.value} }`);
+  }
+  return { checked: uses, off };
+}
+
 export const sourceCounts = { css: Object.keys(CSS).length, jsx: Object.keys(JSX).length };

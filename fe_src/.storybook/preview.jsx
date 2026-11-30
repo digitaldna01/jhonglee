@@ -42,7 +42,7 @@ export default {
         order: [
           'Introduction',
           'Foundations',
-          ['Colour', 'Palette', 'Type', 'Space', 'Shape', 'Motion'],
+          ['Colour', 'Palette', 'Type', 'Space', 'Shape', 'Motion', 'Icons'],
           'Components',
           ['Demo', ['Overview', 'Frame', 'Button', 'Segmented', 'Stepper', 'Chip'], '*'],
           '*',
