@@ -133,31 +133,19 @@
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 .theme-toggle:hover { color: var(--fg-1); border-color: var(--fg-3); }
-.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---- Mobile ------------------------------------------------ */
 .nav-burger {
   display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 17px;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-2);
   background: transparent;
   border: 0;
   padding: 0;
   cursor: pointer;
 }
-.nav-burger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: var(--fg-2);
-  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
-  transform-origin: center;
-}
-.nav-burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-.nav-burger.open span:nth-child(2) { opacity: 0; }
-.nav-burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
 .nav-drawer {
   display: none;

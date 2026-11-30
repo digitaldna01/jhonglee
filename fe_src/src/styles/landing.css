@@ -327,7 +327,7 @@
   letter-spacing: 0.04em;
   color: var(--fg-2);
 }
-.composer.is-readonly a { color: var(--accent-hover); text-decoration: none; white-space: nowrap; }
+.composer.is-readonly a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-hover); text-decoration: none; white-space: nowrap; }
 .composer.is-readonly a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .thread-note {
   margin: 0 0 24px;
@@ -367,7 +367,7 @@
 .composer .send:hover { background: var(--accent-fill-hover); }
 .composer .send:disabled { opacity: 0.4; cursor: default; }
 .composer .send:focus-visible { outline-offset: 3px; }
-.composer .send svg { width: 15px; height: 15px; }
+.composer .send svg { width: 16px; height: 16px; }
 .composer .send.busy { pointer-events: none; }
 .composer .send.busy svg { display: none; }
 .composer .send.busy::after {

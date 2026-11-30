@@ -114,6 +114,8 @@ a.cv-title:hover { color: var(--accent-hover); }
 a.cv-title .mk { background: var(--accent); }
 a.cv-title:hover .mk { background: var(--accent-hover); }
 a.cv-title .arr {
+  align-self: center;
+  display: inline-flex;
   opacity: 0;
   margin-left: -2px;
   color: var(--accent-hover);

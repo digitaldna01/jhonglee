@@ -69,7 +69,7 @@
 }
 .lb-close:hover { background: rgba(233, 235, 240, 0.14); color: #fff; }
 .lb-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lb-close svg { width: 16px; height: 16px; }
+.lb-close svg { width: 20px; height: 20px; }
 
 @keyframes lb-in  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-out { from { opacity: 1; } to { opacity: 0; } }

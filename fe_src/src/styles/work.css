@@ -163,7 +163,7 @@
   padding: 4px 20px 4px 4px;
   appearance: none;
   max-width: 100%;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.2' fill='none' stroke-linecap='square'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 32 32'><path fill='%235a616e' d='M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z'/></svg>");
   background-repeat: no-repeat;
   background-position: right 2px center;
 }
@@ -244,7 +244,7 @@
   cursor: pointer;
   padding: 4px 20px 4px 4px;
   appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.2' fill='none' stroke-linecap='square'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 32 32'><path fill='%235a616e' d='M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z'/></svg>");
   background-repeat: no-repeat;
   background-position: right 2px center;
 }
@@ -302,3 +302,9 @@
 .proj-empty-title { font-size: var(--h4); font-weight: 400; color: var(--fg-2); margin: 0 0 8px; }
 .proj-empty p { margin: 0; font-size: var(--text-body-sm); }
 
+/* the selects' chevron is a data URI, which can't read a variable: the dark
+   theme gets its own, in dark --fg-2 (grey-200) */
+[data-theme="dark"] .proj-filter-mobile-select,
+[data-theme="dark"] .proj-sort-select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 32 32'><path fill='%23caced6' d='M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z'/></svg>");
+}

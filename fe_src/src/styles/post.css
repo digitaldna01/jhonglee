@@ -316,12 +316,16 @@
   min-width: 0;
 }
 .post-nav-link.is-older { text-align: right; }
+.post-nav-link.is-older .k { justify-content: flex-end; }
 .post-nav-link .k {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--fg-2); /* the reader needs which way it goes */
   transition: color var(--dur-base) var(--ease-out);
 }
 .post-nav-link .t {

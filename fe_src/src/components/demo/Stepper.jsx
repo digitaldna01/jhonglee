@@ -1,3 +1,4 @@
+import Icon from "../Icon";
 import Label from "./Label";
 
 /* A labelled number with ‹ › buttons, clamped to [min, max]. Built like
@@ -17,7 +18,7 @@ export default function Stepper({ label, value, min, max, step = 1, onChange, di
           onClick={() => set(value - step)}
           aria-label={`decrease ${label}`}
         >
-          <Chevron dir="left" />
+          <Icon name="chevron-left" />
         </button>
         {/* read out when it changes, so a screen reader hears the new value */}
         <span aria-live="polite" className="w-9 text-center text-body-sm tabular-nums text-[var(--fg-1)]">
@@ -30,26 +31,9 @@ export default function Stepper({ label, value, min, max, step = 1, onChange, di
           onClick={() => set(value + step)}
           aria-label={`increase ${label}`}
         >
-          <Chevron dir="right" />
+          <Icon name="chevron-right" />
         </button>
       </div>
     </div>
-  );
-}
-
-/* An SVG chevron centres cleanly in the button; a text ‹ / › sits on the
-   baseline and reads slightly high. */
-function Chevron({ dir }) {
-  return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      className={dir === "right" ? "rotate-180" : ""}
-    >
-      <path d="M9 3 5 7 9 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }

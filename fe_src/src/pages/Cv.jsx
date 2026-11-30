@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import BackLink from '../components/BackLink';
+import Icon from '../components/Icon';
 import useChatReturn from '../hooks/useChatReturn';
 import cvData from '../data/cv.json';
 import { pad2, fmtDate } from '../utils/format';
@@ -40,7 +41,11 @@ function CvRow({ item }) {
     <>
       <span className="mk" aria-hidden="true" />
       {item.degree}
-      {item.link && <span className="arr" aria-hidden="true">↗</span>}
+      {item.link && (
+        <span className="arr" aria-hidden="true">
+          <Icon name="arrow-up-right" />
+        </span>
+      )}
     </>
   );
   return (

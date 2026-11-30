@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { pad2 } from "../utils/format";
+import Icon from "../components/Icon";
 import PostCard, { PostRow } from "../components/PostCard";
 import { ALL_POSTS as blogData } from "../posts";
 import "../styles/work.css";
@@ -128,36 +129,7 @@ function Toolbar({ filter, sort, view, counts, onFilter, onSort, onView }) {
                 aria-label="Grid view"
                 title="Grid view"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <rect
-                    x="0.5"
-                    y="0.5"
-                    width="5"
-                    height="5"
-                    stroke="currentColor"
-                  />
-                  <rect
-                    x="8.5"
-                    y="0.5"
-                    width="5"
-                    height="5"
-                    stroke="currentColor"
-                  />
-                  <rect
-                    x="0.5"
-                    y="8.5"
-                    width="5"
-                    height="5"
-                    stroke="currentColor"
-                  />
-                  <rect
-                    x="8.5"
-                    y="8.5"
-                    width="5"
-                    height="5"
-                    stroke="currentColor"
-                  />
-                </svg>
+                <Icon name="grid" size={16} />
               </button>
               <button
                 className={`proj-view-btn ${view === "list" ? "is-active" : ""}`}
@@ -165,11 +137,7 @@ function Toolbar({ filter, sort, view, counts, onFilter, onSort, onView }) {
                 aria-label="List view"
                 title="List view"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <line x1="0" y1="2" x2="14" y2="2" stroke="currentColor" />
-                  <line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" />
-                  <line x1="0" y1="12" x2="14" y2="12" stroke="currentColor" />
-                </svg>
+                <Icon name="list" size={16} />
               </button>
             </div>
           </div>

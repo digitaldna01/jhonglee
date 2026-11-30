@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { pad2, fmtDate } from '../../utils/format';
+import { OnwardArrow } from '../Icon';
 import './PostCard.css';
 
 /* One post as a card (WORK grid) or a row (WORK list).
@@ -38,9 +39,7 @@ export default function PostCard({ post, number, featured = false, linkState }) 
           <div className="proj-card-overlay">
             <span className="proj-card-cta">
               Read Post
-              <svg className="proj-card-cta-arrow" width="24" height="8" viewBox="0 0 24 8" fill="none" aria-hidden="true">
-                <path d="M0 4h20M16 1l4 3-4 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <OnwardArrow className="proj-card-cta-arrow" />
             </span>
           </div>
         </div>
@@ -79,10 +78,7 @@ export function PostRow({ post, number, linkState }) {
       <div className="proj-row-keywords">{keywordsOf(post).slice(0, 2).join(' · ')}</div>
       <div className="proj-row-date">{fmtDate(post.date)}</div>
       <div className="proj-row-arrow">
-        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
-          <line x1="0" y1="6" x2="18" y2="6" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M13 1l5 5-5 5" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-        </svg>
+        <OnwardArrow />
       </div>
     </Link>
   );
