@@ -1,0 +1,64 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../layout/Navbar.stories';
+
+<Meta of={Stories} />
+
+# Navbar
+
+The site's one bar: the wordmark home on the left; CV, WORK and the theme on the right. It sticks to the top, at
+`--nav-h` (60px), on the page's own ground — a page whose ground differs sets `--nav-bg` (WORK uses
+`--ground-low`).
+
+<Canvas of={Stories.Desktop} />
+
+## Where you are
+
+The page you are on is the one in `--fg-1`, weight 500, with an ink-blue underline (1px, 4px below). Hover changes
+only the colour — the underline means "you are here", never "you could go". A post belongs to WORK, so on a post
+the underline stays on WORK.
+
+<Canvas of={Stories.OnAPost} />
+
+## The wordmark
+
+`JHL.` in the sans at `text-wordmark`, its dot in ink. It is the way home, which is the chat — so on hover or focus
+the hint **ask me anything** types itself out beside it, one mono cell a step, the ink caret blinking after, the way
+the chat's answers arrive. Pressing it at home starts a new conversation.
+
+<Canvas of={Stories.Hint} />
+
+On touch screens the hint is left out: a tap would pin it, caret blinking. With reduced motion it appears without
+typing.
+
+## The theme
+
+A 28px circle on `--plate` with the theme in force: the sun in light, the moon in dark. Its name and tooltip say what
+a press does — "Switch to dark theme".
+
+| When | What happens |
+|---|---|
+| First visit | follows the system's setting, live |
+| Choosing the other theme | stores it |
+| Choosing the system's own theme | forgets the choice — the page follows the system again (VueUse's `useDark` rule) |
+| The switch | every colour lands in the same frame: transitions are held off for two frames |
+
+## Phones (below 720px)
+
+CV and WORK fold into the menu; the theme stays in the bar.
+
+<Canvas of={Stories.Phone} />
+
+<Canvas of={Stories.PhoneOpen} />
+
+| Part | Behaviour |
+|---|---|
+| Menu button | Carbon `menu` / `close` at 24px, a 32px target (4px round it, taken back by the margin) |
+| The menu | the links in mono capitals; the page you are on carries an ink dot |
+| Closing | the button, a link, Escape (focus returns to the button), or leaving the page any other way |
+| Closed | folded and hidden: out of the tab order, not read |
+
+## Accessibility
+
+- `<nav aria-label="Main">`; the menu button carries `aria-expanded` and `aria-controls`.
+- The theme button and the menu button have names; their icons are decoration.
+- Targets: the theme 28px, the menu button 32px, CV and WORK pass by spacing (24px apart on one line).

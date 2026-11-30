@@ -1,17 +1,17 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import BackLink from '../components/BackLink';
+import Icon from '../components/Icon';
+import useChatReturn from '../hooks/useChatReturn';
 import cvData from '../data/cv.json';
 import { pad2, fmtDate } from '../utils/format';
+import { ALL_POSTS } from '../posts';
 import '../styles/cv.css';
 
 // Selected Projects is not hand-kept: it is the newest PROJECTS posts on /work,
 // so tagging a post PROJECTS is what puts it on the CV (and POST keeps it off).
 const PROJECT_COUNT = 5;
-const mdxModules = import.meta.glob('../posts/*.mdx', { eager: true });
-const projects = Object.entries(mdxModules)
-  .map(([path, mod]) => ({ slug: path.replace('../posts/', '').replace('.mdx', ''), ...(mod.metadata ?? {}) }))
-  .filter((p) => p.title && p.category === 'PROJECTS')
-  .sort((a, b) => (a.date < b.date ? 1 : -1))
+const projects = ALL_POSTS
+  .filter((p) => p.category === 'PROJECTS')
   .slice(0, PROJECT_COUNT)
   .map((p) => ({
     degree: p.title,
@@ -41,7 +41,11 @@ function CvRow({ item }) {
     <>
       <span className="mk" aria-hidden="true" />
       {item.degree}
-      {item.link && <span className="arr" aria-hidden="true">↗</span>}
+      {item.link && (
+        <span className="arr" aria-hidden="true">
+          <Icon name="arrow-up-right" />
+        </span>
+      )}
     </>
   );
   return (
@@ -66,9 +70,8 @@ function CvRow({ item }) {
 }
 
 export default function Cv() {
-  // reached from a chat citation → the way back is that conversation (same as Post)
-  const from = useLocation().state;
-  const chatAddress = from?.from === 'chat' ? (from.sid ? `/chat/${from.sid}` : '/') : null;
+  // reached from a chat citation → the way back is that conversation
+  const chatAddress = useChatReturn();
   return (
     <main className="cv">
       {chatAddress && <BackLink to={chatAddress} inFlow>back to chat</BackLink>}

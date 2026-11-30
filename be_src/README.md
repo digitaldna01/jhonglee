@@ -6,7 +6,7 @@ vectors, Redis for ephemeral state, Alembic for schema. Runs on a Raspberry
 Pi (arm64) via `../docker-compose.yml`.
 
 Design rules and decisions live in `../docs/backend-architecture.md`;
-retrieval design in `../docs/rag-design-notes.md`. Keep both current.
+retrieval design in `../docs/rag-design-notes/`. Keep both current.
 
 ## Layout (package-by-feature)
 
@@ -48,7 +48,7 @@ app/
 migrations/               Alembic; env.py reads DATABASE_URL. 0001 pgvector ext, 0002 rag tables, 0003 chat_logs, 0004 rag_chunks.tsv, 0005 chat_logs tokens, 0006 chat_sessions (+ backfill)
 docker-entrypoint.sh      `alembic upgrade head`, then uvicorn
 tests/                    smoke (TestClient), cache, ingest, chat state (incl. global cap), conversation (policy · service · SQL · HTTP · owner),
-                          follow-up, hybrid, mine_golden, usage_report
+                          follow-up, hybrid, mine_golden, usage_report, providers (anthropic | openai selection)
                           (+ Postgres tests via TEST_DATABASE_URL)
 scripts/eval_retrieval.py golden-set retrieval eval (recall@1/@4 EN+KO, two-turn follow-ups, timing, peak RSS); `--sweep` ranking
                           constants, `--pg` the Postgres path — run before changing model/chunking/fusion weights
@@ -57,7 +57,7 @@ scripts/mine_golden.py    chat_logs → golden_candidates.json (real questions +
 scripts/usage_report.py   chat_logs → per-day questions / answered / tokens / USD at list price, 30-day projection;
                           counts answers sitting exactly at CHAT_MAX_TOKENS ("capped" = likely cut mid-sentence)
 scripts/eval_retrieval.py --rewrite  adds a "hybrid + rewrite" row: the production query rewrite (Korean / referring
-                          follow-ups → English question) before ranking; needs ANTHROPIC_API_KEY, ~$0.01
+                          follow-ups → English question) before ranking; needs the provider's key, ~$0.01
 scripts/eval_retrieval.py --rerank   adds a "hybrid + rerank" row (the gated cross-encoder; with --rewrite also the
                           full pipeline "hybrid + rewrite + rerank"); `--sweep` adds gate variants
 scripts/judge_answers.py  answer-quality A/B: two system prompts ("current" = prompts.SYSTEM_PROMPT, "v1" = the one it
@@ -90,16 +90,25 @@ pytest                                      # add TEST_DATABASE_URL=postgresql+a
 
 ## Environment
 
+Compose hands the backend the whole `.env` next to the compose files (`env_file`), so every variable here can be set
+there; an empty value means the default (except `RERANK_MODEL`, where empty turns the reranker off). Compose fixes
+`DATABASE_URL`, `REDIS_URL` and `CORS_ORIGINS` itself. In production `deploy.yml` writes that `.env`: secrets from
+Actions secrets, everything else from the `BACKEND_ENV` repository variable (one `KEY=value` per line).
+
 | Variable | Default | Notes |
 |---|---|---|
 | `DATABASE_URL` | `sqlite+aiosqlite:///./data/app.db` | Postgres in compose: `postgresql+asyncpg://jhonglee:<pw>@db:5432/jhonglee` |
 | `REDIS_URL` | *(unset → in-memory)* | compose: `redis://redis:6379/0` |
-| `ANTHROPIC_API_KEY` | *(unset → extractive answers)* | |
-| `CHAT_MODEL` | `claude-haiku-4-5` | |
-| `CHAT_RATE_PER_MINUTE` / `CHAT_RATE_PER_DAY` | `10` / `100` | per visitor **and** per IP on `POST /api/chat/stream`; `0` disables a window |
+| `CHAT_PROVIDER` | `anthropic` | `anthropic` or `openai` — who writes the answer (`chat/generation/providers.py`) |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | *(unset → extractive answers)* | each role needs its own provider's key |
+| `CHAT_MODEL` | `claude-haiku-4-5` (anthropic) · none (openai) | model id at that provider; with `openai` it must be set |
+| `CHAT_EFFORT` | *(unset → the model's default)* | `output_config.effort` (anthropic) / `reasoning.effort` (openai); thinking counts against `CHAT_MAX_TOKENS` (4000), so `low` (or openai `none`) for chat. Haiku 4.5 rejects any effort. OpenAI requests go with `store: false` |
+| `REWRITE_PROVIDER` / `REWRITE_MODEL` / `REWRITE_EFFORT` | the `CHAT_*` values | the query rewriter (Korean / follow-up → one English search line, 80-token cap) — a small fast model is enough; the model and effort are inherited only when the provider matches |
+| `CHAT_RATE_PER_MINUTE` / `CHAT_RATE_PER_DAY` | `15` / `100` | per visitor **and** per IP on `POST /api/chat/stream`; `0` disables a window |
 | `CHAT_RATE_GLOBAL_PER_DAY` | `500` | site-wide daily cap = the hard ceiling on the Claude bill (500 × ≈$0.003 ≈ $1.5/day). 429 carries `X-RateLimit-Scope: global` |
 | `CHAT_HISTORY_TTL_DAYS` | `7` | working-memory lifetime in the cache; the transcript itself stays in `chat_logs` |
 | `OWNER_TOKEN` | *(unset → owner login disabled)* | long random secret; `POST /api/auth/owner {token}` makes that browser the owner (lists/reads every conversation) |
+| `RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-6-v2` | cross-encoder over the retrieval candidates; empty disables. English-only — the query rewrite anglicises Korean first |
 | `EMBED_MODEL` | `Xenova/paraphrase-multilingual-MiniLM-L12-v2-q8` | fastembed catalog name or a `chat/embedding.CUSTOM` key; the Dockerfile `ARG` bakes the same default. 384-d is baked into `rag_chunks.embedding` |
 
 ## API surface

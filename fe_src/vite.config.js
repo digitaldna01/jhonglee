@@ -7,17 +7,43 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import tailwindcss from "@tailwindcss/vite";
+import { readFile } from "node:fs/promises";
+import { parse as parseYaml } from "yaml";
 
 const rehypePrettyCodeOptions = {
   theme: "github-dark-default",
   keepBackground: true,
 };
 
+/* `post.mdx?meta` → only that post's frontmatter, as a plain-object module.
+   The post list (src/posts/index.js) imports these instead of the MDX, so no
+   post body is bundled with the site; each body stays in its own chunk that
+   only the post page loads. Parsed with `yaml` — the parser
+   remark-mdx-frontmatter uses for the MDX's own `metadata` — so both agree. */
+function postMeta() {
+  return {
+    name: "post-meta",
+    enforce: "pre",
+    async load(id) {
+      const [file, query = ""] = id.split("?");
+      if (!file.endsWith(".mdx") || !new URLSearchParams(query).has("meta")) return null;
+      this.addWatchFile(file);
+      const frontmatter = (await readFile(file, "utf8")).match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      return `export default ${JSON.stringify(frontmatter ? parseYaml(frontmatter[1]) : {})};`;
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    postMeta(),
     react(),
     mdx({
+      // Posts are the only MDX this pipeline owns. Storybook's docs pages
+      // (src/design/*.mdx) are compiled by @storybook/addon-docs instead;
+      // without this scope both plugins would compile them and collide.
+      include: /\/src\/posts\/[^/]+\.mdx$/,
       // YAML frontmatter is the single source of post metadata; it is
       // exported as `metadata` so pages keep their existing contract,
       // and the corpus build script reads the same YAML for the RAG side.

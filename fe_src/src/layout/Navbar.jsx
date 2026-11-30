@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import Icon from '../components/Icon';
 import useTheme from '../hooks/useTheme';
 import '../styles/navbar.css';
 
@@ -8,34 +9,27 @@ const NAV = [
   { label: 'WORK', path: '/work' },
 ];
 
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.5" />
-      <line x1="12" y1="2" x2="12" y2="4.5" />
-      <line x1="12" y1="19.5" x2="12" y2="22" />
-      <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
-      <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
-      <line x1="2" y1="12" x2="4.5" y2="12" />
-      <line x1="19.5" y1="12" x2="22" y2="12" />
-      <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
-      <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
   const { pathname } = useLocation();
+  // the phone menu remembers the page it was opened on, so any way of leaving
+  // that page (a link, back, forward) closes it — no effect needed
+  const [openOn, setOpenOn] = useState(null);
+  const open = openOn === pathname;
+  const setOpen = (next) => setOpenOn(next ? pathname : null);
+  const burgerRef = useRef(null);
+
+  // Escape closes the menu and gives focus back to the button that opened it
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpenOn(null);
+      burgerRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   // a post page belongs to WORK, so the underline stays there
   const isActive = (path) =>
@@ -73,25 +67,26 @@ export default function Navbar() {
             className="theme-toggle"
             onClick={toggle}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
-            {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+            <Icon name={theme === 'dark' ? 'moon' : 'sun'} size={16} />
           </button>
 
           <button
             type="button"
+            ref={burgerRef}
             className={`nav-burger${open ? ' open' : ''}`}
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
             aria-expanded={open}
+            aria-controls="site-menu"
           >
-            <span />
-            <span />
-            <span />
+            <Icon name={open ? 'close' : 'menu'} size={24} />
           </button>
         </div>
       </div>
 
-      <div className={`nav-drawer${open ? ' open' : ''}`}>
+      <div id="site-menu" className={`nav-drawer${open ? ' open' : ''}`}>
         <ul>
           {NAV.map(({ label, path }) => (
             <li key={path}>

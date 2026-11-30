@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Icon from '../Icon';
 import './Lightbox.css';
 import { TALL } from './zoomable';
 
@@ -77,9 +78,7 @@ export default function Lightbox({ image, onClose }) {
         aria-label="Close"
         onClick={(e) => { e.stopPropagation(); close(); }}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
+        <Icon name="close" size={20} />
       </button>
       <figure className="lb-fig">
         <img src={image.src} alt={image.alt} width={image.w} height={image.h} />

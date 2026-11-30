@@ -17,21 +17,21 @@
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   cursor: zoom-out;
-  animation: lb-in 160ms var(--ease-out) both;
+  animation: lb-in var(--dur-fast) var(--ease-out) both;
   overscroll-behavior: contain;
 }
 [data-theme="dark"] .lb { --lb-mat: rgba(6, 8, 12, 0.94); }
 .lb.is-tall { place-items: start center; overflow-y: auto; }
-.lb.is-closing { animation: lb-out 140ms var(--ease-out) both; }
+.lb.is-closing { animation: lb-out var(--dur-fast) var(--ease-out) both; }
 
 .lb-fig {
   margin: 0;
   display: grid;
   gap: 12px;
   justify-items: center;
-  animation: lb-fig-in 200ms var(--ease-out) both;
+  animation: lb-fig-in var(--dur-fast) var(--ease-out) both;
 }
-.lb.is-closing .lb-fig { animation: lb-fig-out 140ms var(--ease-out) both; }
+.lb.is-closing .lb-fig { animation: lb-fig-out var(--dur-fast) var(--ease-out) both; }
 .lb-fig img {
   display: block;
   /* the column it came from at most; the viewport otherwise */
@@ -39,7 +39,7 @@
   max-width: min(92vw, var(--lb-w));
   max-height: 86vh;
   object-fit: contain;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-3);
 }
 .lb.is-tall .lb-fig img { width: min(92vw, var(--lb-w)); max-height: none; }
 .lb-cap {
@@ -65,11 +65,11 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.lb-close:hover { background: rgba(233, 235, 240, 0.14); color: #fff; }
+@media (hover: hover) { .lb-close:hover { background: rgba(233, 235, 240, 0.14); color: #fff; } }
 .lb-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lb-close svg { width: 16px; height: 16px; }
+.lb-close svg { width: 20px; height: 20px; }
 
 @keyframes lb-in  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-out { from { opacity: 1; } to { opacity: 0; } }

@@ -23,6 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .vite/
+storybook-static/
+debug-storybook.log
 
 # Claude — .claude/ (settings, hooks, skills, agents) and CLAUDE.md are shared;
 # personal overrides and the private-context file stay local
@@ -41,8 +43,6 @@ __pycache__/
 # Private research/notes — never pushed (see _private_notes/README.md)
 _private_notes/
 
-# Design
-v2-design-handoff/
 # generated from the posts by `npm run corpus` — CI rebuilds both on every deploy;
 # run it once locally after cloning or editing posts/content
 be_src/app/content/corpus.json

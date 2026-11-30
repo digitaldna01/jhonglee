@@ -122,7 +122,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.78em;
   letter-spacing: 0.1em;
-  color: var(--fg-3);
+  color: var(--fg-2);
   margin: -0.9em auto 2.2em;
 }
 
@@ -135,12 +135,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  /* a soft ceiling spot on a warm plaster wall */
+  /* a soft ceiling spot on the wall. The wall is the WORK ground — a step
+     below the page — so artwork hangs at the same depth everywhere. */
   background:
-    radial-gradient(90% 130% at 50% -10%, rgb(255 253 248 / 0.9), transparent 65%),
-    #eae6de;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+    radial-gradient(90% 130% at 50% -10%, rgb(255 255 255 / 0.9), transparent 65%),
+    var(--ground-low);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   padding: clamp(28px, 7vw, 72px) clamp(20px, 5vw, 56px);
   margin: 1.6em auto 0.9em;
 }
@@ -149,20 +150,20 @@
   width: auto;
   max-width: 100%;
   max-height: min(68vh, 540px);
-  /* stretcher-bar edge plus the room's shadow */
+  /* stretcher-bar edge plus the room's shadow, in ink (grey-950) */
   box-shadow:
-    0 1px 2px rgb(30 25 16 / 0.3),
-    0 14px 30px -10px rgb(30 25 16 / 0.35);
+    0 1px 2px rgb(12 15 22 / 0.3),
+    0 14px 30px -10px rgb(12 15 22 / 0.35);
 }
 .post-body .prose .exhibit.matted img {
-  background: #fdfdfb;
-  padding: clamp(12px, 3vw, 26px);
-  border: 1px solid #4a463d;
+  background: var(--paper);
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--frame);
 }
 [data-theme="dark"] .post-body .prose .exhibit {
   background:
     radial-gradient(90% 130% at 50% -10%, rgb(220 228 255 / 0.08), transparent 65%),
-    #101319;
+    var(--ground-low);
 }
 [data-theme="dark"] .post-body .prose .exhibit img {
   box-shadow:
@@ -173,7 +174,7 @@
 .post-body .prose .placard {
   max-width: 27em;
   margin: 0 auto 2.4em;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
   padding-top: 0.85em;
   font-size: 0.93em;
   line-height: 1.65;
@@ -186,7 +187,7 @@
   font-size: 0.82em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fg-3);
+  color: var(--fg-2);
 }
 
 /* ── Post meta + language toggle ────────────────────────── */
@@ -224,11 +225,11 @@
   align-items: center;
   gap: 2px;
   padding-left: 12px;
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid var(--line);
 }
 .post-lang-btn {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--fg-2);
@@ -239,7 +240,7 @@
   position: relative;
   transition: color var(--dur-base) var(--ease-out);
 }
-.post-lang-btn:hover { color: var(--fg-1); }
+@media (hover: hover) { .post-lang-btn:hover { color: var(--fg-1); } }
 .post-lang-btn.is-active { color: var(--fg-1); }
 .post-lang-btn.is-active::after {
   content: "";
@@ -254,8 +255,8 @@
   max-width: 34em;
   margin: 64px auto 0;
   font-size: clamp(16px, 15.2px + 0.125vw, 17px); /* same em as the column */
-  padding-top: 22px;
-  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 .related-h {
   margin: 0 0 6px;
@@ -301,8 +302,8 @@
   max-width: 34em;
   margin: 40px auto 0;
   font-size: clamp(16px, 15.2px + 0.125vw, 17px); /* same em as the column */
-  padding-top: 22px;
-  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
@@ -315,26 +316,29 @@
   min-width: 0;
 }
 .post-nav-link.is-older { text-align: right; }
+.post-nav-link.is-older .k { justify-content: flex-end; }
 .post-nav-link .k {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg-3);
-  transition: color var(--dur-fast) var(--ease-out);
+  color: var(--fg-2); /* the reader needs which way it goes */
+  transition: color var(--dur-base) var(--ease-out);
 }
 .post-nav-link .t {
   font-size: 1em;
   font-weight: 500;
   line-height: 1.35;
   text-wrap: balance;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-base) var(--ease-out);
 }
-.post-nav-link:hover .t,
-.post-nav-link:hover .k { color: var(--accent-2); }
+@media (hover: hover) { .post-nav-link:hover .t, .post-nav-link:hover .k { color: var(--accent-hover); } }
 .post-nav-link:focus-visible { outline-offset: 6px; }
 @media (max-width: 480px) {
-  .post-nav { grid-template-columns: 1fr; gap: 18px; }
+  .post-nav { grid-template-columns: 1fr; gap: 16px; }
   .post-nav-link.is-older { text-align: left; }
 }
 
@@ -344,7 +348,7 @@
    the meta slot and the newest posts where the body would be. */
 .post-loading {
   opacity: 0;
-  animation: post-loading-in 0.3s var(--ease-out) 0.4s forwards;
+  animation: post-loading-in var(--dur-base) var(--ease-out) var(--dur-slow) forwards;
 }
 @keyframes post-loading-in { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
@@ -357,8 +361,8 @@
 .nf-lead { margin: 0; color: var(--fg-2); text-wrap: pretty; }
 .nf-latest {
   display: grid;
-  gap: 18px;
+  gap: 16px;
   margin-top: 36px;
-  padding-top: 22px;
-  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }

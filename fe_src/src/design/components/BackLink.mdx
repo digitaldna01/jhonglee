@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/BackLink.stories';
+
+<Meta of={Stories} />
+
+# BackLink
+
+The way **one level up** — from a post to WORK, from a cited page back to the chat, from the chat back to the
+map. One grammar for the whole site: a chevron and lower-case mono words, quiet until the reader looks for it.
+
+<Canvas of={Stories.Pinned} />
+
+## Where it sits
+
+| Width | Place |
+|---|---|
+| 1120px and up | pinned under the navbar, top left: `calc(var(--nav-h) + 12px)` from the top, at the page gutter. It stays as the page scrolls. |
+| below 1120px, with `inFlow` | in the page flow, 24px above the title — pinned, it would float over the reading column or a wide block. |
+
+<Canvas of={Stories.InFlow} />
+
+Pages that have no column under it (the landing's chat, the admin) leave `inFlow` off.
+
+## Two forms
+
+| Given | Renders | Used for |
+|---|---|---|
+| `to` | a router link | post → WORK, page → the chat it was cited in, the admin's conversation → its list |
+| no `to` | a button calling `onClick` | the landing's chat → the map (no new address) |
+
+<Canvas of={Stories.AsButton} />
+
+## Look
+
+| Part | Value |
+|---|---|
+| Words | `--font-mono`, `text-caption` (12px), lower case, `--fg-2` |
+| Chevron | Carbon `chevron-left`, 14px, 8px before the words |
+| Hover | the words turn `--fg-1` and the chevron ink (`--accent`); pointer devices only |
+| Focus | the site's ring, from the keyboard |
+| Target | 28px tall: 4px above and below the words, taken back by the margin so nothing moves |
+
+## Props
+
+<Canvas of={Stories.Pinned} />
+
+<Controls of={Stories.Pinned} />
+
+## Don't
+
+- Don't use it for the browser's back: it names the place it goes, one level up, wherever the reader came from.
+- Don't capitalise it or add a second icon; it is the quietest thing on the page.
+- Don't pin it over a reading column — pass `inFlow` where one runs under it.

@@ -1,7 +1,6 @@
 /* ── CV ──────────────────────────────────────────────────
-   Reference: v2-design-handoff/design/CV.html
-   Small mono text throughout — marks, not fields — which is
-   exactly where seal red belongs. */
+   Small mono text throughout — marks, not fields — so the
+   accent appears as --accent, never as a fill. */
 
 .cv {
   max-width: 880px;
@@ -19,11 +18,11 @@
   color: var(--fg-3);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 .cv-name {
   margin: 0;
-  font-size: clamp(30px, 5vw, 46px);
+  font-size: var(--h1);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.04;
@@ -31,34 +30,34 @@
 }
 .cv-name .ko { font-family: var(--font-noto); color: var(--fg-3); font-weight: 500; }
 .cv-role {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--text-ui);
   letter-spacing: 0.04em;
-  color: var(--accent-2);
+  color: var(--accent-hover);
   text-transform: lowercase;
 }
 .cv-intro {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   max-width: 62ch;
-  font-size: 15.5px;
+  font-size: var(--text-body-md);
   line-height: 1.66;
   color: var(--fg-2);
   text-wrap: pretty;
 }
-.cv-contacts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
+.cv-contacts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 .cv-contacts a {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--accent-2);
+  font-size: var(--text-ui);
+  color: var(--accent-hover);
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-base) var(--ease-out);
 }
-.cv-contacts a:hover { color: var(--accent); }
+@media (hover: hover) { .cv-contacts a:hover { color: var(--accent); } }
 
 /* ---- Sections ---------------------------------------------- */
-.cv-section { margin-top: 46px; }
+.cv-section { margin-top: 48px; }
 .cv-label {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -70,7 +69,7 @@
   align-items: baseline;
   gap: 10px;
 }
-.cv-label .count { color: var(--accent-2); font-size: var(--text-hint); }
+.cv-label .count { color: var(--accent-hover); font-size: var(--text-hint); }
 
 .cv-row {
   display: grid;
@@ -88,21 +87,21 @@
   line-height: 1.5;
   overflow-wrap: anywhere; /* never run under the title, whatever a post's stack says */
 }
-.cv-sub { display: block; color: var(--fg-3); } /* a project's stack, under its date */
+.cv-sub { display: block; color: var(--fg-2); } /* a project's stack, under its date */
 .cv-title {
-  font-size: var(--body-md);
+  font-size: var(--text-body-md);
   color: var(--fg-1);
   line-height: 1.45;
   text-wrap: pretty;
   display: inline-flex;
-  gap: 9px;
+  gap: 8px;
   align-items: baseline;
   text-decoration: none;
 }
-a.cv-title { transition: color var(--dur-fast) var(--ease-out); }
-a.cv-title:hover { color: var(--accent-2); }
+a.cv-title { transition: color var(--dur-base) var(--ease-out); }
+@media (hover: hover) { a.cv-title:hover { color: var(--accent-hover); } }
 
-/* dot marker: seal red on linked rows, neutral otherwise */
+/* dot marker: the accent on linked rows, neutral otherwise */
 .cv-title .mk {
   flex: none;
   width: 6px;
@@ -110,18 +109,20 @@ a.cv-title:hover { color: var(--accent-2); }
   border-radius: 50%;
   background: var(--fg-3);
   transform: translateY(-2px);
-  transition: background var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-base) var(--ease-out);
 }
 a.cv-title .mk { background: var(--accent); }
-a.cv-title:hover .mk { background: var(--accent-2); }
+@media (hover: hover) { a.cv-title:hover .mk { background: var(--accent-hover); } }
 a.cv-title .arr {
+  align-self: center;
+  display: inline-flex;
   opacity: 0;
   margin-left: -2px;
-  color: var(--accent-2);
-  transition: opacity var(--dur-fast) var(--ease-out);
+  color: var(--accent-hover);
+  transition: opacity var(--dur-base) var(--ease-out);
 }
-a.cv-title:hover .arr,
 a.cv-title:focus-visible .arr { opacity: 1; }
+@media (hover: hover) { a.cv-title:hover .arr { opacity: 1; } }
 
 @media (max-width: 640px) {
   .cv-row { grid-template-columns: 1fr; gap: 4px; }

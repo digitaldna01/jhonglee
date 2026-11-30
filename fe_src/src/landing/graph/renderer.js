@@ -6,15 +6,17 @@
    called on init / resize / theme change — not per frame.
    ============================================================ */
 
-const LABEL_FONT = "500 11px 'IBM Plex Mono', ui-monospace, monospace";
-const LABEL_FONT_COMPACT = "500 9.5px 'IBM Plex Mono', ui-monospace, monospace"; // phones: smaller, but named
-
 export function readPalette(theme) {
   const dark = theme === 'dark';
   const cs = getComputedStyle(document.documentElement);
   const hot = (cs.getPropertyValue('--accent') || '#1a47d6').trim();
   const rgb = (cs.getPropertyValue('--accent-rgb') || '26,71,214').trim();
+  // label sizes are the type ladder's: --text-label, and on phones its last step
+  const size = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+  const mono = "'IBM Plex Mono', ui-monospace, monospace";
   return {
+    labelFont: `500 ${size('--text-label', '11px')} ${mono}`,
+    labelFontCompact: `500 ${size('--text-hint', '10.5px')} ${mono}`, // phones: smaller, but named
     edge: dark ? 'rgba(233,235,240,0.16)' : 'rgba(22,24,40,0.16)',
     edgeHot: `rgba(${rgb},0.55)`,
     node: `rgba(${rgb},${dark ? 0.58 : 0.5})`, // the accent at rest, so the map reads as the site's own
@@ -77,7 +79,7 @@ export function draw(ctx, sim, palette, hoverId, { width, height, compact = fals
   // one already placed drops below its node instead (two linked nodes at the
   // same height are common — a strong edge is a short one). The hovered
   // node is placed first so it always keeps the top slot.
-  ctx.font = compact ? LABEL_FONT_COMPACT : LABEL_FONT;
+  ctx.font = compact ? c.labelFontCompact : c.labelFont;
   ctx.textAlign = 'center';
   const lh = compact ? 12 : 14;
   const placed = [];

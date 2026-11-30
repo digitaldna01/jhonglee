@@ -2,7 +2,8 @@ fastapi>=0.115
 uvicorn[standard]>=0.30
 numpy>=2.0
 pydantic>=2.7
-anthropic>=0.40
+anthropic>=1.0  # output_config.effort
+openai>=1.66  # Responses API; only imported when CHAT_PROVIDER=openai
 fastembed>=0.4
 sqlalchemy[asyncio]>=2.0
 aiosqlite>=0.20

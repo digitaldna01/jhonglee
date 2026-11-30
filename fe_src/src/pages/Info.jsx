@@ -8,6 +8,7 @@ import Dock from '../landing/components/Dock';
 import ChatThread from '../landing/components/ChatThread';
 import ContactCorner from '../landing/components/ContactCorner';
 import BackLink from '../components/BackLink';
+import { chatReturnState } from '../hooks/useChatReturn';
 import useGraphData from '../landing/useGraphData';
 import '../styles/landing.css';
 
@@ -41,7 +42,7 @@ export default function Info() {
     const narrow = window.matchMedia('(max-width: 720px)').matches;
     if (narrow && performance.now() - hoverChangedAt.current < 400) return;
     const url = graphData?.projects.find((p) => p.id === id)?.url;
-    if (url) navigate(url, { state: { from: 'chat', sid: chat.sessionId } });
+    if (url) navigate(url, { state: chatReturnState(chat.sessionId) });
   }, [graphData, navigate, chat.sessionId]);
 
   // non-scrolling page + transparent navbar while this route is mounted

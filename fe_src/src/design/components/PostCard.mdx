@@ -1,0 +1,63 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/PostCard/PostCard.stories';
+
+<Meta of={Stories} />
+
+# PostCard
+
+One post as a card — WORK's grid — or a row — WORK's list. Both read only the post's frontmatter
+(`slug, title, date, category, subcategory, medium, thumbnail, excerpt, keywords`), so the same card can render
+anywhere a post is named. Each is one link to the post.
+
+<Canvas of={Stories.Kinds} />
+
+## The picture
+
+What separates kinds of work is how the picture is treated, never a hue.
+
+| `medium` | Treatment |
+|---|---|
+| `figure` — diagrams, plots, screenshots | a plate: padded on the mat, **never cropped** (axes and labels survive) |
+| `artwork` — paintings, renders, photographs | the work itself: fills the frame edge to edge; the number and kind sit on a dark scrim at the top |
+| no `thumbnail` | an ink block, so the grid keeps its rhythm |
+
+In dark the gallery rule holds: a figure is paper, dimmed to 0.9 and padded a little more; an artwork to 0.94; both
+come back to full on hover.
+
+## The featured card
+
+The first card on WORK. From 1024px it lies wide — the picture 1.2 parts to the words' 1, the title at `--h2`.
+
+<Canvas of={Stories.Featured} />
+
+## Pressing it
+
+A pointer over a card — or keyboard focus on it — shows what a press does: the picture eases in (×1.06), a dark
+veil brings up **Read post** with the onward arrow, the title turns `--accent-hover`, the keywords darken. The
+button itself, pointed at, fills with ink. Touch screens skip all of it: a tap just opens the post (a pinned hover
+would greet the reader on the way back).
+
+<Canvas of={Stories.Pressed} />
+
+## Rows
+
+The list view. From 768px: number, a 96px picture, title and one line of excerpt, two keywords, the date, the onward
+arrow. A pointer over a row slides its contents 8px in and moves the arrow on; focus does the same for the arrow and
+the title.
+
+<Canvas of={Stories.Rows} />
+
+## Props
+
+| Prop | Type | |
+|---|---|---|
+| `post` | object | the post's frontmatter, with its `slug` |
+| `number` | number | the "— 01" label; leave it out where order means nothing |
+| `featured` | boolean | the wide first card (cards only) |
+| `linkState` | object | router state carried to the post — the way back to a chat |
+
+## Accessibility
+
+- One link per post. It reads the date, the kind, the title, the excerpt and the keywords — once each. The picture
+  (the title says it), the number, the kind badge and **Read post** are for the eye (`alt=""`, `aria-hidden`).
+- Focus shows the ring and the same reveal as a pointer.

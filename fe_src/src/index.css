@@ -1,57 +1,132 @@
 @import "tailwindcss";
 
 /* ── Design tokens → Tailwind utilities ──────────────────
-   text-primary, bg-secondary, border-black-5, font-sans …
-   primary = the accent as a mark, secondary = the accent as a fill. */
+   text-accent, bg-accent-fill, font-sans …
+   accent = the blue as a mark (thin things), accent-fill = as a field. */
 @theme {
-  --color-black-1:          #000000;
-  --color-black-2:          #333333;
-  --color-black-3:          #666666;
-  --color-black-4:          #999999;
-  --color-black-5:          #cccccc;
-
   --font-sans:  Avenir, Inter, Helvetica, Arial, sans-serif;
   --font-noto:  "Noto Sans KR", Arial, sans-serif;
   --font-mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
+
+/* ── Fixed type sizes ────────────────────────────────────
+   One ladder for body text and one for the chrome; they don't breathe with the
+   window. Declared in Tailwind's text-* namespace so JSX gets the same steps as
+   classes (text-body-sm, text-caption, text-label, text-meta…) and the CSS files
+   use the variables; `static` keeps every step emitted, used or not. The two
+   line-heights keep what text-sm / text-xs set before these replaced them. */
+@theme static {
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: calc(1.25 / 0.875);
+  --text-caption: 12px;
+  --text-caption--line-height: calc(1 / 0.75);
+
+  --text-wordmark: 15px;
+  --text-ui: 13px;        /* nav links, seed chips, CV role and contact links */
+  --text-meta: 11.5px;    /* mono meta: eyebrows, CV dates + section labels, contact corner */
+  --text-label: 11px;     /* mono labels: chat source line, card meta, control names */
+  --text-hint: 10.5px;    /* the smallest: wordmark home hint, counts, map labels on phones */
+}
+
+/* ── Corners ─────────────────────────────────────────────
+   Tailwind's own radius names and values, declared here so the CSS files can
+   use them as variables and JSX keeps rounded-md / rounded-xl as they are.
+   Circles stay 50%. */
+@theme static {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* ── Motion ──────────────────────────────────────────────
+   One easing for everything that moves. It overrides Tailwind's own
+   --ease-out (a different curve under the same name), and Tailwind's
+   transition-* classes take the site's fast step and this curve. */
+@theme static {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --default-transition-duration: var(--dur-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
 /* Brand utilities follow the theme-switching tokens below (inline so
-   text-primary compiles to color: var(--accent), i.e. theme-aware). */
+   text-accent compiles to color: var(--accent), i.e. theme-aware). The names
+   say the size rule: text-accent / border-accent for marks, bg-accent-fill for
+   fields — never text-accent-fill. */
 @theme inline {
-  --color-primary:          var(--accent);
-  --color-primary-dark:     var(--accent-2);
-  --color-primary-light:    var(--accent);
-  --color-secondary:        var(--accent-fill);
-  --color-secondary-dark:   var(--accent-fill-2);
-  --color-secondary-light:  var(--accent-fill);
+  --color-accent:             var(--accent);
+  --color-accent-hover:       var(--accent-hover);
+  --color-accent-fill:        var(--accent-fill);
+  --color-accent-fill-hover:  var(--accent-fill-hover);
 }
 
 /* ── Fluid type & layout tokens ──────────────────────────
    Display sizes flow with the viewport instead of stepping at
    breakpoints: each clamp() is a straight line from its minimum
-   at 360px to its maximum at 1440px, held flat beyond. Body/UI
-   sizes stay fixed — chrome should not breathe with the window.
-   (slope = (max − min) / 10.8 per vw; intercept = min − 3.6 × slope) */
+   at 360px to its maximum at 1440px, held flat beyond. Body and chrome
+   sizes stay fixed (the ladders above) — chrome should not breathe with the window.
+   (slope = (max − min) / 10.8 per vw; intercept = min − 3.6 × slope)
+   Every step stays on the ladder whether or not anything uses it yet —
+   a new size picks a step; Storybook's Type page checks each is on its line. */
 :root {
   --d1: clamp(40px, 29.33px + 2.963vw, 72px);   /* 40 → 72 */
-  --h1: clamp(32px, 22.67px + 2.593vw, 60px);   /* 32 → 60 */
+  --h1: clamp(32px, 22.67px + 2.593vw, 60px);   /* 32 → 60 — kept as the ladder's step, used or not */
   --h2: clamp(28px, 21.33px + 1.852vw, 48px);   /* 28 → 48 */
   --h3: clamp(22px, 17.33px + 1.296vw, 36px);   /* 22 → 36 */
   --h4: clamp(20px, 16.67px + 0.926vw, 30px);   /* 20 → 30 */
-  --body-lg: 18px;  --body-md: 16px;  --body-sm: 14px;  --caption: 12px;
   --layout-margin: clamp(20px, 6vw, 80px);          /* page side padding */
   --layout-gutter: clamp(16px, 12px + 1vw, 24px);   /* grid gaps */
 
-  /* v2 chrome type scale + fixed page gutter (navbar, CV, landing dock) */
-  --text-wordmark: 15px;
-  --text-ui: 13px;        /* nav links, seed chips */
-  --text-label: 11px;     /* mono labels: node labels, cite chips, drawer links */
-  --text-meta: 11.5px;    /* mono meta: eyebrows, CV dates + section labels, contact corner */
-  --text-hint: 10.5px;    /* wordmark home hint, chat foot */
-  --gutter: 22px;
+  /* fixed page gutter of the chrome (navbar, CV, landing dock) — on the 4px grid */
+  --gutter: 24px;
+  --nav-h: 60px;         /* the sticky navbar's height: what sits or sticks below it starts here */
+}
+
+/* ── Palette — primitives (2026-11-29) ──────────────────
+   Named for what the colour is, not where it goes. Components never use
+   these: they use the role tokens below, which point here per theme.
+   Designed in OKLCH on ink blue's hue (264.8°); the parameters and the
+   reasoning are on Storybook's Foundations/Palette page
+   (src/design/blocks/scales.js).
+   Blue: one step = 5.75 of OKLCH L, anchored on the brand at 700 (L 47.3);
+   chroma is the most sRGB can show at each step, capped at the brand's 0.223.
+   Grey: the same hue, drained — chroma highest mid-scale, least at the ends.
+   Grounds sit in small steps at both ends; the text steps are spaced so each
+   text role has the same APCA contrast in light and dark (fg-2 ≈ Lc 75,
+   fg-3 ≈ 50, fg-4 ≈ 30). Like every ladder here, a step stays whether or
+   not a role uses it yet (grey-700, the blues 100/400/900). */
+:root {
+  --blue-100: #a7c3ff;   /* L 81.8 */
+  --blue-200: #8bafff;   /* L 76.1 */
+  --blue-300: #6f9bff;   /* L 70.3 */
+  --blue-400: #5385ff;   /* L 64.6 */
+  --blue-500: #386efe;   /* L 58.8 */
+  --blue-600: #295bea;   /* L 53.1 */
+  --blue-700: #1a47d6;   /* L 47.3 — the brand, ink blue */
+  --blue-800: #0c32c2;   /* L 41.6 */
+  --blue-900: #0419ae;   /* L 35.8 */
+
+  --grey-50:  #f4f5f8;   /* L 97   light page */
+  --grey-100: #ebedf1;   /* L 94.5 light WORK ground · dark fg-1 */
+  --grey-200: #caced6;   /* L 85   dark fg-2 */
+  --grey-300: #b9bec7;   /* L 80   light fg-4 */
+  --grey-400: #959ba8;   /* L 69   fg-3, both themes */
+  --grey-500: #747a88;   /* L 58   dark fg-4 */
+  --grey-600: #5a616e;   /* L 49   light fg-2 */
+  --grey-700: #3f4551;   /* L 39   not used yet */
+  --grey-800: #262b37;   /* L 29   dark mat */
+  --grey-850: #1a1e27;   /* L 23.5 dark plates */
+  --grey-900: #14171f;   /* L 20.5 dark page · light fg-1 */
+  --grey-950: #0c0f16;   /* L 17   dark WORK ground, one step below the page */
 }
 
 /* ── Semantic aliases ────────────────────────────────────
-   Colour rule (see v2-design-handoff/DESIGN_RULES.md):
+   Colour rule (reasons in docs/design-system.md, values on
+   Storybook's Foundations/Colour and Palette pages):
    ONE accent — ink blue (ultramarine). Thin things (links,
    1px underlines, the hot node, focus rings) use --accent;
    large filled controls use --accent-fill. Both grounds carry
@@ -61,49 +136,63 @@
 :root {
   color-scheme: light;
 
-  --fg-1: #16181f;  --fg-2: #5b5f6c;  --fg-3: #767b8a;  --fg-4: #a4a8b4;   /* fg-3 ≈ 3.9:1 — decoration only; small text that carries information uses fg-2 */
-  --hairline: rgba(22,24,40,0.12);
+  /* fg-2 carries information; fg-3 (2.6:1) only decorates; fg-4 only divides */
+  --fg-1: var(--grey-900);  --fg-2: var(--grey-600);  --fg-3: var(--grey-400);  --fg-4: var(--grey-300);
+  --line: rgba(22,24,40,0.12);
   --line-soft: rgba(22,24,40,0.06);
-  --color-bg: #f3f4f7;          /* cool paper, NOT white */
-  --ground-2: #eceef2;          /* one step below — WORK, so white plates read as blocks */
-  --color-bg-alt: #ffffff;
-  --panel: #ffffff;  --panel-2: #fafafc;
+  --ground: var(--grey-50);     /* cool paper, NOT white */
+  --ground-low: var(--grey-100);  /* one step below — WORK, so white plates read as blocks */
+  --plate: #ffffff;             /* bars inside cards, small raised controls (composer, chips, inputs) */
   --mat: #ffffff;               /* what every image hangs on */
+  /* a work on paper, the same object in both themes: its white mat and the
+     thin frame around it (post exhibits). Not redefined for dark. */
+  --paper: #ffffff;
+  --frame: var(--grey-800);
 
   /* ACCENT — ink blue. Marks: links, underlines, one hot node, focus rings. */
-  --accent: #1a47d6;
-  --accent-2: #0f34b0;          /* hover / pressed (deeper) */
-  --accent-rgb: 26,71,214;
-  --accent-bg: rgba(26,71,214,0.08);
+  --accent: var(--blue-700);
+  --accent-hover: var(--blue-800);   /* hover / pressed (deeper) */
+  --accent-rgb: 26,71,214;           /* blue-700 as numbers, for rgba() */
+  --accent-tint: rgba(26,71,214,0.08);
 
   /* the same blue as a FIELD: filled buttons, large controls that light up */
-  --accent-fill: #1a47d6;  --accent-fill-2: #0f34b0;  --accent-fill-fg: #ffffff;
-  --accent-fill-bg: rgba(26,71,214,0.12);
+  --accent-fill: var(--blue-700);  --accent-fill-hover: var(--blue-800);  --accent-fill-fg: #ffffff;
+  --accent-fill-halo: rgba(26,71,214,0.12);
 
-  --ease-out: cubic-bezier(0.22,0.61,0.36,1);
-  --dur-fast: 250ms;  --dur-base: 300ms;  --dur-slow: 400ms;
+  /* motion: one easing (in the @theme block above), four durations — colour and
+     opacity feedback, small moves, panels, large entrances. Loops keep their own. */
+  --dur-fast: 150ms;  --dur-base: 250ms;  --dur-slow: 400ms;  --dur-slower: 600ms;
 
-  --shadow-card: 0 0 8px rgba(0,0,0,0.08);
+  /* elevation: resting on the page, floating above it, covering it — and the
+     focus ring a large control lights around itself */
+  --shadow-1: 0 0 8px rgba(0,0,0,0.08);
+  --shadow-2: 0 1px 2px rgba(20,20,22,0.04), 0 12px 32px rgba(20,20,22,0.1);
+  --shadow-3: 0 30px 80px rgba(0,0,0,0.45);
+  --ring: 0 0 0 3px var(--accent-fill-halo);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --fg-1: #e9ebf0;  --fg-2: #9aa0ae;  --fg-3: #737988;  --fg-4: #4b505c;
-  --hairline: rgba(233,235,240,0.13);
+  --fg-1: var(--grey-100);  --fg-2: var(--grey-200);  --fg-3: var(--grey-400);  --fg-4: var(--grey-500);
+  --line: rgba(233,235,240,0.13);
   --line-soft: rgba(233,235,240,0.07);
-  --color-bg: #11151c;          /* ink-navy: the accent with the colour drained out */
-  --ground-2: #11151c;
-  --color-bg-alt: #181d26;
-  --panel: #181d26;  --panel-2: #141820;
-  --mat: #262c37;
+  --ground: var(--grey-900);    /* ink-navy: the accent with the colour drained out */
+  --ground-low: var(--grey-950);  /* one step below the page, as in light */
+  --plate: var(--grey-850);
+  --mat: var(--grey-800);
 
-  --accent: #6f9bff;  --accent-2: #8fb1ff;   /* hover / pressed (lighter) */
-  --accent-rgb: 111,155,255;  --accent-bg: rgba(111,155,255,0.14);
+  --accent: var(--blue-300);  --accent-hover: var(--blue-200);   /* hover / pressed (lighter) */
+  --accent-rgb: 111,155,255;         /* blue-300 as numbers */
+  --accent-tint: rgba(111,155,255,0.14);
 
-  /* the light-blue mark can't hold white text, so fills use a deeper blue */
-  --accent-fill: #2f5fe0;  --accent-fill-2: #3f6ff2;  --accent-fill-fg: #ffffff;
-  --accent-fill-bg: rgba(111,155,255,0.20);
+  /* the light-blue mark can't hold white text, so fills use a deeper blue.
+     A hover moves away from what it sits on: marks lighten on the dark page,
+     fills deepen under their white text (blue-500 here would be 4.35:1). */
+  --accent-fill: var(--blue-600);  --accent-fill-hover: var(--blue-700);  --accent-fill-fg: #ffffff;
+  --accent-fill-halo: rgba(111,155,255,0.20);
+
+  --shadow-2: 0 1px 2px rgba(0,0,0,0.4), 0 16px 40px rgba(0,0,0,0.55);
 }
 
 /* ── MDX prose content ───────────────────────────────── */
@@ -118,25 +207,25 @@
 .prose h1 { font-size: var(--h2); }
 .prose h2 { font-size: var(--h3); }
 .prose h3 { font-size: var(--h4); }
-.prose h4, .prose h5 { font-size: var(--body-lg); }
+.prose h4, .prose h5 { font-size: var(--text-body-lg); }
 .prose p  { margin: 0 0 1em; }
 .prose a  { color: var(--accent); text-underline-offset: 3px; }
-.prose a:hover { color: var(--accent-2); }
-.prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; margin: 1.5em auto; }
+@media (hover: hover) { .prose a:hover { color: var(--accent-hover); } }
+.prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-sm); margin: 1.5em auto; }
 .prose ul, .prose ol { padding-left: 1.5em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.4em; }
-.prose hr { border: none; border-top: 1px solid var(--hairline); margin: 2em 0; }
-.prose code { font-size: 0.9em; background: var(--color-bg-alt); padding: 2px 6px; border-radius: 3px; }
-.prose pre  { background: var(--color-bg-alt); border: 1px solid var(--hairline); border-radius: 6px; padding: 1em; overflow-x: auto; }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+.prose code { font-size: 0.9em; background: var(--plate); padding: 2px 6px; border-radius: var(--radius-sm); }
+.prose pre  { background: var(--plate); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1em; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
-.prose blockquote { border-left: 3px solid var(--hairline); margin: 1.5em 0; padding: 0.5em 0 0.5em 1em; color: var(--fg-3); }
+.prose blockquote { border-left: 3px solid var(--line); margin: 1.5em 0; padding: 0.5em 0 0.5em 1em; color: var(--fg-2); }
 /* KaTeX display equations: centered (from katex.css) + scroll on small screens */
 .prose .katex-display { margin: 1.5em 0; padding: 0.25em 0; overflow-x: auto; overflow-y: hidden; }
 /* Shiki code blocks (rehype-pretty-code): dark theme bg comes inline; tune the frame */
 .prose figure[data-rehype-pretty-code-figure] { margin: 1.5em 0; }
 .prose pre[data-theme] {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 1em 1.15em;
   overflow-x: auto;
   font-size: 0.875em;
@@ -156,10 +245,35 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
+  background-color: var(--ground);
   color: var(--fg-1);
 }
 
-::selection { background: var(--accent-bg); color: var(--accent-2); }
-/* thin rings are marks → --accent; a large control (the composer) lights its whole border with --accent-fill-bg instead */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--accent-tint); color: var(--accent-hover); }
+/* thin rings are marks → --accent; a large control (the composer) lights its whole border with --accent-fill-halo instead */
+/* The site's focus ring, in the base layer: anything with a shape or a focus
+   style of its own — a Tailwind class (rounded-full, outline-none) or a
+   component's CSS — keeps it; the rest (text links) gets a rounded outline.
+   Unlayered, this rule beat every utility and turned pills into rounded
+   squares while focused. */
+/* the moment the theme switches, nothing fades: every colour lands together
+   (useTheme sets this for two frames) */
+[data-theme-switching] *, [data-theme-switching] *::before, [data-theme-switching] *::after { transition: none !important; }
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-md); }
+}
+
+/* Visitors who ask their OS for less motion get none: transitions and
+   animations finish at once and loops stop. Components may still add their
+   own reduced-motion layouts on top. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

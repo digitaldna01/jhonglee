@@ -1,42 +1,17 @@
 /* ============================================================
-   Landing — answer generation (the "G" in RAG)
+   Landing — on-device fallback answer
    ------------------------------------------------------------
-   answer(question, retrieved, history) -> Promise<{text, label}>
+   answer(question, retrieved) -> Promise<{text, label}>
 
-   THE swap point for a real model: when be_src grows a
-   /api/answer endpoint, replace the body of answer() (use
-   ragPrompt/buildContext below to form the request) and update
-   the returned label. The chat UI depends on nothing else here.
-
-   Today it is a deliberate on-device stand-in: an extractive
-   answer composed from the retrieved documents.
+   The real answer streams from the backend (rag/client.js). This
+   runs only when the backend is unreachable: an extractive answer
+   composed from the retrieved documents, no model, same message
+   shape as a streamed one — the UI never special-cases it.
    ============================================================ */
 import { BIO } from '../data/corpus';
 
 /** How many prior turns are carried into a follow-up question. */
 export const HISTORY_MAX = 8;
-
-export function buildContext(retrieved) {
-  return retrieved
-    .map(({ doc }) =>
-      doc.kind === 'bio'
-        ? `About Jae Hong Lee: ${doc.desc}`
-        : `Project — ${doc.title} (${doc.year}, ${doc.tags.join(', ')}): ${doc.desc}`,
-    )
-    .join('\n');
-}
-
-export function ragPrompt(question, context) {
-  return (
-    "You are the assistant on Jae Hong Lee's portfolio site. Answer the visitor's " +
-    'question in 2–3 short sentences, in first person as Jae ("I…"). Ground your ' +
-    "answer ONLY in the context below; if something isn't covered, say you're not sure and " +
-    'point to what is here. Refer to any project by its exact title. Be plain and specific ' +
-    '— no marketing language, no lists. This may be a follow-up in an ongoing ' +
-    `conversation, so use the prior turns for context.\n\nContext:\n${context}` +
-    `\n\nQuestion: ${question}\n\nAnswer:`
-  );
-}
 
 function extractive(question, retrieved) {
   const projects = retrieved.filter((r) => r.doc.kind !== 'bio');
@@ -57,11 +32,7 @@ function extractive(question, retrieved) {
   );
 }
 
-/**
- * Generate an answer for a question given retrieved documents and
- * conversation history ([{role, content}]). History is unused by the
- * stand-in but part of the contract a real model needs.
- */
+/** The fallback answer for a question, from the retrieved documents. */
 export function answer(question, retrieved /* , history */) {
   return Promise.resolve({
     text: extractive(question, retrieved),

@@ -1,9 +1,16 @@
 # Production on the Raspberry Pi (arm64). Images are built by CI and pulled
-# from GHCR; db/redis are official multi-arch images. Secrets come from a
-# .env file next to this compose file on the Pi:
+# from GHCR; db/redis are official multi-arch images.
 #
-#   ANTHROPIC_API_KEY=...     (optional — without it chat is retrieval-only)
-#   POSTGRES_PASSWORD=...     (required)
+# Settings: the .env next to this file, which deploy.yml writes on every run —
+# the secrets (ANTHROPIC_API_KEY, OPENAI_API_KEY, POSTGRES_PASSWORD, OWNER_TOKEN)
+# from Actions secrets, then every non-secret setting (CHAT_MODEL, CHAT_RATE_*,
+# RERANK_MODEL, …) from the BACKEND_ENV repository variable. The backend reads
+# the whole file (env_file), so any variable app/core/config.py knows reaches it;
+# only CORS_ORIGINS, DATABASE_URL and REDIS_URL are fixed here.
+# POSTGRES_PASSWORD is required. Without a model key chat answers from search only.
+#
+# Locally, docker-compose.local.yml overlays this file to run the same stack
+# from local builds.
 #
 # Memory: the Pi is a 2 GB Pi 4 (free -h: 1.8Gi). Budget per container below
 # (mem_limit). These limits only work once memory cgroups are enabled on the
@@ -32,12 +39,14 @@ services:
     container_name: jhonglee-backend
     restart: unless-stopped
     mem_limit: 1300m
+    # every setting in .env reaches the app; the three below are this file's
+    # and win over .env. (Short form on purpose: works on any Compose v2, and
+    # deploy.yml always writes the file.)
+    env_file: .env
     environment:
       - CORS_ORIGINS=https://jhonglee.com
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - DATABASE_URL=postgresql+asyncpg://jhonglee:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/jhonglee
       - REDIS_URL=redis://redis:6379/0
-      - OWNER_TOKEN=${OWNER_TOKEN:-}
     depends_on:
       db:
         condition: service_healthy

@@ -1,27 +1,26 @@
 /* ── Navbar ──────────────────────────────────────────────
-   Reference: v2-design-handoff/design/shared/chrome.css
-   Pages whose ground differs from --color-bg override the
-   navbar background via --nav-bg (e.g. WORK sets --ground-2). */
+   Pages whose ground differs from --ground override the
+   navbar background via --nav-bg (e.g. WORK sets --ground-low). */
 
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--nav-bg, var(--color-bg));
-  border-bottom: 1px solid var(--hairline);
+  background: var(--nav-bg, var(--ground));
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-sans);
 }
 .site-nav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: var(--nav-h);
   padding: 0 var(--gutter);
 }
 .site-nav-right {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 /* ---- Wordmark ---------------------------------------------- */
@@ -35,9 +34,8 @@
   display: inline-flex;
   align-items: baseline;
   gap: 1px;
-  transition: color 260ms var(--ease-out);
+  transition: color var(--dur-base) var(--ease-out);
 }
-.wordmark:hover { color: var(--fg-1); }
 .wordmark .dot { color: var(--accent); }
 /* the visible route home — types itself out on hover, the way the chat's
    answers arrive: one mono cell per step, accent caret blinking after.
@@ -56,9 +54,9 @@
   font-size: var(--text-hint);
   font-weight: 400;
   letter-spacing: var(--ls);
-  color: var(--fg-3);
+  color: var(--fg-2); /* the reader needs it: where the wordmark goes */
   opacity: 0;
-  transition: opacity 200ms var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 .wordmark .home > span {
   display: inline-block;
@@ -90,7 +88,7 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -101,7 +99,7 @@
   color: var(--fg-2);
   letter-spacing: -0.005em;
   text-decoration: none;
-  transition: color 260ms var(--ease-out);
+  transition: color var(--dur-base) var(--ease-out);
 }
 .nav-link::after {
   content: "";
@@ -111,18 +109,17 @@
   bottom: -4px;
   height: 1px;
   background: var(--accent);
-  transition: right 0.32s var(--ease-out);
+  transition: right var(--dur-base) var(--ease-out);
 }
-/* hover shifts colour only — the seal-red underline means "you are here" */
-.nav-link:hover { color: var(--fg-1); }
+/* hover shifts colour only — the ink-blue underline means "you are here" */
 .nav-link.active { color: var(--fg-1); font-weight: 500; }
 .nav-link.active::after { right: 0; }
 
 /* ---- Theme toggle ------------------------------------------ */
 .theme-toggle {
   appearance: none;
-  border: 1px solid var(--hairline);
-  background: var(--panel);
+  border: 1px solid var(--line);
+  background: var(--plate);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -131,48 +128,40 @@
   place-items: center;
   padding: 0;
   color: var(--fg-2);
-  transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.theme-toggle:hover { color: var(--fg-1); border-color: var(--fg-3); }
-.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---- Mobile ------------------------------------------------ */
+/* 4px round the 24px icon, taken back by the margin: a 32px target, nothing moves */
 .nav-burger {
   display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 17px;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-2);
   background: transparent;
   border: 0;
-  padding: 0;
+  padding: 4px;
+  margin: -4px;
   cursor: pointer;
 }
-.nav-burger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: var(--fg-2);
-  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
-  transform-origin: center;
-}
-.nav-burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-.nav-burger.open span:nth-child(2) { opacity: 0; }
-.nav-burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
+/* closed, it is also hidden — out of the tab order and unread — once the
+   fold has finished; open, it shows at once */
 .nav-drawer {
   display: none;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+  visibility: hidden;
+  transition: max-height var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
-.nav-drawer.open { max-height: 160px; opacity: 1; }
+.nav-drawer.open { max-height: 160px; opacity: 1; visibility: visible; transition-delay: 0s; }
 .nav-drawer ul {
   list-style: none;
   margin: 0;
   padding: 6px 0;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
 }
 .drawer-link {
   display: flex;
@@ -184,9 +173,8 @@
   letter-spacing: 0.12em;
   color: var(--fg-2);
   text-decoration: none;
-  transition: color 200ms var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
-.drawer-link:hover { color: var(--fg-1); }
 .drawer-link.active { color: var(--fg-1); font-weight: 500; }
 .drawer-link.active::before {
   content: "";
@@ -201,4 +189,14 @@
   .nav-links { display: none; }
   .nav-burger { display: flex; }
   .nav-drawer { display: block; }
+}
+
+/* Hover colours, for pointers only. A tap on a touch screen pins :hover until
+   the next tap elsewhere, so the wordmark (or a link) stayed dark after it was
+   pressed. */
+@media (hover: hover) {
+  .wordmark:hover { color: var(--fg-1); }
+  .nav-link:hover { color: var(--fg-1); }
+  .theme-toggle:hover { color: var(--fg-1); border-color: var(--fg-3); }
+  .drawer-link:hover { color: var(--fg-1); }
 }

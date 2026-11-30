@@ -1,4 +1,4 @@
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { LangProvider } from '../../utils/lang';
 import useLang from '../../hooks/useLang';
@@ -7,12 +7,11 @@ import PostNav from './PostNav';
 import Related from './Related';
 import Lightbox from '../../components/Lightbox';
 import BackLink from '../../components/BackLink';
+import useChatReturn from '../../hooks/useChatReturn';
 import NotFound from '../NotFound';
 import { markZoomable, zoomTarget } from '../../components/Lightbox/zoomable';
-import '../../styles/work.css';
 import '../../styles/post.css';
-
-const postModules = import.meta.glob('../../posts/*.mdx');
+import { loadPost } from '../../posts';
 
 function LangToggle({ locales }) {
   const { locale, setLocale } = useLang();
@@ -66,19 +65,18 @@ function PostTitle({ meta }) {
 export default function Post() {
   const { slug } = useParams();
   // reached from a chat citation → the way back is that conversation, not WORK
-  const from = useLocation().state;
-  const chatAddress = from?.from === 'chat' ? (from.sid ? `/chat/${from.sid}` : '/') : null;
+  const chatAddress = useChatReturn();
   const [state, setState] = useState({ status: 'loading', meta: null, Component: null });
   const [zoomed, setZoomed] = useState(null);
   const bodyRef = useRef(null);
 
   useEffect(() => {
-    const loader = postModules[`../../posts/${slug}.mdx`];
-    if (!loader) {
+    const loading = loadPost(slug);
+    if (!loading) {
       setState({ status: '404', meta: null, Component: null });
       return;
     }
-    loader().then((mod) => {
+    loading.then((mod) => {
       setState({ status: 'ok', meta: mod.metadata ?? {}, Component: mod.default });
       window.scrollTo(0, 0);
     });

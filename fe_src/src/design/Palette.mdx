@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PaletteCheck, RoleSteps, Scale } from './blocks/Palette';
+
+<Meta title="Foundations/Palette" />
+
+# Palette
+
+Two scales sit under the role tokens: **blue** and **grey**. Their names say what the colour *is* (`--blue-700`,
+`--grey-400`); components never use them — they use the roles on the Colour page, which point here per theme.
+
+Both are designed in OKLCH, where equal steps of L look like equal steps of lightness, and both sit on ink blue's
+hue (264.8°), so the greys are the accent drained rather than a neutral that happens to be cool. Every value below
+is computed from the parameters in `src/design/blocks/scales.js`.
+
+<PaletteCheck />
+
+## Blue
+
+One step is 5.75 of L, anchored on the brand blue at 700 (`#1a47d6`). Chroma is the most sRGB can show at each
+step, capped at the brand's own 0.223, so the light steps are paler — sRGB has no more blue to give there.
+
+<Scale which="blue" />
+
+**A hover moves away from what it sits on.** A mark on the light page deepens (700 → 800); on the dark page it
+lightens (300 → 200). A fill under white text deepens in both themes (light 700 → 800, dark 600 → 700).
+
+## Grey
+
+Grounds sit in small steps at both ends — the page, the WORK ground a step below it, plates, the mat. Text steps
+are placed so each text role has the same APCA contrast in light and dark: `--fg-2` ≈ Lc 75 (body text),
+`--fg-3` ≈ 50, `--fg-4` ≈ 30. Every step stays on the ladder whether or not a role uses it yet (grey-700, the
+blues 100, 400 and 900), so a new need picks a step instead of inventing a value. White stays white — the light
+plates, the mat and paper.
+
+<Scale which="grey" />
+
+## Which step each role uses
+
+Read from `src/index.css`; a role that is a literal (white plates, paper) shows its value.
+
+<RoleSteps />

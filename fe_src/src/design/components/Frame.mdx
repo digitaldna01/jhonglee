@@ -1,0 +1,94 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/demo/Frame.stories';
+
+<Meta of={Stories} />
+
+# Frame
+
+The card every demo sits in, and the small parts that live in it — `Section`, `Label`, `Sparkline`. The frame is
+the instrument; the plot inside it is the work.
+
+<Canvas of={Stories.Anatomy} />
+
+## Anatomy
+
+| Part | What it holds | Ground |
+|---|---|---|
+| Header | the title on the left, one readout on the right | `--plate` |
+| Control rows | a `Label` and a control per row | the mat |
+| The work | the plot, the canvas, the results | the mat |
+| `Section plate` | the action bar, or a readout (a spectrum, a curve, what the search saw) | `--plate` |
+
+The card: `rounded-xl` (12px), a `--line` border, `--shadow-1` — resting on the page. Everything inside keeps a
+16px gutter.
+
+A plot a demo draws on a canvas takes its colours from `plotInk()` (`components/demo/plot.js`), which reads the
+tokens at draw time: the bed is `--plate` — recessed below the mat in dark — with `--line-soft` gridlines, a `--line`
+frame, `--fg-3` for data that means nothing yet, `--fg-4` for guides, `--fg-2` for words and `--accent` for the
+model. So **the plot follows the theme**: a dark bed in dark, not a white sheet. The data's own colours (clusters,
+residuals) stay with each demo, in a light and a dark set; pass `theme` from `useTheme` so a toggle redraws.
+
+## Header
+
+The **title** names what the demo runs, then on what — `k-means · lloyd`, `svd compression · one photograph` —
+written in lower case and set in spaced mono capitals.
+
+The **readout** is one live value. The number a run changes (cost, mse, the verse) is in ink and semibold; facts
+that only describe (`600×400 · rank 20`, a document count) stay grey.
+
+<Canvas of={Stories.Readouts} />
+
+## Section
+
+A band below the header, ruled off by a line and padded to the gutter. Without `plate` it sits on the mat with the
+work; with `plate` it is the instrument — the action bar, a readout. Lay its contents out with `className`.
+
+<Canvas of={Stories.Sections} />
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `plate` | boolean | `false` | on `--plate`, for the instrument |
+| `className` | string | | layout for what's inside (`flex …`) |
+
+## Label
+
+The name of a control or a readout — DATA, K, TRY — in `text-label` mono capitals, `--fg-2`: the reader needs it,
+so it is never `--fg-3`. In a column of rows, give the labels one width so their controls line up.
+
+<Canvas of={Stories.Labels} />
+
+| Prop | Type | |
+|---|---|---|
+| `className` | string | a width for a column (`w-9`) |
+
+A Greek letter keeps its lower case (`<span className="normal-case">η</span>`): in capitals η becomes Η, which
+reads as H.
+
+## Sparkline
+
+A run's history in a line, 88 × 22, in ink, beside the status in the action bar. Without `index` it draws the
+whole run with a dot on the latest value; with `index` — when the reader steps back and forth through a finished
+run — the rest is a faint `--line` track and the line runs up to the step on screen.
+
+<Canvas of={Stories.SparklineSeries} />
+
+<Canvas of={Stories.SparklineStepping} />
+
+| Prop | Type | |
+|---|---|---|
+| `values` | number[] | the run, oldest first (needs two) |
+| `index` | number | the step on screen, when stepping |
+
+## Props
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+`wide` lets a demo whose work is a picture break out of the text column, as a wide image does in a post.
+
+## Don't
+
+- Don't give a frame more than one readout — the rest belongs in the action bar's status.
+- Don't put the work on the plate, or the action bar on the mat.
+- Don't write a band's border and padding by hand; use `Section`.

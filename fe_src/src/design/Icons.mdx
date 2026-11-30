@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
+import { IconSet, IconSizes, Onward } from './blocks/Icons';
+import { iconsOffLadder } from './blocks/usage';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+One set: **IBM Carbon** — angular and spare, drawn beside IBM Plex, the site's mono face. The icons in use are
+copied into `components/Icon/paths.js` (Apache-2.0), so nothing is installed and nothing unused ships.
+`<Icon name size />` draws one in the colour of the text around it.
+
+<Check run={iconsOffLadder} what="icons" pass="come from the set" />
+
+## The set
+
+Each icon has one meaning across the site; the same meaning always takes the same icon.
+
+<IconSet />
+
+## Sizes
+
+14 is the default. The rest step with what the icon sits in.
+
+<IconSizes />
+
+## Rules
+
+- **The text's colour.** An icon is `currentColor`, so hover, disabled and the two themes follow the words. It never
+  has a colour of its own.
+- **What the press does.** A play sign is one step or play; a skip sign jumps ahead. An icon doesn't illustrate the
+  subject.
+- **Decoration, named by words.** Icons are `aria-hidden`. A button with words keeps them; a button with only an
+  icon — send, the theme, the menu, close, grid and list — carries an `aria-label`.
+- **Arrows in words are icons too** — Newer, Older, a CV row's link. Typed arrows (→ ↗) come from whatever font has
+  them, since Avenir doesn't.
+- **Adding one**: copy its path(s) from `@carbon/icons/svg/32/<name>.svg` into `paths.js`. Don't draw one by hand.
+
+## The one exception: the onward arrow
+
+A long hairline that carries a line of words on — a card's Read post, a WORK row — and slides on hover. It is
+typography rather than an icon, so it is drawn once as `OnwardArrow`, not taken from Carbon.
+
+<Onward />
+
+Charts and demo canvases (a Sparkline, the plots) draw their own marks: those are the work, not icons.

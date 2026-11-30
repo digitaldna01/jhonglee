@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { chatReturnState } from '../../hooks/useChatReturn';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -101,8 +102,8 @@ function BotMessage({ msg, activeCite, onCiteHover, back }) {
 
 export default function ChatThread({ sid, messages, missing = false, activeCite, onCiteHover }) {
   const threadRef = useRef(null);
-  // the post page reads this to offer "‹ back to chat" — back to this address
-  const back = { from: 'chat', sid };
+  // a cited page offers "‹ back to chat" — back to this address
+  const back = chatReturnState(sid);
 
   // drive the scroll container directly — never scrollIntoView
   useEffect(() => {

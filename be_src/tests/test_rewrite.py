@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 
 from app.chat import rewrite
+from app.core.config import get_settings
 
 
 def test_only_korean_or_follow_ups_are_rewritten():
@@ -17,7 +18,7 @@ def test_only_korean_or_follow_ups_are_rewritten():
 
 
 def test_search_query_uses_the_rewrite_and_falls_back_to_the_question(monkeypatch):
-    monkeypatch.setattr(rewrite.get_settings(), "anthropic_api_key", "test-key")
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", "test-key")
     asked: list[list[dict]] = []
 
     async def fake_ask(model: str, messages: list[dict]) -> str:
@@ -62,7 +63,7 @@ def test_search_query_uses_the_rewrite_and_falls_back_to_the_question(monkeypatc
 
 
 def test_no_key_means_no_rewrite_and_the_anchor_is_the_fallback(monkeypatch):
-    monkeypatch.setattr(rewrite.get_settings(), "anthropic_api_key", "")
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", "")
     assert asyncio.run(rewrite.rewrite("초기화 방법은 뭐였어?", [])) is None
     prev = [{"role": "user", "content": "k-means로 뭘 만들었어?"}]
     # needed but unavailable → search the original, anchored to the previous topic
@@ -74,7 +75,7 @@ def test_no_key_means_no_rewrite_and_the_anchor_is_the_fallback(monkeypatch):
 
 
 def test_greetings_skip_retrieval_and_the_first_line_is_the_query(monkeypatch):
-    monkeypatch.setattr(rewrite.get_settings(), "anthropic_api_key", "test-key")
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", "test-key")
 
     async def sentinel(model: str, messages: list[dict]) -> str:
         return "NO_RETRIEVAL\n"

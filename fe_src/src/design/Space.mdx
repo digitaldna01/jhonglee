@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
+import { LayoutSpacing, SpaceLadder } from './blocks/Space';
+import { spaceOffLadder } from './blocks/usage';
+
+<Meta title="Foundations/Space" />
+
+# Space
+
+Every margin, padding and gap sits on **one grid: 4px, with 2px half-steps up to 16**. It is Tailwind's own spacing
+scale, so JSX uses its classes (`p-4`, `gap-2.5`) and CSS writes the same values in px. Spacing is not turned into
+tokens one by one — there are too many uses for names to help — but no value leaves the grid.
+
+<Check run={spaceOffLadder} what="margins, paddings and gaps" />
+
+## The grid
+
+Any multiple of 4 is a step; below 16 the half steps (2, 6, 10, 14) are steps too. The common ones:
+
+<SpaceLadder />
+
+## Named spacing
+
+The few spacings that mean something on their own have names.
+
+<LayoutSpacing />
+
+## Rules
+
+- Inside a post, spacing is set in em, so it follows the body size the way the type does.
+- A 1px nudge that lines a glyph up with its neighbour is allowed (the wordmark, the chat caret).
+- Two radii that nest keep the same gap: the inner corner is the outer corner minus the padding between them
+  (the composer: 16 outside, 8px padding, 8 inside).

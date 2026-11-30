@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Icon from '../../components/Icon';
 
 const SEEDS = [
   { label: 'machine-learning work', q: 'What machine-learning work have you done?' },
@@ -31,15 +32,14 @@ export default function Dock({ inChat, busy, onAsk, inputRef, readOnly = false, 
       {readOnly ? (
         <div className="composer is-readonly" role="note">
           <span>{note}</span>
-          <Link to="/">ask your own →</Link>
+          <Link to="/">
+            ask your own <Icon name="arrow-right" />
+          </Link>
         </div>
       ) : (
       <div className="composer">
         <span className="glyph" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.2-3.2" />
-          </svg>
+          <Icon name="search" size={16} />
         </span>
         <input
           ref={inputRef}
@@ -64,9 +64,7 @@ export default function Dock({ inChat, busy, onAsk, inputRef, readOnly = false, 
           disabled={busy || !value.trim()}
           onClick={() => submit(value)}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
+          <Icon name="arrow-up" size={16} />
         </button>
       </div>
       )}

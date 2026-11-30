@@ -1,0 +1,50 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/demo/Stepper.stories';
+
+<Meta of={Stories} />
+
+# Stepper
+
+A number in a range — k, points, tree depth — moved one step at a time with ‹ ›, and clamped at both ends. Its
+`Label` is built in.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+For a number where **each step matters** — k = 3 to 4 redraws every cluster. If the reader wants to sweep a wide
+range and watch it change (rank 1–200), use a native slider instead, with
+[Chips](?path=/docs/components-demo-chip--docs) for the values worth trying.
+
+## Steps and limits
+
+`step` sets how far one press moves (points go by 50). At `min` the ‹ button disables, at `max` the › button —
+the reader sees the end of the range instead of pressing and getting nothing.
+
+<Canvas of={Stories.Limits} />
+
+## Anatomy
+
+| Part | Value |
+|---|---|
+| Label | `Label` — mono, uppercase, `--fg-2`, 8px before the box |
+| Box | 32px tall, `--plate`, 1px `--line` border, `rounded-md`, 2px inside — built like [Segmented](?path=/docs/components-demo-segmented--docs) |
+| ‹ › | 26px square, `rounded` (4px), chevrons in `--fg-2`; on hover `--line-soft` and ink |
+| Value | `text-body-sm`, `--fg-1`, tabular figures, 36px wide so the box doesn't jump as digits change |
+
+## Props
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Accessibility
+
+- ‹ and › are named from the label: "decrease k", "increase k".
+- The value is read out when it changes (`aria-live="polite"`).
+- At either end the button is disabled rather than silently doing nothing.
+
+## Don't
+
+- Don't use it for a value the reader wants to sweep — pressing › forty times is not exploring.
+- Don't leave out the label; a bare number in a box says nothing.

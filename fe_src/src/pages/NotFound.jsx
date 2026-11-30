@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import BackLink from '../components/BackLink';
-import { ALL_POSTS } from './Post/posts';
+import { ALL_POSTS } from '../posts';
 import '../styles/post.css';
 
 /* One empty state for the whole site: an unknown post slug and an unknown
