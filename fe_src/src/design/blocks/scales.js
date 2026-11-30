@@ -39,9 +39,10 @@ const chroma = (L) => {
 
 /* Grey: grounds in small steps at both ends; text steps placed so each text
    role has the same APCA contrast in light and dark (fg-2 ≈ Lc 75, fg-3 ≈ 50,
-   fg-4 ≈ 30 — see the role table in src/index.css). No 700: no role uses it. */
+   fg-4 ≈ 30 — see the role table in src/index.css). 700 sits midway between its
+   neighbours, on the ladder for whatever comes to need it. */
 export const GREY = Object.fromEntries(
-  Object.entries({ 0: 100, 50: 97, 100: 94.5, 200: 85, 300: 80, 400: 69, 500: 58, 600: 49, 800: 29, 850: 23.5, 900: 20.5, 950: 17 }).map(
+  Object.entries({ 0: 100, 50: 97, 100: 94.5, 200: 85, 300: 80, 400: 69, 500: 58, 600: 49, 700: 39, 800: 29, 850: 23.5, 900: 20.5, 950: 17 }).map(
     ([n, L]) => {
       const C = chroma(L);
       return [n === '0' ? 'white' : `grey-${n}`, { L, C, hex: oklchHex(L, C, HUE) }];
