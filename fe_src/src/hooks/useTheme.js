@@ -2,8 +2,10 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 /* Theme lives on <html data-theme="light|dark">, persisted as `pf-theme`.
    index.html applies it before first paint; this hook reads and toggles it.
-   Without a stored choice the theme follows the OS setting, live — the
-   header toggle stores an explicit choice and ends the following. */
+   Without a stored choice the theme follows the OS setting, live. Choosing
+   the other theme stores it; choosing the OS's own theme forgets the choice,
+   so the page follows the OS again — no third "system" state to show (the
+   same rule as VueUse's useDark, which VitePress sites use). */
 
 const STORAGE_KEY = 'pf-theme';
 const listeners = new Set();
@@ -12,12 +14,23 @@ function storedChoice() {
   try { const t = localStorage.getItem(STORAGE_KEY); return t === 'light' || t === 'dark' ? t : null; } catch { return null; }
 }
 
+/* Switch every token at once. Transitions are held off for the switch itself
+   (index.css, [data-theme-switching]): otherwise the ground changes in a frame
+   while links and buttons fade over 150–250ms — light-theme ink on a dark
+   ground for a moment. They come back two frames later, for hover. */
+function applyTheme(next) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme-switching', '');
+  root.setAttribute('data-theme', next);
+  requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')));
+  listeners.forEach((l) => l());
+}
+
 // while the visitor hasn't chosen, track OS theme changes as they happen
 if (typeof window !== 'undefined' && window.matchMedia) {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (storedChoice()) return;
-    document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-    listeners.forEach((l) => l());
+    applyTheme(e.matches ? 'dark' : 'light');
   });
 }
 
@@ -30,10 +43,14 @@ function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 
+const osTheme = () => (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
 export function setTheme(next) {
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem(STORAGE_KEY, next); } catch { /* private mode */ }
-  listeners.forEach((l) => l());
+  try {
+    if (next === osTheme()) localStorage.removeItem(STORAGE_KEY); // the OS's own: follow it again
+    else localStorage.setItem(STORAGE_KEY, next);
+  } catch { /* private mode */ }
+  applyTheme(next);
 }
 
 export default function useTheme() {

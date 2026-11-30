@@ -83,6 +83,7 @@
 
   /* fixed page gutter of the chrome (navbar, CV, landing dock) — on the 4px grid */
   --gutter: 24px;
+  --nav-h: 60px;         /* the sticky navbar's height: what sits or sticks below it starts here */
 }
 
 /* ── Palette — primitives (2026-11-29) ──────────────────
@@ -250,7 +251,18 @@ body {
 
 ::selection { background: var(--accent-tint); color: var(--accent-hover); }
 /* thin rings are marks → --accent; a large control (the composer) lights its whole border with --accent-fill-halo instead */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-md); }
+/* The site's focus ring, in the base layer: anything with a shape or a focus
+   style of its own — a Tailwind class (rounded-full, outline-none) or a
+   component's CSS — keeps it; the rest (text links) gets a rounded outline.
+   Unlayered, this rule beat every utility and turned pills into rounded
+   squares while focused. */
+/* the moment the theme switches, nothing fades: every colour lands together
+   (useTheme sets this for two frames) */
+[data-theme-switching] *, [data-theme-switching] *::before, [data-theme-switching] *::after { transition: none !important; }
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-md); }
+}
 
 /* Visitors who ask their OS for less motion get none: transitions and
    animations finish at once and loops stop. Components may still add their

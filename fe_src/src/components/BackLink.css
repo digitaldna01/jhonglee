@@ -1,11 +1,13 @@
 /* ── Back link — "‹ back to map" / "‹ back to work" ─────────
    One grammar for the whole site: the chevron always means one
    level up. Ghost mono link pinned under the navbar, top-left;
-   the chevron takes the accent on hover. */
+   the chevron takes the accent on hover. 4px above and below,
+   taken back by the margin, make a 28px target without moving
+   the words. */
 
 .back-link {
   position: fixed;
-  top: 70px;
+  top: calc(var(--nav-h) + 12px);
   left: var(--gutter);
   z-index: 40;
   display: inline-flex;
@@ -13,7 +15,8 @@
   gap: 8px;
   background: none;
   border: 0;
-  padding: 0;
+  padding: 4px 0;
+  margin: -4px 0;
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
@@ -31,5 +34,5 @@
    column (phones) or a `wide` block such as the flip-book (tablets) reach
    under it — let it sit in flow above the title instead */
 @media (max-width: 1119px) {
-  .back-link.in-flow { position: static; margin-bottom: 24px; }
+  .back-link.in-flow { position: static; margin-bottom: 20px; } /* 24 below the words, less the 4px of target */
 }

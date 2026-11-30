@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: var(--nav-h);
   padding: 0 var(--gutter);
 }
 .site-nav-right {
@@ -36,7 +36,6 @@
   gap: 1px;
   transition: color var(--dur-base) var(--ease-out);
 }
-.wordmark:hover { color: var(--fg-1); }
 .wordmark .dot { color: var(--accent); }
 /* the visible route home — types itself out on hover, the way the chat's
    answers arrive: one mono cell per step, accent caret blinking after.
@@ -55,7 +54,7 @@
   font-size: var(--text-hint);
   font-weight: 400;
   letter-spacing: var(--ls);
-  color: var(--fg-3);
+  color: var(--fg-2); /* the reader needs it: where the wordmark goes */
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -113,7 +112,6 @@
   transition: right var(--dur-base) var(--ease-out);
 }
 /* hover shifts colour only — the ink-blue underline means "you are here" */
-.nav-link:hover { color: var(--fg-1); }
 .nav-link.active { color: var(--fg-1); font-weight: 500; }
 .nav-link.active::after { right: 0; }
 
@@ -132,10 +130,10 @@
   color: var(--fg-2);
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.theme-toggle:hover { color: var(--fg-1); border-color: var(--fg-3); }
 .theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---- Mobile ------------------------------------------------ */
+/* 4px round the 24px icon, taken back by the margin: a 32px target, nothing moves */
 .nav-burger {
   display: none;
   align-items: center;
@@ -143,18 +141,22 @@
   color: var(--fg-2);
   background: transparent;
   border: 0;
-  padding: 0;
+  padding: 4px;
+  margin: -4px;
   cursor: pointer;
 }
 
+/* closed, it is also hidden — out of the tab order and unread — once the
+   fold has finished; open, it shows at once */
 .nav-drawer {
   display: none;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  visibility: hidden;
+  transition: max-height var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
-.nav-drawer.open { max-height: 160px; opacity: 1; }
+.nav-drawer.open { max-height: 160px; opacity: 1; visibility: visible; transition-delay: 0s; }
 .nav-drawer ul {
   list-style: none;
   margin: 0;
@@ -173,7 +175,6 @@
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.drawer-link:hover { color: var(--fg-1); }
 .drawer-link.active { color: var(--fg-1); font-weight: 500; }
 .drawer-link.active::before {
   content: "";
@@ -188,4 +189,14 @@
   .nav-links { display: none; }
   .nav-burger { display: flex; }
   .nav-drawer { display: block; }
+}
+
+/* Hover colours, for pointers only. A tap on a touch screen pins :hover until
+   the next tap elsewhere, so the wordmark (or a link) stayed dark after it was
+   pressed. */
+@media (hover: hover) {
+  .wordmark:hover { color: var(--fg-1); }
+  .nav-link:hover { color: var(--fg-1); }
+  .theme-toggle:hover { color: var(--fg-1); border-color: var(--fg-3); }
+  .drawer-link:hover { color: var(--fg-1); }
 }

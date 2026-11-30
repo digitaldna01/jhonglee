@@ -104,7 +104,7 @@
    content: a centred cluster on desktop, and 8px too wide on a 390px phone.) */
 .proj-toolbar {
   position: sticky;
-  top: 60px;
+  top: var(--nav-h);
   z-index: 40;
   padding: 12px 0;
   /* the page ground at 92% — same token as the page and the navbar, both themes */
