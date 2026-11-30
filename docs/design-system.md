@@ -29,7 +29,8 @@
 - **컴포넌트 페이지**: 부품마다 문서 한 장(`fe_src/src/design/components/<이름>.mdx`가 `<Meta of={스토리}>`로 붙는다). 스토리는
   `tags: ['!dev']`로 사이드바에서 숨기고 문서 안에서만 보인다. 순서는 소개와 대표 화면 → 언제 쓰나 → 해부(값) → 상태 →
   Props(조작 표) → 접근성 → Don't. 작은 부품은 쓰이는 곳의 페이지에 묶는다(Section·Label·Sparkline은 Frame). Overview에는 부품을
-  넘나드는 규칙만. 표는 GFM(Storybook 문서에만 켰다 — 포스트에는 없다).
+  넘나드는 규칙만. 표는 GFM(Storybook 문서에만 켰다 — 포스트에는 없다). 화면 폭에 따라 달라지는 상태는 iframe으로 띄우지 않는다
+  (툴바의 테마를 받지 못한다) — 그 규칙의 선언을 예시 상자 안에만 적용해 보여 준다. 확인은 두 테마와 넓은 화면(1440 이상)에서.
 - **누르는 영역**: 24px 이상(되도록 28–32). 보이는 모양을 키우지 않고, 여백을 더한 뒤 같은 크기의 음수 마진으로 되돌려 아무것도
   움직이지 않게 한다(BackLink 28, 폰 메뉴 버튼 32).
 - **아이콘**: `<Icon name size>`(Carbon)만 쓴다. 손으로 그리거나 화살표를 글자로 치지 않는다. 새 아이콘은 Carbon의 path를
@@ -273,4 +274,5 @@
 - 보기와 검사: Storybook Foundations/Colour(역할, WCAG·APCA), Palette(스케일, 역할 → 단계, `index.css`와의 일치 검사),
   Type(글꼴, 사다리 그래프, 직선·순서 검사), Space·Shape·Motion(사다리와 규칙), Icons(세트, 크기, 규칙). Type·Space·Shape·Motion·Icons는 사이트 소스 검사도.
   컴포넌트: Components/Demo — Overview(구성도, 공통 규칙), Frame(Section·Label·Sparkline 포함), Button, Segmented, Stepper, Chip.
+  Components/BackLink, Components/Navbar(테마 토글 포함).
 - 요약 규칙: `CLAUDE.md`의 "프론트 / 디자인".

@@ -44,7 +44,7 @@ export default {
           'Foundations',
           ['Colour', 'Palette', 'Type', 'Space', 'Shape', 'Motion', 'Icons'],
           'Components',
-          ['Demo', ['Overview', 'Frame', 'Button', 'Segmented', 'Stepper', 'Chip'], '*'],
+          ['Demo', ['Overview', 'Frame', 'Button', 'Segmented', 'Stepper', 'Chip'], 'BackLink', 'Navbar', '*'],
           '*',
         ],
       },

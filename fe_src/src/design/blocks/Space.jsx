@@ -21,6 +21,7 @@ export function SpaceLadder() {
 
 const LAYOUT = [
   ['--gutter', 'the chrome’s fixed gutter: navbar, CV, the chat thread'],
+  ['--nav-h', 'the sticky navbar’s height: WORK’s toolbar sticks below it, the back link pins 12px under it'],
   ['--layout-margin', 'page side padding, flowing with the viewport'],
   ['--layout-gutter', 'gaps between grid columns'],
 ];
