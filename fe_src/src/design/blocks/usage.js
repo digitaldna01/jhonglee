@@ -117,6 +117,36 @@ export function typeOffLadder() {
   return { checked: decls.length, off };
 }
 
+/* Hover: a :hover rule in the site's CSS lives inside @media (hover: hover). A
+   tap on a touch screen pins :hover until the next tap elsewhere, so an unguarded
+   hover leaves its look behind (a dark wordmark, a card's veil on the way back).
+   The wordmark's hint is kept out of touch screens by (hover: none) instead. */
+export function hoverOffLadder() {
+  const off = [];
+  let rules = 0;
+  for (const [path, raw] of Object.entries(CSS)) {
+    const text = raw.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+    const guarded = [];
+    const open = /@media\s*\(hover:\s*(hover|none)\)\s*\{/g;
+    let m;
+    while ((m = open.exec(text))) {
+      let depth = 1;
+      let i = m.index + m[0].length;
+      while (depth && i < text.length) depth += { '{': 1, '}': -1 }[text[i++]] ?? 0;
+      guarded.push([m.index, i]);
+    }
+    const rule = /([^{}]*?):hover([^{}]*)\{/g;
+    while ((m = rule.exec(text))) {
+      rules++;
+      if (guarded.some(([a, b]) => m.index >= a && m.index < b)) continue;
+      const selector = (m[1] + ':hover' + m[2]).trim().split('\n').pop().trim();
+      if (selector.startsWith('.wordmark:is(:hover')) continue;
+      off.push(`${short(path)}:${lineOf(text, m.index + m[0].length - m[0].trimStart().length)} ${selector}`);
+    }
+  }
+  return { checked: rules, off };
+}
+
 /* Icons: every icon is the Icon component (Carbon) or the one OnwardArrow. No
    hand-drawn <svg> outside the drawings — the Icon component itself, Sparkline
    and the demos' own charts — and no arrow or play sign typed as a character,
