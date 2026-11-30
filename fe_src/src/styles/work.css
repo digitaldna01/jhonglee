@@ -160,7 +160,7 @@
   background: transparent;
   border: 0;
   cursor: pointer;
-  padding: 4px 18px 4px 4px;
+  padding: 4px 20px 4px 4px;
   appearance: none;
   max-width: 100%;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.2' fill='none' stroke-linecap='square'/></svg>");
@@ -242,7 +242,7 @@
   background: transparent;
   border: 0;
   cursor: pointer;
-  padding: 4px 18px 4px 4px;
+  padding: 4px 20px 4px 4px;
   appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.2' fill='none' stroke-linecap='square'/></svg>");
   background-repeat: no-repeat;
@@ -263,7 +263,7 @@
   border: 0;
   cursor: pointer;
   font-family: inherit;
-  transition: color var(--dur-base), background var(--dur-base);
+  transition: color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
 }
 .proj-view-btn + .proj-view-btn { border-left: 1px solid var(--line); }
 .proj-view-btn:hover  { color: var(--fg-1); }

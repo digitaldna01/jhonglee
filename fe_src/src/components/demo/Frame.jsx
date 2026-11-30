@@ -4,7 +4,7 @@
 export default function Frame({ title, readout, wide = false, children }) {
   return (
     <div
-      className={`not-prose${wide ? " wide" : ""} my-7 w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--mat)] shadow-[var(--shadow-card)]`}
+      className={`not-prose${wide ? " wide" : ""} my-7 w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--mat)] shadow-[var(--shadow-1)]`}
     >
       <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--plate)] px-4 py-2.5">
         <span className="font-mono text-label uppercase tracking-[0.2em] text-[var(--fg-2)]">{title}</span>

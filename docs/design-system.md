@@ -1,7 +1,7 @@
 # 디자인 시스템 — 원칙, 운영 규칙, 결정 기록
 
-> **값과 쓰는 법은 Storybook에 있다**(`cd fe_src && npm run storybook`). Foundations/Colour·Palette·Type은 `src/index.css`를
-> 직접 읽어 보여 주고, 컴포넌트는 각자 옆의 stories가 맡는다. 이 문서는 그 밖의 세 가지를 적는다:
+> **값과 쓰는 법은 Storybook에 있다**(`cd fe_src && npm run storybook`). Foundations/Colour·Palette·Type·Space·Shape·Motion은
+> `src/index.css`를 직접 읽어 보여 주고 사이트 소스에서 사다리 밖 값을 찾아내며, 컴포넌트는 각자 옆의 stories가 맡는다. 이 문서는 그 밖의 세 가지를 적는다:
 > 판단 기준(원칙), 바꿀 때의 절차(운영 규칙), 그리고 지금 유효한 결정을 왜·언제 정했는지(결정 기록, 날짜순).
 > 마지막 업데이트: 2026-11-30
 
@@ -21,6 +21,13 @@
 - **글자 크기를 더할 때**: 사다리의 칸을 고른다. CSS는 `var(--text-…)`·`var(--h…)`, JSX는 같은 이름의 Tailwind 클래스
   (`text-body-sm`, `text-label` 등). 새 유동 크기는 360→1440 직선 공식으로 만들고 Storybook Type의 검사가 통과하는지 본다.
   px로 직접 쓰지 않는다(작품 안 캔버스와 StudyBook은 예외).
+- **간격**: 4px 격자(16px까지는 2px). JSX는 Tailwind 간격 클래스, CSS는 격자 위 px. 이름은 뜻이 있는 간격에만
+  (`--gutter`, `--layout-margin`, `--layout-gutter`). 겹친 모서리는 안쪽 = 바깥 − 여백.
+- **모서리·그림자**: `var(--radius-*)`(JSX는 `rounded-*`), 원은 50%. 그림자는 높이로 고른다(`--shadow-1` 놓임,
+  `--shadow-2` 떠 있음, `--shadow-3` 덮음, 포커스는 `--ring`).
+- **움직임**: 곡선은 `--ease-out` 하나, 시간은 `--dur-fast`·`--dur-base`·`--dur-slow`·`--dur-slower` 중 하나. 반복 애니메이션은 예외.
+- **검사**: Storybook의 Foundations 페이지마다 첫 줄이 사이트의 CSS·JSX 원본을 읽어, 사다리 밖 값을 파일:줄로 보여 준다.
+  고친 뒤 그 줄이 "All … sit on the ladder"인지 본다.
 - **대비**: 새 글씨 색은 Storybook Colour 표의 WCAG 비율과 APCA Lc로 확인한다. 정보를 담은 작은 글씨는 `--fg-2`.
 - **hover**: 놓인 바탕에서 멀어지는 쪽으로 간다(라이트 표시는 진하게, 다크 표시는 밝게, 흰 글씨 아래 채움은 진하게).
 - **오류·실패**: 색 없이 `--fg-2` 글씨와 `role="alert"`. 차트의 계열은 선 모양으로 가른다.
@@ -157,6 +164,36 @@
   CV 이름은 `--h1`. 입력창은 16px 이상.
 - **이유**: 숫자로 쓴 크기는 규칙을 건너뛴다. iOS Safari는 16px보다 작은 입력창에 포커스하면 화면을 확대한다(랜딩 입력창이 15px이었다).
 
+### 2026-11-30 · 간격은 4px 격자
+
+- **상황**: margin·padding·gap 471곳(CSS 333, Tailwind 138), 값 63가지. Tailwind 클래스는 격자 위였지만 CSS에 격자 밖 값이
+  29곳(7·18·22·26px 등) 있었고, 화면 틀 여백 `--gutter`도 22px였다.
+- **결정**: Tailwind의 간격 스케일(4px, 16px까지는 2px)을 사다리로 쓴다. 이름은 뜻이 있는 간격에만 붙인다(`--gutter` 24px,
+  `--layout-margin`, `--layout-gutter`). 포스트 안은 em, 글자 한 획을 맞추는 1px은 허용. 겹친 모서리는 안쪽 = 바깥 − 여백
+  (입력창: 바깥 16, 여백 8, 전송 버튼 8).
+- **이유**: 간격은 쓰임이 너무 많아 하나하나 이름을 붙이면 읽기만 어려워진다. 격자만 지키면 리듬이 맞는다.
+
+### 2026-11-30 · 모서리와 높이
+
+- **상황**: 모서리 값이 3·10·14px, 말풍선 15/5, 알약 999·9999 등 16가지였다. 그림자는 이름 붙은 둘이 서로 다른 파일에
+  있었고 나머지는 그 자리의 값이었다.
+- **결정**: 모서리는 Tailwind의 이름과 값(xs 2 · sm 4 · md 6 · lg 8 · xl 12 · 2xl 16 · full), 원은 50%. 그림자는 높이 세 단계
+  (`--shadow-1` 놓임, `--shadow-2` 떠 있음, `--shadow-3` 덮음)와 포커스 `--ring`이고, 다크 값은 따로 둔다. 전시 작품의 그림자만
+  예외다(작품을 거는 연출).
+- **이유**: JSX가 이미 Tailwind의 모서리 클래스를 써서, 같은 이름이면 CSS와 JSX가 한 사다리가 된다. 그림자를 높이로 부르면 새
+  요소는 높이만 고르면 된다.
+
+### 2026-11-30 · 움직임: 곡선 하나, 시간 네 단계
+
+- **상황**: 시간 값이 20가지(140–620ms)였고, 기존 토큰 `--dur-fast` 250ms와 `--dur-base` 300ms는 50ms 차이라 구분되지 않았다.
+  Tailwind의 transition 클래스는 다른 곡선을 썼고, Tailwind도 `--ease-out`이라는 이름으로 다른 곡선을 갖고 있었다. 움직임
+  줄이기 설정은 컴포넌트 6곳만 따로 받고 있었다.
+- **결정**: 곡선은 `--ease-out` 하나(Tailwind의 같은 이름을 덮는다). 시간은 150 / 250 / 400 / 600ms(`--dur-fast` / `-base` /
+  `-slow` / `-slower`): 색 피드백 / 작은 움직임 / 패널 / 큰 등장. Tailwind의 transition 클래스도 같은 시간과 곡선을 쓴다.
+  반복 애니메이션(커서, 회전, 타이핑)과 100ms 미만의 stagger는 예외. OS가 움직임 줄이기를 요청하면 사이트 전체에서 전환과
+  애니메이션을 바로 끝내고 반복을 멈춘다.
+- **이유**: 단계가 서로 구분돼야 고를 수 있다. 움직임 줄이기는 접근성의 기본이고, 규칙 하나가 빠짐없이 덮는다.
+
 ## 열린 질문
 
 - **본문 글꼴이 OS마다 다르다.** Avenir와 Noto Sans KR은 웹폰트로 싣지 않는다(IBM Plex Mono만). 그래서 Windows에서는 Arial,
@@ -167,11 +204,12 @@
 - 다크에서 k-means·boosting 캔버스의 흰 그래프 판이 눈부신지.
 - 포스트 전용 크기(제목, `###`, 본문)를 토큰으로 올릴지. `--h4`(20→30)와 포스트 `###`(24→30)이 비슷하지만 별개다.
 - 데모 부품(`components/demo`)의 디자인 재검토 — Storybook 2단계에서.
-- 간격, 모서리·그림자, 모션의 사다리가 아직 없다(모션 토큰 `--ease-out`, `--dur-*`는 있다). Storybook Foundations에 더할 차례.
+- 랜딩 전용 색 `--field`(다크 입력창 바탕 `#1c2130`)와 `--bubble`(말풍선)이 팔레트 밖에 있다.
 
 ## 어디에 무엇이
 
 - 값: `fe_src/src/index.css`(팔레트, 역할, 글자 사다리). 팔레트의 매개변수: `fe_src/src/design/blocks/scales.js`.
 - 보기와 검사: Storybook Foundations/Colour(역할, WCAG·APCA), Palette(스케일, 역할 → 단계, `index.css`와의 일치 검사),
-  Type(글꼴, 사다리 그래프, 직선·순서 검사). 2단계부터 컴포넌트별 페이지.
+  Type(글꼴, 사다리 그래프, 직선·순서 검사), Space·Shape·Motion(사다리와 규칙). Type·Space·Shape·Motion은 사이트 소스 검사도.
+  2단계부터 컴포넌트별 페이지.
 - 요약 규칙: `CLAUDE.md`의 "프론트 / 디자인".

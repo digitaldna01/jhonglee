@@ -13,17 +13,17 @@
   font: inherit;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: var(--mat);
   color: var(--fg-1);
 }
-.admin-field input:focus-visible { outline: none; border-color: var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-fill-halo); }
+.admin-field input:focus-visible { outline: none; border-color: var(--accent-fill); box-shadow: var(--ring); }
 .admin-error { margin: 0 0 14px; color: var(--fg-2); font-size: var(--text-body-sm); }
 .admin-btn {
   font: inherit;
   font-size: var(--text-body-sm);
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--plate);
   color: var(--fg-1);

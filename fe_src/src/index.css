@@ -29,6 +29,30 @@
   --text-label: 11px;     /* mono labels: chat source line, card meta, control names */
   --text-hint: 10.5px;    /* the smallest: wordmark home hint, counts, map labels on phones */
 }
+
+/* ── Corners ─────────────────────────────────────────────
+   Tailwind's own radius names and values, declared here so the CSS files can
+   use them as variables and JSX keeps rounded-md / rounded-xl as they are.
+   Circles stay 50%. */
+@theme static {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+}
+
+/* ── Motion ──────────────────────────────────────────────
+   One easing for everything that moves. It overrides Tailwind's own
+   --ease-out (a different curve under the same name), and Tailwind's
+   transition-* classes take the site's fast step and this curve. */
+@theme static {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --default-transition-duration: var(--dur-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
 /* Brand utilities follow the theme-switching tokens below (inline so
    text-accent compiles to color: var(--accent), i.e. theme-aware). The names
    say the size rule: text-accent / border-accent for marks, bg-accent-fill for
@@ -57,8 +81,8 @@
   --layout-margin: clamp(20px, 6vw, 80px);          /* page side padding */
   --layout-gutter: clamp(16px, 12px + 1vw, 24px);   /* grid gaps */
 
-  /* fixed page gutter of the chrome (navbar, CV, landing dock) */
-  --gutter: 22px;
+  /* fixed page gutter of the chrome (navbar, CV, landing dock) — on the 4px grid */
+  --gutter: 24px;
 }
 
 /* ── Palette — primitives (2026-11-29) ──────────────────
@@ -134,10 +158,16 @@
   --accent-fill: var(--blue-700);  --accent-fill-hover: var(--blue-800);  --accent-fill-fg: #ffffff;
   --accent-fill-halo: rgba(26,71,214,0.12);
 
-  --ease-out: cubic-bezier(0.22,0.61,0.36,1);
-  --dur-fast: 250ms;  --dur-base: 300ms;  --dur-slow: 400ms;
+  /* motion: one easing (in the @theme block above), four durations — colour and
+     opacity feedback, small moves, panels, large entrances. Loops keep their own. */
+  --dur-fast: 150ms;  --dur-base: 250ms;  --dur-slow: 400ms;  --dur-slower: 600ms;
 
-  --shadow-card: 0 0 8px rgba(0,0,0,0.08);
+  /* elevation: resting on the page, floating above it, covering it — and the
+     focus ring a large control lights around itself */
+  --shadow-1: 0 0 8px rgba(0,0,0,0.08);
+  --shadow-2: 0 1px 2px rgba(20,20,22,0.04), 0 12px 32px rgba(20,20,22,0.1);
+  --shadow-3: 0 30px 80px rgba(0,0,0,0.45);
+  --ring: 0 0 0 3px var(--accent-fill-halo);
 }
 
 [data-theme="dark"] {
@@ -160,6 +190,8 @@
      fills deepen under their white text (blue-500 here would be 4.35:1). */
   --accent-fill: var(--blue-600);  --accent-fill-hover: var(--blue-700);  --accent-fill-fg: #ffffff;
   --accent-fill-halo: rgba(111,155,255,0.20);
+
+  --shadow-2: 0 1px 2px rgba(0,0,0,0.4), 0 16px 40px rgba(0,0,0,0.55);
 }
 
 /* ── MDX prose content ───────────────────────────────── */
@@ -178,12 +210,12 @@
 .prose p  { margin: 0 0 1em; }
 .prose a  { color: var(--accent); text-underline-offset: 3px; }
 .prose a:hover { color: var(--accent-hover); }
-.prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; margin: 1.5em auto; }
+.prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-sm); margin: 1.5em auto; }
 .prose ul, .prose ol { padding-left: 1.5em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.4em; }
 .prose hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
-.prose code { font-size: 0.9em; background: var(--plate); padding: 2px 6px; border-radius: 3px; }
-.prose pre  { background: var(--plate); border: 1px solid var(--line); border-radius: 6px; padding: 1em; overflow-x: auto; }
+.prose code { font-size: 0.9em; background: var(--plate); padding: 2px 6px; border-radius: var(--radius-sm); }
+.prose pre  { background: var(--plate); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1em; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { border-left: 3px solid var(--line); margin: 1.5em 0; padding: 0.5em 0 0.5em 1em; color: var(--fg-2); }
 /* KaTeX display equations: centered (from katex.css) + scroll on small screens */
@@ -192,7 +224,7 @@
 .prose figure[data-rehype-pretty-code-figure] { margin: 1.5em 0; }
 .prose pre[data-theme] {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 1em 1.15em;
   overflow-x: auto;
   font-size: 0.875em;
@@ -218,4 +250,18 @@ body {
 
 ::selection { background: var(--accent-tint); color: var(--accent-hover); }
 /* thin rings are marks → --accent; a large control (the composer) lights its whole border with --accent-fill-halo instead */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-md); }
+
+/* Visitors who ask their OS for less motion get none: transitions and
+   animations finish at once and loops stop. Components may still add their
+   own reduced-motion layouts on top. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
