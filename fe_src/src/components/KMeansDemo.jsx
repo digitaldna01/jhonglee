@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Frame, Segmented, Sparkline, Stepper } from "./demo";
+import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper } from "./demo";
 
 // Interactive KMeans demo — a small "lab instrument" embedded in the post.
 // Talks to the be_src backend at /api/kmeans/* (Vite proxies /api → :8000 in dev;
@@ -285,12 +285,12 @@ export default function KMeansDemo() {
       {/* controls */}
       <div className="flex flex-col gap-2.5 px-4 pb-1 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-label uppercase tracking-wider text-[var(--fg-2)]">init</span>
-          <Segmented options={INIT_METHODS} value={init} onChange={handleInitChange} disabled={busy} />
+          <Label className="w-9">init</Label>
+          <Segmented label="init" options={INIT_METHODS} value={init} onChange={handleInitChange} disabled={busy} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-label uppercase tracking-wider text-[var(--fg-2)]">data</span>
-          <Segmented options={DATASETS} value={dataset} onChange={handleDatasetChange} disabled={busy} />
+          <Label className="w-9">data</Label>
+          <Segmented label="data" options={DATASETS} value={dataset} onChange={handleDatasetChange} disabled={busy} />
         </div>
         <div className="flex flex-wrap items-center gap-4 pt-0.5">
           <Stepper
@@ -314,11 +314,12 @@ export default function KMeansDemo() {
             disabled={busy}
           />
           <Button
+            icon="renew"
             variant="quiet"
             onClick={() => fetchDataset(numPoints, dataset)}
             disabled={busy}
           >
-            ↻ new data
+            New data
           </Button>
         </div>
       </div>
@@ -337,20 +338,22 @@ export default function KMeansDemo() {
       </div>
 
       {/* footer */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
+      <Section plate className="flex flex-wrap items-center gap-2">
         <Button
+          icon="play"
           variant="outline"
           onClick={handleStep}
           disabled={busy || !points.length}
         >
-          ▸ Step
+          Step
         </Button>
         <Button
+          icon="skip"
           variant="fill"
           onClick={handleRun}
           disabled={busy || !points.length}
         >
-          ▸▸ Run
+          Run
         </Button>
         <Button
           variant="ghost"
@@ -372,7 +375,7 @@ export default function KMeansDemo() {
             {status}
           </span>
         </div>
-      </div>
+      </Section>
     </Frame>
   );
 }

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Button, Frame } from "./demo";
+import { Button, Chip, Frame, Label, Section } from "./demo";
 
 // Interactive LSA search demo — a search box over 20 Newsgroups, embedded in
 // the post. Talks to the be_src backend at /api/lsa/search (Vite proxies
@@ -93,41 +93,29 @@ export default function LsaDemo() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="type a query…"
             maxLength={300}
-            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 py-1.5 text-body-sm text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-2)] focus:border-accent-fill"
+            className="h-8 min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 text-body-md text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-2)] focus:border-accent-fill"
           />
           <Button variant="fill" type="submit" disabled={busy || !query.trim()}>
             {busy ? "…" : "Search"}
           </Button>
           {(query || data || error) && (
-            <button
-              type="button"
-              onClick={reset}
-              disabled={busy}
-              aria-label="Reset the search"
-              className="rounded-md border border-[var(--line)] bg-[var(--plate)] px-2.5 py-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-2)] transition-colors hover:border-[var(--fg-2)] hover:text-[var(--fg-1)] disabled:opacity-40"
-            >
-              reset
-            </button>
+            <Button variant="ghost" onClick={reset} disabled={busy} aria-label="Reset the search">
+              Reset
+            </Button>
           )}
         </form>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">try</span>
+          <Label>try</Label>
           {EXAMPLES.map((q) => (
-            <button
-              key={q}
-              type="button"
-              disabled={busy}
-              onClick={() => runExample(q)}
-              className="rounded-full border border-[var(--line)] bg-[var(--plate)] px-2.5 py-0.5 text-caption text-[var(--fg-2)] transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
-            >
+            <Chip key={q} disabled={busy} onClick={() => runExample(q)}>
               {q}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>
 
       {/* results */}
-      <div className="border-t border-[var(--line)] px-4 py-3">
+      <Section>
         {error ? (
           <p role="alert" className="py-4 text-center font-mono text-caption text-[var(--fg-2)]">
             {error}
@@ -146,7 +134,7 @@ export default function LsaDemo() {
             {results.map((r) => (
               <li key={r.doc_id} className="flex flex-col gap-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-label tabular-nums text-[var(--fg-3)]">
+                  <span className="font-mono text-label tabular-nums text-[var(--fg-2)]">
                     {r.rank}
                   </span>
                   <span className="font-mono text-caption font-semibold text-accent">
@@ -172,14 +160,12 @@ export default function LsaDemo() {
             ))}
           </ol>
         )}
-      </div>
+      </Section>
 
       {/* footer — what the search actually saw */}
       {data && asked && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-2.5">
-          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">
-            searched as
-          </span>
+        <Section plate className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Label>searched as</Label>
           <span className="font-mono text-caption text-[var(--fg-1)]">
             {data.matched_terms.length ? data.matched_terms.join(" · ") : "—"}
           </span>
@@ -188,7 +174,7 @@ export default function LsaDemo() {
               {dropped.join(" · ")}
             </span>
           )}
-        </div>
+        </Section>
       )}
     </Frame>
   );

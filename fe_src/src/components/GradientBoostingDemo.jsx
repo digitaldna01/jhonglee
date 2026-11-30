@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Frame, Segmented, Sparkline, Stepper } from "./demo";
+import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper } from "./demo";
 
 // Interactive gradient-boosting demo — a 1D regression toy, fully client-side.
 // Top bed: the data and the ensemble's running prediction (sum of all trees).
@@ -282,20 +282,21 @@ export default function GradientBoostingDemo() {
       {/* controls */}
       <div className="flex flex-col gap-2.5 px-4 pb-1 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-9 text-label uppercase tracking-wider text-[var(--fg-2)]">data</span>
-          <Segmented options={DATASETS} value={dataset} onChange={setDataset} />
+          <Label className="w-9">data</Label>
+          <Segmented label="data" options={DATASETS} value={dataset} onChange={setDataset} />
           <Button
+            icon="renew"
             variant="quiet"
             onClick={() => setSeed((s) => s + 1)}
           >
-            ↻ new data
+            New data
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-4 pt-0.5">
           <Stepper label="depth" value={depth} min={1} max={3} onChange={(v) => setDepth(v)} />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-label uppercase tracking-wider text-[var(--fg-2)]">η rate</span>
-            <Segmented options={RATES} value={eta} onChange={setEta} />
+            <Label><span className="normal-case">η</span> rate</Label>
+            <Segmented label="η rate" options={RATES} value={eta} onChange={setEta} />
           </div>
         </div>
       </div>
@@ -306,18 +307,20 @@ export default function GradientBoostingDemo() {
       </div>
 
       {/* footer */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
+      <Section plate className="flex flex-wrap items-center gap-2">
         <Button
+          icon="play"
           variant="outline"
           onClick={() => addTrees(1)}
         >
-          ▸ Add tree
+          Add tree
         </Button>
         <Button
+          icon="skip"
           variant="fill"
           onClick={() => addTrees(10)}
         >
-          ▸▸ Add 10
+          Add 10
         </Button>
         <Button
           variant="ghost"
@@ -331,7 +334,7 @@ export default function GradientBoostingDemo() {
             {state ? `${state.trees} trees` : ""}
           </span>
         </div>
-      </div>
+      </Section>
     </Frame>
   );
 }

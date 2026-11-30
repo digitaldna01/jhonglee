@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Frame } from "./demo";
+import { Button, Frame, Section } from "./demo";
 
 // The assembled heart from cogs and gears, viewable in place. The Blender
 // export groups every part under Stage1..Stage25 empties — one stage per
@@ -74,13 +74,14 @@ function disposeScene(scene) {
 
 function AssemblyControls({ status, playing, stage, onToggle, onScrub }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-[var(--line)] px-4 py-3">
+    <Section plate className="flex flex-wrap items-center gap-3">
       <Button
+        icon={playing ? "pause" : "play"}
         variant="fill"
         onClick={onToggle}
         disabled={status !== "ready"}
       >
-        {playing ? "pause" : "▶ assemble"}
+        {playing ? "Pause" : "Assemble"}
       </Button>
       <input
         type="range"
@@ -93,7 +94,7 @@ function AssemblyControls({ status, playing, stage, onToggle, onScrub }) {
         aria-label="assembly stage"
       />
       <span className="text-label text-[var(--fg-2)]">drag to orbit</span>
-    </div>
+    </Section>
   );
 }
 

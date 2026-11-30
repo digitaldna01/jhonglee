@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Frame } from "./demo";
+import { Chip, Frame, Label, Section } from "./demo";
 
 // Interactive SVD image-compression demo — a rank slider over one photograph.
 // Nothing is computed on a server: scripts/build_svd_demo.py factorised the
@@ -148,7 +148,7 @@ export default function SvdDemo() {
       {/* controls */}
       <div className="flex flex-col gap-3 px-4 pb-4 pt-4">
         <div className="flex items-center gap-3">
-          <span className="w-8 shrink-0 font-mono text-caption uppercase tracking-wider text-[var(--fg-2)]">k</span>
+          <Label className="w-8 shrink-0">k</Label>
           <input
             type="range"
             min={1}
@@ -162,21 +162,17 @@ export default function SvdDemo() {
           <span className="w-10 shrink-0 text-right font-mono text-body-sm tabular-nums text-[var(--fg-1)]">{k}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">try</span>
+          <Label>try</Label>
           {PRESETS.map((p) => (
-            <button
+            <Chip
               key={p}
-              type="button"
               disabled={!data}
               onClick={() => setK(p)}
-              className={`rounded-full border px-2.5 py-0.5 font-mono text-caption tabular-nums transition-colors disabled:opacity-40 ${
-                p === k
-                  ? "border-accent text-accent"
-                  : "border-[var(--line)] bg-[var(--plate)] text-[var(--fg-2)] hover:border-accent hover:text-accent"
-              }`}
+              selected={p === k}
+              className="font-mono tabular-nums"
             >
               {p}
-            </button>
+            </Chip>
           ))}
           <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-caption text-[var(--fg-2)]">
             <input
@@ -192,7 +188,7 @@ export default function SvdDemo() {
       </div>
 
       {/* spectrum + numbers */}
-      <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
+      <Section plate>
         {spectrum && (
           <svg viewBox={`0 0 ${K} 40`} preserveAspectRatio="none" className="block h-10 w-full" aria-label="Singular values, log scale">
             {spectrum.map((v, r) => (
@@ -222,7 +218,7 @@ export default function SvdDemo() {
           )}
           {!data && !error && <span>loading…</span>}
         </div>
-      </div>
+      </Section>
     </Frame>
   );
 }

@@ -62,8 +62,11 @@ defaultLocale: en
 
 Build scripts run with `be_src/.venv/bin/python` and are deterministic. Build the component from
 `fe_src/src/components/demo` — `Frame` (title, one live readout, `wide` to break out of the column; it carries
-`not-prose`) and the controls `Segmented`, `Stepper`, `Sparkline`, `Button` (`fill` / `outline` / `quiet` / `ghost`) —
-so every demo reads as one family. Place it outside Lang blocks right after the paragraph it illustrates.
+`not-prose`), `Section` (a ruled band; `plate` for the action bar and readouts), `Label`, and the controls
+`Segmented`, `Stepper`, `Chip`, `Sparkline`, `Button` (`fill` / `outline` / `quiet` / `ghost`; `icon` from Carbon: `play` one
+step, `skip` jump ahead, `pause`, `renew`) — so every demo reads
+as one family. One `fill` per frame; selection is a pale wash of ink, never a fill. The rules and do/don't are
+Storybook Components/Demo/Overview. Place it outside Lang blocks right after the paragraph it illustrates.
 Demo photos are the owner's pick.
 
 ## After writing

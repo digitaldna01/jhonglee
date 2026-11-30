@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Frame } from "./demo";
+import { Chip, Frame, Label, Section } from "./demo";
 
 // SVD features on MNIST — ten digits rebuilt from their first k coordinates.
 // scripts/build_svd_features_demo.py factorised the 56,000 x 784 training
@@ -125,7 +125,7 @@ export default function SvdFeaturesDemo() {
       {/* controls */}
       <div className="flex flex-col gap-3 px-4 pb-4 pt-4">
         <div className="flex items-center gap-3">
-          <span className="w-8 shrink-0 font-mono text-caption uppercase tracking-wider text-[var(--fg-2)]">k</span>
+          <Label className="w-8 shrink-0">k</Label>
           <input
             type="range"
             min={1}
@@ -139,21 +139,17 @@ export default function SvdFeaturesDemo() {
           <span className="w-10 shrink-0 text-right font-mono text-body-sm tabular-nums text-[var(--fg-1)]">{k}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-label uppercase tracking-wider text-[var(--fg-3)]">try</span>
+          <Label>try</Label>
           {PRESETS.map((p) => (
-            <button
+            <Chip
               key={p}
-              type="button"
               disabled={!data}
               onClick={() => setK(p)}
-              className={`rounded-full border px-2.5 py-0.5 font-mono text-caption tabular-nums transition-colors disabled:opacity-40 ${
-                p === k
-                  ? "border-accent text-accent"
-                  : "border-[var(--line)] bg-[var(--plate)] text-[var(--fg-2)] hover:border-accent hover:text-accent"
-              }`}
+              selected={p === k}
+              className="font-mono tabular-nums"
             >
               {p}
-            </button>
+            </Chip>
           ))}
           <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-caption text-[var(--fg-2)]">
             <input
@@ -169,7 +165,7 @@ export default function SvdFeaturesDemo() {
       </div>
 
       {/* the curve */}
-      <div className="border-t border-[var(--line)] bg-[var(--plate)] px-4 py-3">
+      <Section plate>
         {data && <Curve sweep={data.meta.sweep} k={k} showWrong={showWrong} />}
         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-label tabular-nums text-[var(--fg-2)]">
           <span>test accuracy vs axes kept, log scale</span>
@@ -193,11 +189,11 @@ export default function SvdFeaturesDemo() {
           )}
           {!data && !error && <span>loading…</span>}
         </div>
-      </div>
+      </Section>
 
       {/* the axes */}
       {axes && (
-        <div className="border-t border-[var(--line)] px-4 py-3">
+        <Section>
           <div className="grid grid-cols-8 gap-1.5">
             {axes.map((px, i) => (
               <Tile key={i} pixels={px} offset={0} side={side} title={`axis ${i + 1}`} />
@@ -206,7 +202,7 @@ export default function SvdFeaturesDemo() {
           <div className="mt-1.5 font-mono text-label uppercase tracking-wider text-[var(--fg-2)]">
             the first {AXES_SHOWN} axes · grey is zero, white positive, black negative
           </div>
-        </div>
+        </Section>
       )}
     </Frame>
   );
