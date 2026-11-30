@@ -36,10 +36,10 @@
   overflow: hidden;
   transition: border-color var(--dur-base) var(--ease-out);
 }
-/* Figure = a plate: its own light ground, padded, NEVER cropped.
-   Artwork = the work itself: fills the frame edge to edge. */
-.proj-card.is-figure  .proj-card-thumb { background: #fff; border-color: transparent; }
-.proj-card.is-artwork .proj-card-thumb { background: #e6e6e2; border-color: transparent; }
+/* Figure = a plate: padded, NEVER cropped. Artwork = the work itself: fills
+   the frame edge to edge. Both hang on the mat, in both themes. */
+.proj-card.is-figure  .proj-card-thumb,
+.proj-card.is-artwork .proj-card-thumb { background: var(--mat); border-color: transparent; }
 .proj-card.is-noimage .proj-card-thumb { background: var(--fg-1); border-color: transparent; }
 
 .proj-card-thumb-img {
@@ -222,8 +222,8 @@
   overflow: hidden;
   position: relative;
 }
-.proj-row.is-figure  .proj-row-thumb { background: #fff; }
-.proj-row.is-artwork .proj-row-thumb { background: #e6e6e2; }
+.proj-row.is-figure  .proj-row-thumb,
+.proj-row.is-artwork .proj-row-thumb { background: var(--mat); }
 .proj-row.is-noimage .proj-row-thumb { background: var(--fg-1); }
 .proj-row-thumb img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -274,11 +274,6 @@
 
 /* ── Dark mode is a gallery, not an inversion ───────────── */
 
-/* every image hangs on the same neutral mat — light-ground and dark-ground alike */
-[data-theme="dark"] .proj-card.is-figure  .proj-card-thumb,
-[data-theme="dark"] .proj-card.is-artwork .proj-card-thumb,
-[data-theme="dark"] .proj-row.is-figure   .proj-row-thumb,
-[data-theme="dark"] .proj-row.is-artwork  .proj-row-thumb { background: var(--mat); border-color: transparent; }
 [data-theme="dark"] .proj-card.is-noimage .proj-card-thumb { background: var(--plate); }
 
 /* figures are paper: keep them contained, take the glare off */

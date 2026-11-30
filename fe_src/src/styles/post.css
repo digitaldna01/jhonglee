@@ -135,10 +135,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  /* a soft ceiling spot on a warm plaster wall */
+  /* a soft ceiling spot on the wall. The wall is the WORK ground — a step
+     below the page — so artwork hangs at the same depth everywhere. */
   background:
-    radial-gradient(90% 130% at 50% -10%, rgb(255 253 248 / 0.9), transparent 65%),
-    #eae6de;
+    radial-gradient(90% 130% at 50% -10%, rgb(255 255 255 / 0.9), transparent 65%),
+    var(--ground-low);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: clamp(28px, 7vw, 72px) clamp(20px, 5vw, 56px);
@@ -149,20 +150,20 @@
   width: auto;
   max-width: 100%;
   max-height: min(68vh, 540px);
-  /* stretcher-bar edge plus the room's shadow */
+  /* stretcher-bar edge plus the room's shadow, in ink (grey-950) */
   box-shadow:
-    0 1px 2px rgb(30 25 16 / 0.3),
-    0 14px 30px -10px rgb(30 25 16 / 0.35);
+    0 1px 2px rgb(12 15 22 / 0.3),
+    0 14px 30px -10px rgb(12 15 22 / 0.35);
 }
 .post-body .prose .exhibit.matted img {
-  background: #fdfdfb;
+  background: var(--paper);
   padding: clamp(12px, 3vw, 26px);
-  border: 1px solid #4a463d;
+  border: 1px solid var(--frame);
 }
 [data-theme="dark"] .post-body .prose .exhibit {
   background:
     radial-gradient(90% 130% at 50% -10%, rgb(220 228 255 / 0.08), transparent 65%),
-    #101319;
+    var(--ground-low);
 }
 [data-theme="dark"] .post-body .prose .exhibit img {
   box-shadow:

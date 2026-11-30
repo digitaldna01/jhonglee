@@ -99,6 +99,10 @@
   --ground-low: var(--grey-100);  /* one step below — WORK, so white plates read as blocks */
   --plate: #ffffff;             /* bars inside cards, small raised controls (composer, chips, inputs) */
   --mat: #ffffff;               /* what every image hangs on */
+  /* a work on paper, the same object in both themes: its white mat and the
+     thin frame around it (post exhibits). Not redefined for dark. */
+  --paper: #ffffff;
+  --frame: var(--grey-800);
 
   /* ACCENT — ink blue. Marks: links, underlines, one hot node, focus rings. */
   --accent: var(--blue-700);
