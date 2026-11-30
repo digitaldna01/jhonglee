@@ -74,7 +74,8 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 - 모바일 레이아웃 확인은 `screenshot.mjs --width 390`(Playwright 터치 기기 에뮬레이션 — `(hover: none)`도 폰처럼 맞는다).
   출력의 `scrollWidth · innerWidth`가 390이 아니면 진짜 가로 넘침이다. 헤드리스 Chrome의 `--window-size`는 약 500px 아래로
   안 내려가서 잘린 이미지가 가짜 오버플로처럼 보이니 쓰지 말 것. 설치된 Chrome을 직접 띄우면 macOS가 "앱 수정 차단" 알림을 낸다.
-- 터치 기기에선 탭 뒤 `:hover`가 고정된다. hover 전용 UI는 `@media (hover: none)`으로 처리.
+- 터치 기기에선 탭 뒤 `:hover`가 고정된다. CSS의 `:hover` 규칙은 `@media (hover: hover)` 안에 두고(Tailwind `hover:`는 이미 그렇다),
+  같은 표시를 `:focus-visible`에도 준다. Storybook Foundations/Motion이 검사한다.
 - **Storybook 문서는 결정된 것만, 완결된 현재 상태로.** 후보·비교·과정 화면은 작업하면서 주인에게 보여 주고, 결정되면 결과만 남기고 지운다.
   결정의 이유와 날짜는 `docs/design-system.md`에.
 

@@ -29,10 +29,10 @@
   color: var(--fg-1);
   cursor: pointer;
 }
-.admin-btn:hover { border-color: var(--fg-3); }
+@media (hover: hover) { .admin-btn:hover { border-color: var(--fg-3); } }
 .admin-btn:disabled { opacity: 0.4; cursor: default; }
 .admin-link { all: unset; cursor: pointer; color: var(--accent-hover); }
-.admin-link:hover { text-decoration: underline; }
+@media (hover: hover) { .admin-link:hover { text-decoration: underline; } }
 
 .admin-list { list-style: none; margin: 0 auto 24px; padding: 0; max-width: 34em; border-top: 1px solid var(--line); }
 .admin-row {
@@ -45,7 +45,7 @@
   color: var(--fg-1);
   text-decoration: none;
 }
-.admin-row:hover .admin-title { color: var(--accent-hover); }
+@media (hover: hover) { .admin-row:hover .admin-title { color: var(--accent-hover); } }
 .admin-title { font-size: var(--text-body-md); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-title em { color: var(--fg-2); font-style: normal; }
 .admin-meta {

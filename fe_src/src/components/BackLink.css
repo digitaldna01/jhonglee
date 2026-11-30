@@ -26,8 +26,8 @@
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.back-link:hover { color: var(--fg-1); }
-.back-link:hover svg { color: var(--accent); }
+@media (hover: hover) { .back-link:hover { color: var(--fg-1); } }
+@media (hover: hover) { .back-link:hover svg { color: var(--accent); } }
 .back-link svg { width: 14px; height: 14px; transition: color var(--dur-fast) var(--ease-out); }
 
 /* below ~1120px a pinned link would float over the page: the reading

@@ -240,7 +240,7 @@
   position: relative;
   transition: color var(--dur-base) var(--ease-out);
 }
-.post-lang-btn:hover { color: var(--fg-1); }
+@media (hover: hover) { .post-lang-btn:hover { color: var(--fg-1); } }
 .post-lang-btn.is-active { color: var(--fg-1); }
 .post-lang-btn.is-active::after {
   content: "";
@@ -335,8 +335,7 @@
   text-wrap: balance;
   transition: color var(--dur-base) var(--ease-out);
 }
-.post-nav-link:hover .t,
-.post-nav-link:hover .k { color: var(--accent-hover); }
+@media (hover: hover) { .post-nav-link:hover .t, .post-nav-link:hover .k { color: var(--accent-hover); } }
 .post-nav-link:focus-visible { outline-offset: 6px; }
 @media (max-width: 480px) {
   .post-nav { grid-template-columns: 1fr; gap: 16px; }

@@ -74,7 +74,7 @@
   transition: opacity var(--dur-base) var(--ease-out);
 }
 .corner a { text-decoration: none; color: inherit; transition: color var(--dur-fast) var(--ease-out); }
-.corner a:hover { color: var(--accent-hover); }
+@media (hover: hover) { .corner a:hover { color: var(--accent-hover); } }
 @media (max-width: 720px) { .corner { display: none; } }
 
 /* ---- Vertical composition ----------------------------------
@@ -142,7 +142,7 @@
   text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
-.intro .hint:hover { text-decoration-color: currentColor; }
+@media (hover: hover) { .intro .hint:hover { text-decoration-color: currentColor; } }
 .intro.gone .hint { pointer-events: none; }   /* faded out in chat mode → not a target */
 .intro .hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-xs); }
 
@@ -241,8 +241,8 @@
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.msg.bot .body .icite:hover,
 .msg.bot .body .icite.active { border-color: var(--accent-hover); }
+@media (hover: hover) { .msg.bot .body .icite:hover { border-color: var(--accent-hover); } }
 
 .caret {
   display: inline-block;
@@ -279,8 +279,8 @@
   text-decoration-color: transparent;
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
-.cite:hover,
 .cite.active { text-decoration-color: currentColor; }
+@media (hover: hover) { .cite:hover { text-decoration-color: currentColor; } }
 .cite.plain { text-decoration: none; cursor: default; } /* a source without a page (the bio): cited, not linked */
 
 /* seed chips */
@@ -298,7 +298,7 @@
   box-shadow: var(--shadow-2);
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.seed:hover { color: var(--fg-1); border-color: var(--fg-3); }
+@media (hover: hover) { .seed:hover { color: var(--fg-1); border-color: var(--fg-3); } }
 
 /* composer — a large control lighting its whole border is a FIELD,
    so focus lights the whole border in the fill blue (matching its Send button) */
@@ -328,7 +328,7 @@
   color: var(--fg-2);
 }
 .composer.is-readonly a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-hover); text-decoration: none; white-space: nowrap; }
-.composer.is-readonly a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (hover: hover) { .composer.is-readonly a:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
 .thread-note {
   margin: 0 0 24px;
   font-family: var(--font-mono);
@@ -364,7 +364,7 @@
   place-items: center;
   transition: background var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
-.composer .send:hover { background: var(--accent-fill-hover); }
+@media (hover: hover) { .composer .send:hover { background: var(--accent-fill-hover); } }
 .composer .send:disabled { opacity: 0.4; cursor: default; }
 .composer .send:focus-visible { outline-offset: 3px; }
 .composer .send svg { width: 16px; height: 16px; }

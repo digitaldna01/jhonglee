@@ -210,7 +210,7 @@
 .prose h4, .prose h5 { font-size: var(--text-body-lg); }
 .prose p  { margin: 0 0 1em; }
 .prose a  { color: var(--accent); text-underline-offset: 3px; }
-.prose a:hover { color: var(--accent-hover); }
+@media (hover: hover) { .prose a:hover { color: var(--accent-hover); } }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-sm); margin: 1.5em auto; }
 .prose ul, .prose ol { padding-left: 1.5em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.4em; }

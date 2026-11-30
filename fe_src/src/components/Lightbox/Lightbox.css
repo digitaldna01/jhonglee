@@ -67,7 +67,7 @@
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.lb-close:hover { background: rgba(233, 235, 240, 0.14); color: #fff; }
+@media (hover: hover) { .lb-close:hover { background: rgba(233, 235, 240, 0.14); color: #fff; } }
 .lb-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lb-close svg { width: 20px; height: 20px; }
 

@@ -30,13 +30,15 @@ export default function PostCard({ post, number, featured = false, linkState }) 
     >
       <div className="proj-card-body">
         <div className="proj-card-thumb">
-          {post.thumbnail && <img className="proj-card-thumb-img" src={post.thumbnail} alt={post.title} />}
-          {number != null && <span className="proj-card-index">— {pad2(number)}</span>}
-          <span className="proj-card-hemi">
+          {/* the title is read from the heading below; the picture, the number,
+              the kind and the press are for the eye */}
+          {post.thumbnail && <img className="proj-card-thumb-img" src={post.thumbnail} alt="" />}
+          {number != null && <span className="proj-card-index" aria-hidden="true">— {pad2(number)}</span>}
+          <span className="proj-card-hemi" aria-hidden="true">
             <span className="proj-card-hemi-dot" />
             {post.category}
           </span>
-          <div className="proj-card-overlay">
+          <div className="proj-card-overlay" aria-hidden="true">
             <span className="proj-card-cta">
               Read Post
               <OnwardArrow className="proj-card-cta-arrow" />
@@ -67,9 +69,9 @@ export default function PostCard({ post, number, featured = false, linkState }) 
 export function PostRow({ post, number, linkState }) {
   return (
     <Link to={`/posts/${post.slug}`} state={linkState} className={`proj-row${kindClasses(post)}`}>
-      <span className="proj-row-index">{number != null && `— ${pad2(number)}`}</span>
+      <span className="proj-row-index" aria-hidden="true">{number != null && `— ${pad2(number)}`}</span>
       <div className="proj-row-thumb">
-        {post.thumbnail && <img src={post.thumbnail} alt={post.title} />}
+        {post.thumbnail && <img src={post.thumbnail} alt="" />}
       </div>
       <div className="proj-row-titlebox">
         <p className="proj-row-title">{post.title}</p>
@@ -77,7 +79,7 @@ export function PostRow({ post, number, linkState }) {
       </div>
       <div className="proj-row-keywords">{keywordsOf(post).slice(0, 2).join(' · ')}</div>
       <div className="proj-row-date">{fmtDate(post.date)}</div>
-      <div className="proj-row-arrow">
+      <div className="proj-row-arrow" aria-hidden="true">
         <OnwardArrow />
       </div>
     </Link>

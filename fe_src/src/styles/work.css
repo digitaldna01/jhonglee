@@ -187,7 +187,7 @@
   transition: color var(--dur-base) var(--ease-out);
 }
 .proj-filter:last-child { margin-right: 0; }
-.proj-filter:hover { color: var(--fg-2); }
+@media (hover: hover) { .proj-filter:hover { color: var(--fg-2); } }
 .proj-filter.is-active { color: var(--fg-1); }
 .proj-filter.is-active::after {
   content: '';
@@ -266,7 +266,7 @@
   transition: color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
 }
 .proj-view-btn + .proj-view-btn { border-left: 1px solid var(--line); }
-.proj-view-btn:hover  { color: var(--fg-1); }
+@media (hover: hover) { .proj-view-btn:hover { color: var(--fg-1); } }
 .proj-view-btn.is-active { color: var(--fg-1); background: var(--plate); }
 .proj-view-btn svg { display: block; }
 

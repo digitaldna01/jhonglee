@@ -54,7 +54,7 @@
   text-decoration: none;
   transition: color var(--dur-base) var(--ease-out);
 }
-.cv-contacts a:hover { color: var(--accent); }
+@media (hover: hover) { .cv-contacts a:hover { color: var(--accent); } }
 
 /* ---- Sections ---------------------------------------------- */
 .cv-section { margin-top: 48px; }
@@ -99,7 +99,7 @@
   text-decoration: none;
 }
 a.cv-title { transition: color var(--dur-base) var(--ease-out); }
-a.cv-title:hover { color: var(--accent-hover); }
+@media (hover: hover) { a.cv-title:hover { color: var(--accent-hover); } }
 
 /* dot marker: the accent on linked rows, neutral otherwise */
 .cv-title .mk {
@@ -112,7 +112,7 @@ a.cv-title:hover { color: var(--accent-hover); }
   transition: background var(--dur-base) var(--ease-out);
 }
 a.cv-title .mk { background: var(--accent); }
-a.cv-title:hover .mk { background: var(--accent-hover); }
+@media (hover: hover) { a.cv-title:hover .mk { background: var(--accent-hover); } }
 a.cv-title .arr {
   align-self: center;
   display: inline-flex;
@@ -121,8 +121,8 @@ a.cv-title .arr {
   color: var(--accent-hover);
   transition: opacity var(--dur-base) var(--ease-out);
 }
-a.cv-title:hover .arr,
 a.cv-title:focus-visible .arr { opacity: 1; }
+@media (hover: hover) { a.cv-title:hover .arr { opacity: 1; } }
 
 @media (max-width: 640px) {
   .cv-row { grid-template-columns: 1fr; gap: 4px; }
