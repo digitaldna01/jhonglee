@@ -105,3 +105,12 @@ export function readRule(selector, prop) {
   }
   return null;
 }
+
+/* "clamp(40px, 29.33px + 2.963vw, 72px)" → px at a viewport width */
+export function parseClamp(value) {
+  const m = value?.match(/clamp\(\s*([\d.]+)px\s*,\s*(?:([\d.]+)px\s*\+\s*)?([\d.]+)vw\s*,\s*([\d.]+)px\s*\)/);
+  if (!m) return null;
+  const [min, a, b, max] = [+m[1], +(m[2] ?? 0), +m[3], +m[4]];
+  const line = (w) => a + (b * w) / 100;
+  return { min, max, line, at: (w) => Math.min(max, Math.max(min, line(w))) };
+}

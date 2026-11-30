@@ -105,3 +105,21 @@
   color: var(--fg-1);
 }
 .ds-family-sample { font-size: 20px; }
+
+/* ── Space, Shape, Motion pages ──────────────────────── */
+.ds-offenders { margin: 6px 0 0; padding-left: 18px; }
+.ds-offenders code { font-size: 11.5px; }
+.ds-space-row { display: grid; grid-template-columns: 70px 60px 1fr; gap: 12px; align-items: center; padding: 4px 0; }
+.ds-space-bar { display: block; height: 12px; background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent); }
+.ds-radius-chip { display: block; width: 88px; height: 48px; background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent); }
+.ds-radius-chip.is-square { width: 48px; }
+.ds-elevation { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 28px; }
+.ds-elevation-ground { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 28px 24px; border-radius: 8px; }
+.ds-elevation-item { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.4; }
+.ds-elevation-card { height: 64px; border-radius: 8px; }
+.ds-motion-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 220px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ds-track { position: relative; display: block; height: 18px; border-radius: 9px; background: var(--line-soft); overflow: hidden; }
+.ds-dot-move { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.ds-play { margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; background: none; color: var(--accent); font: 600 12px var(--font-mono); cursor: pointer; }
+.ds-curve { display: flex; align-items: center; gap: 20px; margin: 12px 0 28px; }
+.ds-curve svg { width: 180px; height: 180px; flex: none; }

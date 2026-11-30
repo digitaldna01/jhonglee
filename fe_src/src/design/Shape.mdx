@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
+import { Elevation, RadiusLadder } from './blocks/Shape';
+import { shapeOffLadder } from './blocks/usage';
+
+<Meta title="Foundations/Shape" />
+
+# Shape
+
+Corners and shadows. Corners use **Tailwind's radius names and values**, declared on the site so CSS reads them as
+variables (`var(--radius-md)`) and JSX keeps its classes (`rounded-md`). Shadows are **three heights and a ring**,
+named for where a thing sits, with their own values in dark.
+
+<Check run={shapeOffLadder} what="corners and shadows" />
+
+## Corners
+
+<RadiusLadder />
+
+A corner inside another keeps the gap between them: inner = outer − padding.
+
+## Elevation
+
+<Elevation />
+
+The one shadow outside these is the light on an exhibit's artwork in a post: part of how the work is hung, not a
+height in the interface.

@@ -1,20 +1,11 @@
 import { useEffect, useState } from 'react';
-import { readRule, readTokens } from './tokens';
+import { parseClamp, readRule, readTokens } from './tokens';
 // the post page's own sizes live here; its rules are scoped to .post-body, so loading it changes nothing else
 import '../../styles/post.css';
 import './blocks.css';
 
 /* Every size here is read from the site's CSS when the page opens: the
  * :root tokens, plus the few sizes the post page keeps to itself. */
-
-/* "clamp(40px, 29.33px + 2.963vw, 72px)" → px at a viewport width */
-function parseClamp(value) {
-  const m = value?.match(/clamp\(\s*([\d.]+)px\s*,\s*(?:([\d.]+)px\s*\+\s*)?([\d.]+)vw\s*,\s*([\d.]+)px\s*\)/);
-  if (!m) return null;
-  const [min, a, b, max] = [+m[1], +(m[2] ?? 0), +m[3], +m[4]];
-  const line = (w) => a + (b * w) / 100;
-  return { min, max, line, at: (w) => Math.min(max, Math.max(min, line(w))) };
-}
 
 const FLUID = [
   { name: '--d1', from: 'token', sample: 'Work & Ideas', role: 'a page’s display title — the WORK headline' },

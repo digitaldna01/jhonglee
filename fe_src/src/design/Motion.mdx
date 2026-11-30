@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
+import { Durations, EasingCurve } from './blocks/Motion';
+import { motionOffLadder } from './blocks/usage';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+**One easing and four durations.** Everything that moves uses `--ease-out`, and every duration is one of four steps
+chosen by how much moves. Tailwind's `transition-*` classes take the fast step and the same curve, so JSX and CSS
+move alike.
+
+<Check run={motionOffLadder} what="transitions and animations" />
+
+## Durations
+
+Press play: each dot travels the same distance in its step's time.
+
+<Durations />
+
+## Easing
+
+<EasingCurve />
+
+## Rules
+
+- **Loops keep their own timing**: a caret blinking, a spinner turning, the wordmark's hint typing out. They are
+  rhythms, not transitions.
+- A card's stagger (a delay under 100ms between siblings) is not a duration.
+- **Less motion when asked.** When a visitor's system asks for reduced motion, every transition and animation
+  finishes at once and loops stop — one rule for the whole site, which components may build on.
