@@ -87,5 +87,5 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 
 ## 로컬 전용 맥락
 
-`CLAUDE.local.md`(gitignore)가 있으면 그것도 읽는다: `_private_notes/`(글쓰기 가이드, 할 일, Pi 장비 문서)와
-`v2-design-handoff/DESIGN_RULES.md`(색 규칙집)의 위치와 운영 메모. 두 폴더 모두 gitignore라 저장소에는 없다.
+`CLAUDE.local.md`(gitignore)가 있으면 그것도 읽는다: `_private_notes/`(글쓰기 가이드, 할 일, Pi 장비 문서)의 위치와
+운영 메모. 이 폴더는 gitignore라 저장소에는 없다. 디자인 규칙은 공개 문서다(`docs/design-system.md`, Storybook).

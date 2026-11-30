@@ -1,5 +1,4 @@
 /* ── Navbar ──────────────────────────────────────────────
-   Reference: v2-design-handoff/design/shared/chrome.css
    Pages whose ground differs from --ground override the
    navbar background via --nav-bg (e.g. WORK sets --ground-low). */
 
@@ -113,7 +112,7 @@
   background: var(--accent);
   transition: right 0.32s var(--ease-out);
 }
-/* hover shifts colour only — the seal-red underline means "you are here" */
+/* hover shifts colour only — the ink-blue underline means "you are here" */
 .nav-link:hover { color: var(--fg-1); }
 .nav-link.active { color: var(--fg-1); font-weight: 500; }
 .nav-link.active::after { right: 0; }

@@ -100,7 +100,8 @@
 }
 
 /* ── Semantic aliases ────────────────────────────────────
-   Colour rule (see v2-design-handoff/DESIGN_RULES.md):
+   Colour rule (reasons in docs/design-system.md, values on
+   Storybook's Foundations/Colour and Palette pages):
    ONE accent — ink blue (ultramarine). Thin things (links,
    1px underlines, the hot node, focus rings) use --accent;
    large filled controls use --accent-fill. Both grounds carry

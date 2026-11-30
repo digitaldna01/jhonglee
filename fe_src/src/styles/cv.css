@@ -1,7 +1,6 @@
 /* ── CV ──────────────────────────────────────────────────
-   Reference: v2-design-handoff/design/CV.html
-   Small mono text throughout — marks, not fields — which is
-   exactly where seal red belongs. */
+   Small mono text throughout — marks, not fields — so the
+   accent appears as --accent, never as a fill. */
 
 .cv {
   max-width: 880px;
@@ -102,7 +101,7 @@
 a.cv-title { transition: color var(--dur-fast) var(--ease-out); }
 a.cv-title:hover { color: var(--accent-hover); }
 
-/* dot marker: seal red on linked rows, neutral otherwise */
+/* dot marker: the accent on linked rows, neutral otherwise */
 .cv-title .mk {
   flex: none;
   width: 6px;

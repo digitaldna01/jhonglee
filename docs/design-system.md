@@ -3,7 +3,7 @@
 > **값과 쓰는 법은 Storybook에 있다**(`cd fe_src && npm run storybook`). Foundations/Colour·Palette·Type은 `src/index.css`를
 > 직접 읽어 보여 주고, 컴포넌트는 각자 옆의 stories가 맡는다. 이 문서는 그 밖의 세 가지를 적는다:
 > 판단 기준(원칙), 바꿀 때의 절차(운영 규칙), 그리고 지금 유효한 결정을 왜·언제 정했는지(결정 기록, 날짜순).
-> 로컬 전용이던 `v2-design-handoff/DESIGN_RULES.md`를 대체한다. 마지막 업데이트: 2026-11-30
+> 마지막 업데이트: 2026-11-30
 
 ## 원칙
 
