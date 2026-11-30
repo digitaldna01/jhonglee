@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { contrast, hex, over, readTokens, resolve, rgba } from './tokens';
+import { apca } from './oklch';
 import './blocks.css';
 
 /* A table of colour tokens, light and dark side by side, each value and
- * contrast ratio computed from src/index.css when the page opens.
+ * contrast (WCAG 2 ratio and APCA Lc) computed from src/index.css when the
+ * page opens.
  *
  * rows: [{ token, role, kind, on?, text? }]
  *   kind  text   "Aa" in the token's colour on `on` (default --ground)
@@ -48,6 +50,7 @@ function Cell({ row, theme }) {
 
   let swatch;
   let ratio = null;
+  let lc = null;
   if (row.kind === 'text') {
     swatch = (
       <div className="ds-swatch" style={{ background: ground }}>
@@ -55,6 +58,7 @@ function Cell({ row, theme }) {
       </div>
     );
     ratio = contrast(value, ground);
+    lc = apca(value, ground);
   } else if (row.kind === 'fill') {
     const ink = row.text ? get(row.text) : null;
     swatch = (
@@ -62,7 +66,10 @@ function Cell({ row, theme }) {
         {ink && <span style={{ color: ink }}>Aa</span>}
       </div>
     );
-    if (ink) ratio = contrast(ink, value);
+    if (ink) {
+      ratio = contrast(ink, value);
+      lc = apca(ink, value);
+    }
   } else if (row.kind === 'line') {
     swatch = (
       <div className="ds-swatch" style={{ background: ground }}>
@@ -87,7 +94,7 @@ function Cell({ row, theme }) {
         {translucent && <span className="ds-note">{value} over {row.on ?? '--ground'}</span>}
         {ratio != null && (
           <span className="ds-ratio">
-            {ratio.toFixed(2)}:1 <span className="ds-note">{grade(ratio)}</span>
+            {ratio.toFixed(2)}:1 <span className="ds-note">{grade(ratio)}</span> · Lc {lc.toFixed(0)}
           </span>
         )}
       </div>

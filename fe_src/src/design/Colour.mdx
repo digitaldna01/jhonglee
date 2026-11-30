@@ -12,8 +12,8 @@ Everything else is drained toward it. The grounds and greys carry the accent's h
 light is a cool paper and dark is ink-navy, one family. On any page the work — photographs, renders, demos —
 is the only saturated thing.
 
-Every value below is read from `src/index.css` when this page opens, and each contrast ratio is computed from
-those values (WCAG 2), so nothing here can drift from what the site ships. Light and dark sit side by side
+Every value below is read from `src/index.css` when this page opens, and contrast is computed from those values
+— the WCAG 2 ratio and the APCA Lc — so nothing here can drift from what the site ships. Light and dark sit side by side
 whatever the toolbar says.
 
 ## Accent
@@ -43,14 +43,21 @@ In Tailwind the names carry the rule: `text-accent` and `border-accent` for mark
 ## Grounds
 
 The light page is a cool paper, never pure white; white is kept for the plates that sit on it. The dark page
-is ink-navy rather than black — pure black made the map's labels vanish and the page feel like a void.
+is ink-navy, never pure black. In both themes the WORK ground sits one step below the page, so its cards read
+as blocks; the steps are on the Palette page.
+
+**Artwork hangs a step below the page.** The WORK ground and a post's exhibit wall are both `--ground-low`;
+every image on WORK sits on `--mat`; a work on paper gets a `--paper` mat and a thin `--frame`, the same in both
+themes because they are part of the object. There is no warm wall: the work is the only warm thing on a page.
 
 <TokenTable
   rows={[
     { token: '--ground', kind: 'ground', role: 'the page' },
     { token: '--ground-low', kind: 'ground', role: 'one step below the page — WORK, so its white plates read as blocks' },
     { token: '--plate', kind: 'ground', role: 'white plates: bars inside a card (demo headers, code) and small raised controls (the composer, chips, inputs)' },
-    { token: '--mat', kind: 'ground', role: 'what work hangs on: demo frames, dark-mode WORK thumbnails' },
+    { token: '--mat', kind: 'ground', role: 'what work hangs on: WORK thumbnails, demo frames' },
+    { token: '--paper', kind: 'ground', role: 'the mat of a work on paper in an exhibit — white in both themes' },
+    { token: '--frame', kind: 'line', on: '--paper', role: 'the thin frame around a work on paper' },
   ]}
 />
 

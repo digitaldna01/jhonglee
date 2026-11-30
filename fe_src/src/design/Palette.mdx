@@ -1,69 +1,39 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { LightnessMap, PaletteCheck, RoleCompare, RoleSteps, Scale, Specimens } from './blocks/Palette';
+import { PaletteCheck, RoleSteps, Scale } from './blocks/Palette';
 
 <Meta title="Foundations/Palette" />
 
 # Palette
 
-Two scales sit under the role tokens: **blue** and **grey**, both designed in OKLCH on ink blue's hue (264.8°), so
-the greys are the accent drained rather than a neutral that happens to be cool. Their names say what the colour
-*is* (`--blue-700`, `--grey-400`); components never use them — they use the roles on the Colour page, which point
-here per theme. Adopted 2026-11-29.
+Two scales sit under the role tokens: **blue** and **grey**. Their names say what the colour *is* (`--blue-700`,
+`--grey-400`); components never use them — they use the roles on the Colour page, which point here per theme.
 
-OKLCH is built so that equal steps of L look like equal steps of lightness, which hex and HSL are not. Contrast is
-given two ways: WCAG 2, the published standard, and APCA, the newer model that knows which colour is the text and
-doesn't flatter dark mode. APCA asks roughly Lc 75 for body text, 60 at the least, 45 for large text and 30 for
-anything you only need to notice.
+Both are designed in OKLCH, where equal steps of L look like equal steps of lightness, and both sit on ink blue's
+hue (264.8°), so the greys are the accent drained rather than a neutral that happens to be cool. Every value below
+is computed from the parameters in `src/design/blocks/scales.js`.
 
 <PaletteCheck />
 
 ## Blue
 
-One step is 5.75 of L, anchored on the brand blue at 700. Chroma is the most sRGB can show at each step, capped at
-the brand's own 0.223 — which is why the light steps are paler: sRGB has no more blue to give there.
+One step is 5.75 of L, anchored on the brand blue at 700 (`#1a47d6`). Chroma is the most sRGB can show at each
+step, capped at the brand's own 0.223, so the light steps are paler — sRGB has no more blue to give there.
 
 <Scale which="blue" />
 
-A hover moves **away from what it sits on**: a mark on the light page deepens (700 → 800), on the dark page it
-lightens (300 → 200); a fill under white text deepens in both themes (light 700 → 800, dark 600 → 700). The dark
-fill used to lighten on hover, leaving white text at 4.41:1.
+**A hover moves away from what it sits on.** A mark on the light page deepens (700 → 800); on the dark page it
+lightens (300 → 200). A fill under white text deepens in both themes (light 700 → 800, dark 600 → 700).
 
 ## Grey
 
-Grounds sit in small steps at both ends (the page, the WORK ground below it, plates, the mat); text steps are
-spaced so each text role has the same APCA contrast in light and dark: `--fg-2` ≈ Lc 75, `--fg-3` ≈ 50,
-`--fg-4` ≈ 30. There is no grey-700 — no role uses it.
+Grounds sit in small steps at both ends — the page, the WORK ground a step below it, plates, the mat. Text steps
+are placed so each text role has the same APCA contrast in light and dark: `--fg-2` ≈ Lc 75 (body text),
+`--fg-3` ≈ 50, `--fg-4` ≈ 30. There is no grey-700: no role uses it. White stays white — the light plates and mat.
 
-<Scale which="B" />
+<Scale which="grey" />
 
 ## Which step each role uses
 
-Read from `src/index.css`. Where a role is still a literal (white plates, translucent lines), it shows the value.
+Read from `src/index.css`; a role that is a literal (white plates, paper) shows its value.
 
 <RoleSteps />
-
-## How it was chosen (2026-11-29)
-
-Before the palette, every colour had been picked on its own. Measured in OKLCH:
-
-<LightnessMap />
-
-- **The blues were already nearly a scale.** Hue held between 264.7° and 265.7°, and five of the six sat within
-  0.6 of the 5.75 grid. Mapping each to its nearest step moved none of them noticeably (ΔE ≤ 2.9).
-- **The greys were not.** Light text steps were 14.8, 9.7 and 27.7 apart — the closest pair `--fg-2` / `--fg-3`,
-  the very line between information and decoration. Each role had a different ratio in each theme, and dark had no
-  ground below the page for WORK.
-- **WCAG 2 and APCA disagreed about dark mode.** Dark body text was 6.98:1 by WCAG 2 (AAA) but Lc 50 by APCA,
-  short of body text. Light `--fg-3` was Lc 63 — near body-text strength, so it never read as decoration.
-
-Two ways to space the greys were compared: **A** with text steps every 14 of L, equal WCAG 2 ratios in both
-themes; **B** aiming each role at the same APCA Lc. **B was adopted**: light body text stays where it was, light
-decoration quiets, and dark text brightens (dark body text Lc 50 → 76). Because light `--fg-3` drops to 2.6:1,
-everything it carried that a reader needs — captions, figure labels, control names, status lines, placeholders —
-moved to `--fg-2` first (34 places); 29 decorative uses stayed.
-
-ΔE is the distance from the colour before; about 2 is where people start to see a difference.
-
-<RoleCompare />
-
-<Specimens />

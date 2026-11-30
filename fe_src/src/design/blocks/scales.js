@@ -1,7 +1,6 @@
-/* The palette, as parameters rather than hex values (2026-11-29). The
- * adopted scales (blue, grey B) are copied as hex into src/index.css — the
- * Palette page checks the two still agree. Edit an L here to try a change:
- * every swatch, ratio and specimen on the page follows; then copy it over.
+/* The palette as parameters (2026-11-29). Its hex values are copied into
+ * src/index.css, and the Palette page checks the two still agree. To change a
+ * step, edit its L here, look at the page, then copy the new hex over.
  */
 import { maxChroma, oklchHex } from './oklch';
 
@@ -10,8 +9,7 @@ import { maxChroma, oklchHex } from './oklch';
 export const HUE = 264.8;
 
 /* Blue: one step = 5.75 of L, anchored on the brand blue (L 47.3, step 700).
-   Five of the six blues the site uses already sit within 0.6 of these steps;
-   chroma is the most sRGB can show, capped at the brand's own 0.223. */
+   Chroma is the most sRGB can show, capped at the brand's own 0.223. */
 const BLUE_ANCHOR = 47.3;
 const BLUE_STEP = 5.75;
 const BLUE_CAP = 0.223;
@@ -38,77 +36,15 @@ const chroma = (L) => {
   }
   return 0;
 };
-const greys = (steps) =>
-  Object.fromEntries(
-    Object.entries(steps).map(([n, L]) => {
+
+/* Grey: grounds in small steps at both ends; text steps placed so each text
+   role has the same APCA contrast in light and dark (fg-2 ≈ Lc 75, fg-3 ≈ 50,
+   fg-4 ≈ 30 — see the role table in src/index.css). No 700: no role uses it. */
+export const GREY = Object.fromEntries(
+  Object.entries({ 0: 100, 50: 97, 100: 94.5, 200: 85, 300: 80, 400: 69, 500: 58, 600: 49, 800: 29, 850: 23.5, 900: 20.5, 950: 17 }).map(
+    ([n, L]) => {
       const C = chroma(L);
       return [n === '0' ? 'white' : `grey-${n}`, { L, C, hex: oklchHex(L, C, HUE) }];
-    }),
-  );
-
-/* Two ways to space the greys. Both keep the grounds and the dark surfaces
-   where they are (the dark WORK ground gets its step below the page). */
-export const CANDIDATES = {
-  A: {
-    label: 'A — equal WCAG 2',
-    note: 'Text steps every 14 of L (72 / 58 / 44), shared by both themes, so each role has the same WCAG ratio in light and dark. Light body text gets darker.',
-    grey: greys({ 0: 100, 50: 97, 100: 94.5, 200: 88, 300: 80, 400: 72, 500: 58, 600: 44, 700: 36, 800: 29, 850: 23.5, 900: 20.5, 950: 17 }),
-    roles: {
-      light: { 'fg-1': 'grey-900', 'fg-2': 'grey-600', 'fg-3': 'grey-500', 'fg-4': 'grey-400' },
-      dark: { 'fg-1': 'grey-100', 'fg-2': 'grey-400', 'fg-3': 'grey-500', 'fg-4': 'grey-600' },
     },
-  },
-  B: {
-    label: 'B — equal APCA',
-    note: 'Each role aims at the same APCA Lc in both themes (fg-2 ≈ 75, fg-3 ≈ 50, fg-4 ≈ 30). Light body text stays; light decoration gets fainter; all dark text gets brighter.',
-    grey: greys({ 0: 100, 50: 97, 100: 94.5, 200: 85, 300: 80, 400: 69, 500: 58, 600: 49, 800: 29, 850: 23.5, 900: 20.5, 950: 17 }),  // no 700: no role uses it
-    roles: {
-      light: { 'fg-1': 'grey-900', 'fg-2': 'grey-600', 'fg-3': 'grey-400', 'fg-4': 'grey-300' },
-      dark: { 'fg-1': 'grey-100', 'fg-2': 'grey-200', 'fg-3': 'grey-400', 'fg-4': 'grey-500' },
-    },
-  },
-};
-
-/* What both candidates share: grounds and blues. Dark fill hover goes deeper
-   (blue-700, white 7.2:1) instead of lighter (4.41:1 today) — hover always
-   moves away from what it sits on. */
-export const SHARED_ROLES = {
-  light: {
-    ground: 'grey-50', 'ground-low': 'grey-100', plate: 'white', mat: 'white',
-    accent: 'blue-700', 'accent-hover': 'blue-800', 'accent-fill': 'blue-700', 'accent-fill-hover': 'blue-800',
-  },
-  dark: {
-    ground: 'grey-900', 'ground-low': 'grey-950', plate: 'grey-850', mat: 'grey-800',
-    accent: 'blue-300', 'accent-hover': 'blue-200', 'accent-fill': 'blue-600', 'accent-fill-hover': 'blue-700',
-  },
-};
-
-/* The role values before the palette (to 2026-11-28), kept so the decision
-   can still be compared against where it started. */
-export const BEFORE = {
-  light: {
-    ground: '#f3f4f7', 'ground-low': '#eceef2', plate: '#ffffff', mat: '#ffffff',
-    'fg-1': '#16181f', 'fg-2': '#5b5f6c', 'fg-3': '#767b8a', 'fg-4': '#a4a8b4',
-    accent: '#1a47d6', 'accent-hover': '#0f34b0', 'accent-fill': '#1a47d6', 'accent-fill-hover': '#0f34b0',
-    line: 'rgba(22,24,40,0.12)',
-  },
-  dark: {
-    ground: '#11151c', 'ground-low': '#11151c', plate: '#181d26', mat: '#262c37',
-    'fg-1': '#e9ebf0', 'fg-2': '#9aa0ae', 'fg-3': '#737988', 'fg-4': '#4b505c',
-    accent: '#6f9bff', 'accent-hover': '#8fb1ff', 'accent-fill': '#2f5fe0', 'accent-fill-hover': '#3f6ff2',
-    line: 'rgba(233,235,240,0.13)',
-  },
-};
-export const beforeSet = (theme) =>
-  Object.fromEntries(Object.entries(BEFORE[theme]).map(([role, hex]) => [role, { step: 'before', hex }]));
-
-/* Adopted 2026-11-29: the blue scale and grey B. */
-export const ADOPTED = 'B';
-
-/* role → hex for one candidate and theme */
-export function resolveCandidate(key, theme) {
-  const cand = CANDIDATES[key];
-  const steps = { ...BLUE, ...cand.grey };
-  const roles = { ...SHARED_ROLES[theme], ...cand.roles[theme] };
-  return Object.fromEntries(Object.entries(roles).map(([role, step]) => [role, { step, hex: steps[step].hex }]));
-}
+  ),
+);
