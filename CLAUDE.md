@@ -7,7 +7,8 @@ Raspberry Pi 4(arm64, RAM 2 GB) 위 Docker Compose로 self-host. 구조·API는 
 fe_src/   React 18 + Vite + MDX, Tailwind 4 (+ nginx /api 프록시)
           src/posts/*.mdx · src/content/*.md  ← 콘텐츠의 유일한 원본
 be_src/   FastAPI · Postgres(pgvector + tsvector) · Redis · Alembic — 콘텐츠 API, RAG 챗(SSE), 데모 API
-docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-design-notes/(검색 설계, 주제별 파일 — README가 목차)
+docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-design-notes/(검색 설계, 주제별 파일 — README가 목차),
+          design-system.md(디자인 결정의 이유와 날짜 — 값은 Storybook)
 ```
 
 ## 명령

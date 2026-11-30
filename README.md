@@ -6,7 +6,7 @@ Raspberry Pi(arm64) 위 Docker Compose로 self-host.
 ```
 fe_src/     React + Vite (+ nginx, /api 프록시)  — 포스트(mdx)가 사이트 콘텐츠이자 RAG 코퍼스의 단일 소스
 be_src/     FastAPI — 콘텐츠 API · RAG 챗(SSE) · 데모 API      → be_src/README.md
-docs/       설계 결정 기록 — backend-architecture.md, rag-design-notes/
+docs/       설계 결정 기록 — backend-architecture.md, rag-design-notes/, design-system.md(디자인)
 ```
 
 ## 아키텍처 한눈에
