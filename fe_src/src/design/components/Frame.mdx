@@ -22,6 +22,12 @@ the instrument; the plot inside it is the work.
 The card: `rounded-xl` (12px), a `--line` border, `--shadow-1` — resting on the page. Everything inside keeps a
 16px gutter.
 
+A plot a demo draws on a canvas takes its colours from `plotInk()` (`components/demo/plot.js`), which reads the
+tokens at draw time: the bed is `--plate` — recessed below the mat in dark — with `--line-soft` gridlines, a `--line`
+frame, `--fg-3` for data that means nothing yet, `--fg-4` for guides, `--fg-2` for words and `--accent` for the
+model. So **the plot follows the theme**: a dark bed in dark, not a white sheet. The data's own colours (clusters,
+residuals) stay with each demo, in a light and a dark set; pass `theme` from `useTheme` so a toggle redraws.
+
 ## Header
 
 The **title** names what the demo runs, then on what — `k-means · lloyd`, `svd compression · one photograph` —

@@ -64,7 +64,7 @@ export const Anatomy = {
             </div>
           </div>
           <div className="px-4 py-3">
-            <div className="aspect-[5/3] w-full rounded-lg" style={{ background: '#fcfcfc', boxShadow: 'inset 0 0 0 1px var(--line)' }} />
+            <div className="aspect-[5/3] w-full rounded-lg" style={{ background: 'var(--plate)', boxShadow: 'inset 0 0 0 1px var(--line)' }} />
           </div>
           <Section plate className="flex flex-wrap items-center gap-2">
             <Button variant="outline" icon="play">Step</Button>
@@ -83,7 +83,7 @@ export const Anatomy = {
 
 const PLOT = () => (
   <div className="px-4 py-3">
-    <div className="aspect-[5/2] w-full rounded-lg" style={{ background: '#fcfcfc', boxShadow: 'inset 0 0 0 1px var(--line)' }} />
+    <div className="aspect-[5/2] w-full rounded-lg" style={{ background: 'var(--plate)', boxShadow: 'inset 0 0 0 1px var(--line)' }} />
   </div>
 );
 

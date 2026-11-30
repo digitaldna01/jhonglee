@@ -66,7 +66,8 @@ Build scripts run with `be_src/.venv/bin/python` and are deterministic. Build th
 `Segmented`, `Stepper`, `Chip`, `Sparkline`, `Button` (`fill` / `outline` / `quiet` / `ghost`; `icon` from Carbon: `play` one
 step, `skip` jump ahead, `pause`, `renew`) — so every demo reads
 as one family. One `fill` per frame; selection is a pale wash of ink, never a fill. The rules and do/don't are
-Storybook Components/Demo/Overview. Place it outside Lang blocks right after the paragraph it illustrates.
+Storybook Components/Demo/Overview. A canvas plot takes its colours from `plotInk()` and redraws on `useTheme`'s
+`theme` (data colours in a light and a dark set). Place it outside Lang blocks right after the paragraph it illustrates.
 Demo photos are the owner's pick.
 
 ## After writing

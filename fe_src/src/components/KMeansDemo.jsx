@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper } from "./demo";
+import useTheme from "../hooks/useTheme";
+import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper, plotInk } from "./demo";
 
 // Interactive KMeans demo — a small "lab instrument" embedded in the post.
 // Talks to the be_src backend at /api/kmeans/* (Vite proxies /api → :8000 in dev;
@@ -9,10 +10,20 @@ const RANGE = 10; // data domain is [0, RANGE]^2 on the backend
 const VW = 1000; // landscape backing store; CSS scales it down, so it stays crisp
 const VH = 600;
 const PAD = 28;
-const PALETTE = [
-  "#12406a", "#ff8c00", "#2e9e5b", "#c0392b", "#8e44ad", "#16a085",
-  "#d49a00", "#195a96", "#e84393", "#0984e3", "#6ab04c", "#a55eea",
-];
+/* cluster colours — the work's own, so not tokens. The dark set keeps each hue
+   and chroma, and maps lightness 0.36–0.75 onto 0.60–0.80 in OKLCH so the order
+   holds; every colour is at least 4.3:1 on the dark bed, and the closest pair
+   stays as far apart as in light (ΔE 0.052 against 0.056). */
+const PALETTE = {
+  light: [
+    "#12406a", "#ff8c00", "#2e9e5b", "#c0392b", "#8e44ad", "#16a085",
+    "#d49a00", "#195a96", "#e84393", "#0984e3", "#6ab04c", "#a55eea",
+  ],
+  dark: [
+    "#5785b3", "#ffa458", "#56c17c", "#f46a58", "#c074e1", "#48c1a5",
+    "#e7ad2d", "#5593d4", "#ff75b0", "#55aaff", "#81c864", "#c189ff",
+  ],
+};
 
 const INIT_METHODS = [
   { value: "random", label: "Random" },
@@ -61,6 +72,7 @@ const project = (v, x, y) => [v.tx + x * v.scale, v.ty - y * v.scale];
 const unproject = (v, px, py) => [(px - v.tx) / v.scale, (v.ty - py) / v.scale];
 
 export default function KMeansDemo() {
+  const { theme } = useTheme(); // redraw the plot when the theme turns
   const canvasRef = useRef(null);
   const [numPoints, setNumPoints] = useState(300);
   const [k, setK] = useState(3);
@@ -173,14 +185,16 @@ export default function KMeansDemo() {
     if (!c) return;
     const ctx = c.getContext("2d");
     ctx.clearRect(0, 0, VW, VH);
+    const ink = plotInk();
+    const pal = PALETTE[ink.theme];
 
     const plotW = VW - 2 * PAD;
     const plotH = VH - 2 * PAD;
     // recessed plot bed
-    ctx.fillStyle = "#fcfcfc";
+    ctx.fillStyle = ink.bed;
     ctx.fillRect(PAD, PAD, plotW, plotH);
     // faint graph-paper grid (fixed spacing, square cells)
-    ctx.strokeStyle = "#eef1f4";
+    ctx.strokeStyle = ink.grid;
     ctx.lineWidth = 1;
     const cell = plotH / 4;
     for (let gx = PAD + cell; gx < VW - PAD; gx += cell) {
@@ -196,7 +210,7 @@ export default function KMeansDemo() {
       ctx.stroke();
     }
     // frame
-    ctx.strokeStyle = "#d8dde3";
+    ctx.strokeStyle = ink.frame;
     ctx.lineWidth = 1.5;
     ctx.strokeRect(PAD, PAD, plotW, plotH);
 
@@ -208,29 +222,28 @@ export default function KMeansDemo() {
       ctx.beginPath();
       ctx.arc(px, py, 7, 0, Math.PI * 2);
       ctx.fillStyle = assignments
-        ? PALETTE[assignments[i] % PALETTE.length]
-        : "#9aa7b2";
+        ? pal[assignments[i] % pal.length]
+        : ink.muted;
       ctx.globalAlpha = assignments ? 0.8 : 0.5;
       ctx.fill();
       ctx.globalAlpha = 1;
     });
 
     const centroids = cur ? cur.centroids : manual;
-    // manual centroids (not yet clustered) take the site accent, read at draw time
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#1a47d6";
+    // manual centroids (not yet clustered) take the site accent
+    const accent = ink.accent;
     centroids.forEach((ctr, j) => {
       const [px, py] = project(view, ctr[0], ctr[1]);
-      const color = cur ? PALETTE[j % PALETTE.length] : accent;
+      const color = cur ? pal[j % pal.length] : accent;
       const a = 14;
       // soft halo disc
       ctx.beginPath();
       ctx.arc(px, py, a + 4, 0, Math.PI * 2);
       ctx.fillStyle = color + "1f";
       ctx.fill();
-      // white underlay so the mark reads on top of points
+      // an underlay in the bed's colour so the mark reads on top of points
       ctx.lineCap = "round";
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = ink.bed;
       ctx.lineWidth = 9;
       ctx.beginPath();
       ctx.moveTo(px - a, py - a);
@@ -248,7 +261,7 @@ export default function KMeansDemo() {
       ctx.lineTo(px - a, py + a);
       ctx.stroke();
     });
-  }, [points, steps, stepIndex, manual, view]);
+  }, [points, steps, stepIndex, manual, view, theme]);
 
   const total = steps.length;
   const cur = stepIndex >= 0 ? steps[stepIndex] : null;

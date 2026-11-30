@@ -8,3 +8,4 @@ export { default as Stepper } from "./Stepper";
 export { default as Chip } from "./Chip";
 export { default as Sparkline } from "./Sparkline";
 export { default as Button } from "./Button";
+export { plotInk } from "./plot";

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper } from "./demo";
+import useTheme from "../hooks/useTheme";
+import { Button, Frame, Label, Section, Segmented, Sparkline, Stepper, plotInk } from "./demo";
 
 // Interactive gradient-boosting demo — a 1D regression toy, fully client-side.
 // Top bed: the data and the ensemble's running prediction (sum of all trees).
@@ -87,7 +88,15 @@ function fitTree(points, residuals, depth) {
 const GRID_N = 240;
 const gridXs = Array.from({ length: GRID_N }, (_, i) => (i / (GRID_N - 1)) * XMAX);
 
+/* the residuals and the last tree — the work's own colours, so not tokens; the
+   dark set keeps each hue, lifted in OKLCH (≥ 5.6:1 on the dark bed) */
+const DATA_INK = {
+  light: { residual: "#c0392b", stick: "rgba(192,57,43,0.28)", tree: "#ff8c00" },
+  dark: { residual: "#f46a58", stick: "rgba(244,106,88,0.32)", tree: "#ffa458" },
+};
+
 export default function GradientBoostingDemo() {
+  const { theme } = useTheme(); // redraw the plot when the theme turns
   const canvasRef = useRef(null);
   const animRef = useRef(null);
   const [dataset, setDataset] = useState("wave");
@@ -152,8 +161,9 @@ export default function GradientBoostingDemo() {
     const ctx = c.getContext("2d");
     ctx.clearRect(0, 0, VW, VH);
 
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#1a47d6";
+    const ink = plotInk();
+    const accent = ink.accent;
+    const data = DATA_INK[ink.theme];
 
     // fixed vertical ranges so beds don't rescale between rounds
     const ys = points.map((p) => p[1]);
@@ -169,9 +179,9 @@ export default function GradientBoostingDemo() {
     const py = (bed, y) => bed.bot - ((y - bed.min) / (bed.max - bed.min)) * (bed.bot - bed.top);
 
     for (const bed of beds) {
-      ctx.fillStyle = "#fcfcfc";
+      ctx.fillStyle = ink.bed;
       ctx.fillRect(PAD, bed.top, VW - 2 * PAD, bed.bot - bed.top);
-      ctx.strokeStyle = "#eef1f4";
+      ctx.strokeStyle = ink.grid;
       ctx.lineWidth = 1;
       const cell = (SPLIT - PAD) / 5;
       for (let gx = PAD + cell; gx < VW - PAD; gx += cell) {
@@ -180,13 +190,13 @@ export default function GradientBoostingDemo() {
       for (let gy = bed.top + cell; gy < bed.bot; gy += cell) {
         ctx.beginPath(); ctx.moveTo(PAD, gy); ctx.lineTo(VW - PAD, gy); ctx.stroke();
       }
-      ctx.strokeStyle = "#d8dde3";
+      ctx.strokeStyle = ink.frame;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(PAD, bed.top, VW - 2 * PAD, bed.bot - bed.top);
     }
 
     // bed labels
-    ctx.fillStyle = "#8a97a5";
+    ctx.fillStyle = ink.label;
     ctx.font = "600 15px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.fillText("data · sum of trees", PAD + 10, PAD + 22);
     ctx.fillText("residuals · what the next tree learns", PAD + 10, SPLIT + RGAP + 22);
@@ -203,7 +213,7 @@ export default function GradientBoostingDemo() {
       const [x, y] = points[i];
       // stick to the *drawn* curve so the gap closes as the curve morphs
       const gi = Math.round((x / XMAX) * (GRID_N - 1));
-      ctx.strokeStyle = "rgba(192,57,43,0.28)";
+      ctx.strokeStyle = data.stick;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(px(x), py(main, y));
@@ -213,7 +223,7 @@ export default function GradientBoostingDemo() {
     for (const [x, y] of points) {
       ctx.beginPath();
       ctx.arc(px(x), py(main, y), 6.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#9aa7b2";
+      ctx.fillStyle = ink.muted;
       ctx.globalAlpha = 0.75;
       ctx.fill();
       ctx.globalAlpha = 1;
@@ -232,7 +242,7 @@ export default function GradientBoostingDemo() {
     ctx.stroke();
 
     // residual bed: zero line, residual points, last tree's contribution
-    ctx.strokeStyle = "#c9d1d9";
+    ctx.strokeStyle = ink.faint;
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
     ctx.moveTo(PAD, py(resid, 0));
@@ -245,14 +255,14 @@ export default function GradientBoostingDemo() {
       const r = y - state.preds[i];
       ctx.beginPath();
       ctx.arc(px(x), py(resid, r), 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#c0392b";
+      ctx.fillStyle = data.residual;
       ctx.globalAlpha = 0.55;
       ctx.fill();
       ctx.globalAlpha = 1;
     }
 
     if (state.treeCurve) {
-      ctx.strokeStyle = "#ff8c00";
+      ctx.strokeStyle = data.tree;
       ctx.lineWidth = 3;
       ctx.beginPath();
       state.treeCurve.forEach((v, i) => {
@@ -262,7 +272,7 @@ export default function GradientBoostingDemo() {
       });
       ctx.stroke();
     }
-  }, [state, mix, points]);
+  }, [state, mix, points, theme]);
 
   const mse = state ? state.mses[state.mses.length - 1] : null;
 
