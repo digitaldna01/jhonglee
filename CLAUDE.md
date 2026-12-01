@@ -59,6 +59,7 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 - **강조색은 잉크 블루 하나.** 토큰은 `fe_src/src/index.css`(`--accent`, `--accent-hover`, `--accent-fill*`, `--ground-low`, `--mat`).
   두 번째 색조를 들이지 않는다. 얇은 것은 `--accent`, 채운 컨트롤은 `--accent-fill`(Tailwind `text-accent`·`border-accent` / `bg-accent-fill`,
   `text-accent-fill`은 없다). 원칙: 페이지는 비우고 이미지만 채도를 가진다.
+  평상시 잉크는 `--accent`, `--accent-hover`는 상태(가리킴·눌림·켜진 출처·선택)에만. 링크가 아닌 글씨는 잉크로 칠하지 않는다.
   오류·실패도 빨강 없이 `--fg-2` 글씨 + `role="alert"`, 차트의 두 계열은 색이 아니라 선 모양으로 가른다(2026-11-29).
   값은 2층: 팔레트(`--blue-100…900`, `--grey-50…950`, OKLCH로 설계)를 역할 토큰만 가리키고 컴포넌트는 역할만 쓴다.
   읽는 사람에게 필요한 글씨(캡션·이름표·상태 포함)는 `--fg-2`, `--fg-3`은 장식, `--fg-4`는 구분점만.
