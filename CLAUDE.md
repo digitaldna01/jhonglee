@@ -68,7 +68,7 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
   데모 캔버스 안의 데이터 색(군집 팔레트 등)은 작업물이라 예외.
 - **본문 글꼴은 Avenir(Apple 기기), 없으면 사이트에 실은 Nunito Sans**(600–900은 ExtraBold로 묶음 — Mac에서 600이 Avenir Black이라서).
   `--font-sans` 순서를 바꾸거나 다른 서체를 앞에 넣지 않는다. 한글은 OS 글꼴.
-- **글자 크기는 Type 사다리에서만.** CSS는 `var(--text-body-sm)`·`var(--text-label)`·`var(--h2)` 같은 토큰, JSX는 같은 이름의 Tailwind 클래스
+- **글자 크기는 Type 사다리에서만.** CSS는 `var(--text-body-sm)`·`var(--text-label)`·`var(--h2)` 같은 토큰(포스트는 읽기용 `--post-title`·`--post-h3`·`--post-body`), JSX는 같은 이름의 Tailwind 클래스
   (`text-body-sm`, `text-caption`, `text-label`…). `font-size: 13px`, `text-[11px]`, `text-xs`처럼 숫자로 쓰지 않는다(작품 안 캔버스·StudyBook은 예외).
   칸은 안 써도 남긴다 — 새 크기는 칸을 고른다. 사다리와 규칙은 Storybook Foundations/Type.
 - **간격은 4px 격자**(16까지 2px, JSX는 Tailwind 클래스), **모서리·그림자·시간은 토큰**(`--radius-*`, `--shadow-1~3`·`--ring`,

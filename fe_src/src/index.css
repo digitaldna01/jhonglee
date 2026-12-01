@@ -92,6 +92,12 @@
   --h2: clamp(28px, 21.33px + 1.852vw, 48px);   /* 28 → 48 */
   --h3: clamp(22px, 17.33px + 1.296vw, 36px);   /* 22 → 36 */
   --h4: clamp(20px, 16.67px + 0.926vw, 30px);   /* 20 → 30 */
+
+  /* A post's own sizes: set for reading, from the body and its column rather than the page —
+     so they sit beside the ladder, not on it. Each is still a straight line to 1440px */
+  --post-body: clamp(16px, 15.2px + 0.125vw, 17px);   /* 16 → 17, flat to 640px: the column is 34 of these, about 75 characters */
+  --post-h3: clamp(24px, 22px + 0.556vw, 30px);       /* 24 → 30: ### at 1.5–1.75× the body (--h4's 20 would be 1.25× on a phone) */
+  --post-title: clamp(28px, 24px + 1.111vw, 40px);    /* 28 → 40: two lines on the column (--h2's 48 runs three titles a line longer) */
   --layout-margin: clamp(20px, 6vw, 80px);          /* page side padding */
   --layout-gutter: clamp(16px, 12px + 1vw, 24px);   /* grid gaps */
 
