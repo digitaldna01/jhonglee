@@ -57,6 +57,20 @@
 - **이유**: 도표를 자르면 축과 라벨이 사라져 실수처럼 보인다. 둘을 가르는 건 모양도 색조도 아닌 명도(흰 블록과 채도 높은
   블록의 교차)라서 격자가 고르게 유지된다.
 
+### 2026-12-01 · 본문 글꼴: Apple 기기는 Avenir, 나머지는 Nunito Sans
+
+- **상황**: 본문 글꼴 Avenir는 웹폰트로 싣지 않아 Apple 기기에만 있었다. Windows는 Arial, Android는 Roboto로 보였다. 둘 다 소문자가
+  Avenir보다 11–13% 커서 글이 빽빽하고 딱딱했다. 사이트 제목의 굵기 600은 Mac에서 Avenir Black(600·700·800이 모두 Black)으로
+  그려지는데, 다른 기기에선 그보다 훨씬 얇았다.
+- **결정**: `--font-sans`는 `Avenir, "Nunito Sans", …`. Nunito Sans(OFL)의 라틴 파일 6개(300·400·500·800, 기울임 400·800, 각 약 14 KB)를
+  사이트에 직접 싣는다(`fe_src/src/fonts/nunito-sans/`). 굵기는 Mac의 Avenir처럼 묶는다: 300–500은 제 굵기, 600–900은 ExtraBold(800).
+  사이트의 굵기 값은 하나도 바꾸지 않는다. 한글은 OS 글꼴에 맡긴다. 목록에 있던 Inter는 뺐다(설치된 기기에서만 나와 모습이 갈렸다).
+- **이유**: Apple은 macOS·iOS·iPadOS에 Avenir를 시스템 글꼴로 싣는다(developer.apple.com/fonts/system-fonts). 브라우저는 앞의
+  글꼴이 없을 때만 웹폰트를 받으므로 Apple 기기는 아무것도 받지 않는다(실측 0개, Avenir가 없으면 쓰는 굵기만 받음). 후보 셋을
+  Avenir와 재어 보니 Nunito Sans가 폭 +0.8%, x-height/대문자 0.689(Avenir 0.661)로 가장 가까웠다(Mulish 폭 +3.0%·0.712,
+  Figtree −1.3%·0.714). 포스트 본문의 줄바꿈도 Avenir와 같다. Google 링크로는 굵기를 묶을 수 없어 직접 싣는다.
+  Avenir 웹폰트는 유료(Monotype)이고, 한글 웹폰트는 수 MB라 이 규모에 맞지 않는다. 주인이 지금·후보를 나란히 보고 골랐다.
+
 ### 2026-12-01 · 평상시 잉크는 `--accent`, `--accent-hover`는 상태
 
 - **상황**: 8곳이 `--accent-hover`를 평상시 색으로 썼다(채팅 인용과 출처, 랜딩 "ask below"와 읽기 전용 링크, CV 직함·연락처·개수,
@@ -322,8 +336,6 @@
 
 ## 열린 질문
 
-- **본문 글꼴이 OS마다 다르다.** Avenir와 Noto Sans KR은 웹폰트로 싣지 않는다(IBM Plex Mono만). 그래서 Windows에서는 Arial,
-  Android에서는 Roboto로 보인다. Avenir(유료 라이선스)를 실을지, 비슷한 무료 서체를 고를지.
 - 포스트 전용 크기(제목, `###`, 본문)를 토큰으로 올릴지. `--h4`(20→30)와 포스트 `###`(24→30)이 비슷하지만 별개다.
 - 다크에서 이미지 없는 카드(`is-noimage`)의 블록이 `--plate`라 바탕과 거의 같다. 지금은 모든 포스트에 그림이 있어 드러나지 않는다.
 
