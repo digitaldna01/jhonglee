@@ -74,6 +74,7 @@ export const Rows = {
       {['cogsAndGears', 'georgiaWinter', 'lsaSearch'].map((slug, i) => (
         <PostRow key={slug} post={post(slug)} number={i + 2} />
       ))}
+      <PostRow post={noImage} number={9} />
     </div>
   ),
 };
