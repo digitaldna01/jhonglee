@@ -65,9 +65,13 @@ themes because they are part of the object. There is no warm wall: the work is t
 
 Four greys from the Palette's grey scale, each a step further from the page. The line that matters is between
 `--fg-2` and `--fg-3`: **anything a reader needs is `--fg-2`** — body, captions, figure labels, the names of
-controls, status and empty-state lines, placeholders. `--fg-3` only decorates — eyebrows, section labels, index
+controls, status and empty-state lines. `--fg-3` only decorates — eyebrows, section labels, index
 numbers, a gloss like 이재홍 beside the name — and `--fg-4` only divides (the `·` between items, the `/` before a
 count). Each role has the same APCA contrast in light and dark.
+
+An input's hint is its own role, `--placeholder`: readable, and plainly lighter than what is typed. In light it is
+`--fg-2`'s step; in dark `--fg-2` sits too near `--fg-1` for a hint (10.2:1 against typing's 13.7:1), so it steps down
+to grey-400 — about 6:1 in both themes.
 
 <TokenTable
   rows={[
@@ -75,6 +79,7 @@ count). Each role has the same APCA contrast in light and dark.
     { token: '--fg-2', kind: 'text', role: 'body, and any small text that carries information' },
     { token: '--fg-3', kind: 'text', role: 'decoration only' },
     { token: '--fg-4', kind: 'text', role: 'separators' },
+    { token: '--placeholder', kind: 'text', role: 'an input’s hint, lighter than what is typed' },
   ]}
 />
 
