@@ -21,6 +21,16 @@ one. The line below checks that the steps still follow the rule.
 
 <Families />
 
+**Avenir where it is installed, Nunito Sans elsewhere.** Every Apple device ships Avenir (macOS, iOS and iPadOS list
+it as a system font), so the site leans on it there and sends nothing. Everywhere else — Windows, Android — the site
+serves Nunito Sans (OFL, Latin, about 14 KB a weight): the free face nearest Avenir, within 1% of its width and with
+the closest x-height (0.689 of the cap against Avenir's 0.661; Arial is 0.724, Roboto 0.743). A browser fetches a
+web font only when every family before it is missing, so an Apple device never downloads it.
+
+Weights follow Avenir's own mapping on a Mac, where 600, 700 and 800 all draw **Avenir Black**: in Nunito Sans,
+300–500 are their own weights and 600–900 take the ExtraBold, so a 600 heading is just as heavy on either. Korean is
+left to each system's face (Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK): a Korean web font is megabytes.
+
 ## Display sizes flow
 
 Each display size is a straight line from its minimum at 360px to its maximum at 1440px, held flat beyond — no
