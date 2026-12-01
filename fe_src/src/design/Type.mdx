@@ -43,6 +43,11 @@ min − 3.6 × slope, then `clamp(min, intercept + slope·vw, max)`.
 
 ## Reading
 
+A post keeps three sizes of its own — `--post-title`, `--post-h3`, `--post-body`, the last three rows above — set for
+reading, from the body and its column rather than the page, so they sit beside the ladder, not on it. On the ladder,
+`###` at `--h4` would be 1.25× the body on a phone (24px holds 1.5×), and a title at `--h2`'s 48px would run three
+of the twelve titles a line longer on the column (40px holds two).
+
 A post's body flows 16 → 17px between 640 and 1440px, and its column is **34em of that size** (about 75
 characters of Avenir: 544px at 16, 578px at 17), computed once from the body size so headings don't widen it. Line
 length therefore holds whatever the size resolves to. Line height 1.7. Paragraphs wrap with `text-wrap: pretty`,

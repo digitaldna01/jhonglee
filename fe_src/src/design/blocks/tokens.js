@@ -79,33 +79,6 @@ export function contrast(fg, bg) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-/* The value of one property in the stylesheet rule with exactly this selector
-   (e.g. readRule('.post-title', 'font-size')) — for values a component keeps
-   to itself rather than on :root. */
-export function readRule(selector, prop) {
-  const find = (rules) => {
-    for (const rule of rules) {
-      if (typeof CSSLayerBlockRule !== 'undefined' && rule instanceof CSSLayerBlockRule) {
-        const hit = find(rule.cssRules);
-        if (hit) return hit;
-      } else if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
-        const v = rule.style.getPropertyValue(prop).trim();
-        if (v) return v;
-      }
-    }
-    return null;
-  };
-  for (const sheet of document.styleSheets) {
-    try {
-      const hit = find(sheet.cssRules);
-      if (hit) return hit;
-    } catch {
-      /* cross-origin sheet */
-    }
-  }
-  return null;
-}
-
 /* "clamp(40px, 29.33px + 2.963vw, 72px)" → px at a viewport width */
 export function parseClamp(value) {
   const m = value?.match(/clamp\(\s*([\d.]+)px\s*,\s*(?:([\d.]+)px\s*\+\s*)?([\d.]+)vw\s*,\s*([\d.]+)px\s*\)/);

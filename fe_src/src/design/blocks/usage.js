@@ -110,7 +110,6 @@ export function typeOffLadder() {
   const off = [];
   for (const d of decls) {
     if (/^(var\(--[\w-]+\)|inherit|[\d.]+(em|rem|%))$/.test(d.value)) continue;
-    if (/^clamp\(/.test(d.value) && d.file.endsWith('styles/post.css')) continue;
     off.push(`${d.file}:${d.line} ${d.selector} { font-size: ${d.value} }`);
   }
   for (const c of classes(/(?<![\w-])(?:[a-z]+:)*text-(?:\[[\d.]+(?:px|rem|em)\]|xs|sm|base|lg|xl|[2-9]xl)(?![\w\]-])/)) off.push(`${c.file}:${c.line} ${c.cls}`);
