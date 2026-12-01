@@ -4,12 +4,10 @@
 
 :root {
   --bubble: rgba(22, 24, 40, 0.055);
-  --field: #ffffff;
   --scrim: 244, 245, 248;   /* grey-50, the page: the fades melt into it */
 }
 [data-theme='dark'] {
   --bubble: rgba(233, 235, 240, 0.075);
-  --field: #1c2130;
   --scrim: 20, 23, 31;      /* grey-900 */
 }
 
@@ -210,6 +208,7 @@
 /* a tinted bubble is the largest field on screen — neutral, not accent */
 .msg.user .bubble {
   max-width: 80%;
+  white-space: pre-wrap; /* a question keeps the lines it was written in (Shift+Enter) */
   background: var(--bubble);
   color: var(--fg-1);
   border: 1px solid transparent;
@@ -304,12 +303,12 @@
    so focus lights the whole border in the fill blue (matching its Send button) */
 .composer {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* Send keeps to the last line as the text grows */
   gap: 8px;
-  background: var(--field);
+  background: var(--plate); /* a raised control, like a seed chip — the palette's plate in both themes */
   border: 1px solid var(--line);
   border-radius: var(--radius-2xl);
-  padding: 8px 8px 8px 14px;
+  padding: 8px 8px 8px 16px; /* no glyph: it is a conversation, not a search — the words start at the corner's radius */
   box-shadow: var(--shadow-2);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
@@ -317,7 +316,7 @@
   border-color: var(--accent-fill);
   box-shadow: var(--shadow-2), var(--ring);
 }
-.composer input:focus-visible { outline: none; }
+.composer textarea:focus-visible { outline: none; }
 /* someone else's conversation (or none): the composer's box, a sentence instead */
 .composer.is-readonly {
   justify-content: space-between;
@@ -336,27 +335,31 @@
   letter-spacing: 0.04em;
   color: var(--fg-2);
 }
-.composer .glyph { color: var(--fg-3); display: grid; place-items: center; }
-.composer .glyph svg { width: 16px; height: 16px; }
-.composer input {
+/* a textarea that reads as an input: one 36px line at rest (24 + 6 + 6),
+   growing to five lines (Dock.jsx sets the height), then scrolling */
+.composer textarea {
   flex: 1;
+  min-width: 0;
   border: 0;
   background: transparent;
   outline: none;
+  resize: none;
   font-family: var(--font-sans);
   font-size: var(--text-body-md);
+  line-height: 1.5;
   color: var(--fg-1);
   letter-spacing: -0.006em;
   padding: 6px 0;
+  overflow-y: auto;
 }
-.composer input::placeholder { color: var(--fg-2); }
+.composer textarea::placeholder { color: var(--placeholder); }
 .composer .send {
   appearance: none;
   border: 0;
   cursor: pointer;
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 36px;   /* the input's own row, so the two share a top and a bottom */
+  height: 36px;
   border-radius: var(--radius-lg);
   background: var(--accent-fill);
   color: var(--accent-fill-fg);
