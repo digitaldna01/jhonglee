@@ -147,6 +147,20 @@ export function hoverOffLadder() {
   return { checked: rules, off };
 }
 
+/* Accent at rest: ink that sits still is --accent; --accent-hover is a state —
+   a pointer over it, the press, a lit source, the selection. A rule with no
+   state in its selector that reaches for --accent-hover is off. Two states are
+   written without one: ::selection, and the CV's arrow, which shows only on
+   hover or focus. */
+const STATE = /:hover|:focus|:active|\.active|::selection|\.cv-title \.arr/;
+export function accentAtRestOffLadder() {
+  const decls = declarations(/^(color|background(-color)?|border(-[a-z]+)*-color|border(-[a-z]+)?|text-decoration(-color)?|outline(-color)?|fill|stroke)$/);
+  const uses = decls.filter((d) => d.value.includes('--accent-hover'));
+  const off = uses.filter((d) => !STATE.test(d.selector)).map((d) => `${d.file}:${d.line} ${d.selector} { ${d.prop}: ${d.value} }`);
+  for (const c of classes(/(?<![\w-])(?:text|bg|border|decoration)-accent-hover(?![\w-])/)) off.push(`${c.file}:${c.line} ${c.cls}`);
+  return { checked: uses.length, off };
+}
+
 /* Icons: every icon is the Icon component (Carbon) or the one OnwardArrow. No
    hand-drawn <svg> outside the drawings — the Icon component itself, Sparkline
    and the demos' own charts — and no arrow or play sign typed as a character,

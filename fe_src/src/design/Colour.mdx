@@ -1,5 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
 import { TokenTable } from './blocks/TokenTable';
+import { accentAtRestOffLadder } from './blocks/usage';
 
 <Meta title="Foundations/Colour" />
 
@@ -27,10 +29,16 @@ fill, and its Send button is the fill.
 In Tailwind the names carry the rule: `text-accent` and `border-accent` for marks, `bg-accent-fill` for fields
 (and `hover:bg-accent-fill-hover`); there is no `text-accent-fill`. All follow the theme.
 
+Ink at rest is `--accent` — about 6–7:1 on every ground, enough for the smallest text. `--accent-hover` is a **state**:
+a pointer over it, the press, a lit source, the selection. Hover always moves further from the ground, so nothing
+rests on the hover colour; and text that is not a link is not ink at all.
+
+<Check run={accentAtRestOffLadder} what="uses of --accent-hover" pass="are states, none at rest" />
+
 <TokenTable
   rows={[
     { token: '--accent', kind: 'text', role: 'marks: links, underlines, the hot node, focus rings' },
-    { token: '--accent-hover', kind: 'text', role: 'hover / pressed mark — deeper in light, lighter in dark' },
+    { token: '--accent-hover', kind: 'text', role: 'a state of a mark: hover, pressed, lit, selected — deeper in light, lighter in dark; never at rest' },
     { token: '--accent-fill', kind: 'fill', text: '--accent-fill-fg', role: 'fields: filled buttons, large controls that light up' },
     { token: '--accent-fill-hover', kind: 'fill', text: '--accent-fill-fg', role: 'hover of a fill' },
     { token: '--accent-tint', kind: 'tint', role: 'chip tint, selection' },

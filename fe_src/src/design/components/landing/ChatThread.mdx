@@ -22,9 +22,9 @@ in dark), neutral rather than ink, since it is the largest field on the screen. 
 
 Not a card: the page speaking. Left, bare, on a reading measure (40em), `text-body-md` at 1.65, in paragraphs.
 
-Where the answer names a work it cited — the exact title — the name becomes a link to it, in ink and weight 500.
-A pointer over it (or over the same source in the line below, or its node on the map) lights both with an
-underline, so the reader sees which claim came from where.
+Where the answer names a work it cited — the exact title — the name becomes a link to it, in ink (`--accent`) and weight 500.
+A pointer over it (or over the same source in the line below, or its node on the map) lights both — the deeper
+`--accent-hover` and an underline — so the reader sees which claim came from where.
 
 <Canvas of={Stories.Cited} />
 
@@ -32,7 +32,7 @@ underline, so the reader sees which claim came from where.
 
 One footnote line under each answer, in the mono label face and `--fg-2`, like a post's meta: **sources**, then each
 cited title as a link, separated by `--fg-4` dots; at the right, how long the search took and which model wrote the
-answer. When nothing matched well it says so; a source without a page (Interests, All projects) is named but not linked.
+answer. When nothing matched well it says so; a source without a page (Interests, All projects) is named in `--fg-2`, not ink, since it is not a link.
 
 <Canvas of={Stories.NoMatch} />
 
