@@ -282,7 +282,11 @@
 
 /* ── Dark mode is a gallery, not an inversion ───────────── */
 
-[data-theme="dark"] .proj-card.is-noimage .proj-card-thumb { background: var(--plate); }
+/* no picture: light keeps an ink block; dark hangs an empty mat, the tone every image sits on — so the grid
+   keeps its rhythm without the empty one outshining the work (--plate sank into the ground; --fg-1, the row's
+   light value, turned it into a white block) */
+[data-theme="dark"] .proj-card.is-noimage .proj-card-thumb,
+[data-theme="dark"] .proj-row.is-noimage .proj-row-thumb { background: var(--mat); }
 
 /* figures are paper: keep them contained, take the glare off */
 [data-theme="dark"] .proj-card.is-figure  .proj-card-thumb-img { padding: 11%; filter: brightness(0.9); }

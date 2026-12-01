@@ -4,7 +4,7 @@ import { BLUE, GREY } from './scales';
 import './blocks.css';
 
 const THEMES = ['light', 'dark'];
-const ROLE_ORDER = ['ground', 'ground-low', 'plate', 'mat', 'paper', 'frame', 'fg-1', 'fg-2', 'fg-3', 'fg-4', 'accent', 'accent-hover', 'accent-fill', 'accent-fill-hover'];
+const ROLE_ORDER = ['ground', 'ground-low', 'plate', 'mat', 'paper', 'frame', 'fg-1', 'fg-2', 'fg-quiet', 'fg-3', 'fg-4', 'accent', 'accent-hover', 'accent-fill', 'accent-fill-hover'];
 
 function useTokens() {
   const [t, setT] = useState(null);

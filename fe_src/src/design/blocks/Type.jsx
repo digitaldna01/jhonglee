@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { parseClamp, readRule, readTokens } from './tokens';
+import { parseClamp, readTokens } from './tokens';
 // the post page's own sizes live here; its rules are scoped to .post-body, so loading it changes nothing else
 import '../../styles/post.css';
 import './blocks.css';
@@ -8,14 +8,14 @@ import './blocks.css';
  * :root tokens, plus the few sizes the post page keeps to itself. */
 
 const FLUID = [
-  { name: '--d1', from: 'token', sample: 'Work & Ideas', role: 'a page’s display title — the WORK headline' },
-  { name: '--h1', from: 'token', sample: 'Page title', role: 'the step between --d1 and --h2 — on the ladder, not used yet' },
-  { name: '--h2', from: 'token', sample: 'Featured', role: 'big numbers and featured titles — WORK’s counts, the featured card' },
-  { name: '--h3', from: 'token', sample: 'Section', role: 'prose ## (posts keep to ###)' },
-  { name: '--h4', from: 'token', sample: 'Card title', role: 'card titles on wide screens, empty states' },
-  { name: 'post title', from: ['.post-title', 'font-size'], sample: 'Post title', role: 'a post’s title — capped at 40 so a long one holds two lines on the column' },
-  { name: 'post ###', from: ['.post-body .prose h3', 'font-size'], sample: 'A section', role: 'a post’s section heading, about 1.5–1.75× the body' },
-  { name: 'post body', from: ['.post-head, .post-body', '--post-fs'], sample: 'The body of a post, set on a 34em column.', role: 'a post’s body text — flat to 640px, then 16 → 17', start: 640 },
+  { name: '--d1', sample: 'Work & Ideas', role: 'a page’s display title — the WORK headline' },
+  { name: '--h1', sample: 'Page title', role: 'the step between --d1 and --h2 — on the ladder, not used yet' },
+  { name: '--h2', sample: 'Featured', role: 'big numbers and featured titles — WORK’s counts, the featured card' },
+  { name: '--h3', sample: 'Section', role: 'prose ## (posts keep to ###)' },
+  { name: '--h4', sample: 'Card title', role: 'card titles on wide screens, empty states' },
+  { name: '--post-title', post: true, sample: 'Post title', role: 'a post’s title — capped at 40 so a long one holds two lines on the column' },
+  { name: '--post-h3', post: true, sample: 'A section', role: 'a post’s section heading (###), about 1.5–1.75× the body' },
+  { name: '--post-body', post: true, sample: 'The body of a post, set on a 34em column.', role: 'a post’s body text — flat to 640px, then 16 → 17; the column is 34 of it', start: 640 },
 ];
 
 function useFluid() {
@@ -24,7 +24,7 @@ function useFluid() {
     const t = readTokens();
     setRows(
       FLUID.map((f) => {
-        const value = f.from === 'token' ? t.light[f.name] : readRule(...f.from);
+        const value = t.light[f.name];
         return { ...f, value, c: parseClamp(value) };
       }),
     );
@@ -49,7 +49,7 @@ export function FluidChart() {
     .map((r) => {
       const pts = [];
       for (let w = 320; w <= 1520; w += 20) pts.push(`${x(w).toFixed(1)},${y(r.c.at(w)).toFixed(1)}`);
-      return { name: r.name, token: r.from === 'token', pts: pts.join(' '), labelY: y(r.c.at(1520)) };
+      return { name: r.name, token: !r.post, pts: pts.join(' '), labelY: y(r.c.at(1520)) };
     })
     .sort((a, b) => a.labelY - b.labelY);
   for (let i = 1; i < lines.length; i++) lines[i].labelY = Math.max(lines[i].labelY, lines[i - 1].labelY + 12);
@@ -105,7 +105,7 @@ export function FluidTable() {
           {[390, 1440].map((w) => (
             <span className="ds-type-sample" key={w}>
               <span className="ds-note">{r.c ? px(r.c.at(w)) : ''}</span>
-              <span style={{ fontSize: r.c ? r.c.at(w) : undefined, fontWeight: r.name === 'post body' ? 400 : 600 }}>{r.sample}</span>
+              <span style={{ fontSize: r.c ? r.c.at(w) : undefined, fontWeight: r.name === '--post-body' ? 400 : 600 }}>{r.sample}</span>
             </span>
           ))}
         </div>
@@ -213,7 +213,7 @@ export function LadderCheck() {
     }
   }
   // in order at every width: d1 > h1 > h2 > h3 > h4
-  const ladder = rows.filter((r) => r.from === 'token' && r.c);
+  const ladder = rows.filter((r) => !r.post && r.c);
   for (let w = 360; w <= 1440; w += 40) {
     for (let i = 1; i < ladder.length; i++) {
       if (ladder[i].c.at(w) >= ladder[i - 1].c.at(w)) {

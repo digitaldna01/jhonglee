@@ -8,7 +8,6 @@ const MEANS = {
   skip: 'jump ahead — to the end (Run), or ten at once (Add 10)',
   pause: 'pause, while something plays',
   renew: 'new data',
-  search: 'the chat composer',
   'arrow-up': 'send',
   'arrow-right': 'to an older post',
   'arrow-left': 'to a newer post',
@@ -45,7 +44,7 @@ export function IconSet() {
 const SIZES = [
   [12, 'inside a line of small mono text — Newer, Older'],
   [14, 'beside button and label text — demo buttons, the back link, the stepper, a CV row’s link'],
-  [16, 'a control of its own — search, send, the theme, grid / list, a select’s chevron'],
+  [16, 'a control of its own — send, the theme, grid / list, a select’s chevron'],
   [20, 'the lightbox’s close'],
   [24, 'the phone menu'],
 ];
@@ -59,7 +58,7 @@ export function IconSizes() {
           <span className="ds-token-role">{role}</span>
           <span className="ds-icon-row">
             <Icon name="play" size={size} />
-            <Icon name="search" size={size} />
+            <Icon name="chevron-right" size={size} />
             <Icon name="arrow-right" size={size} />
             <Icon name="close" size={size} />
           </span>

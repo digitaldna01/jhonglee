@@ -1,0 +1,50 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../../landing/components/Dock.stories';
+
+<Meta of={Stories} />
+
+# Dock
+
+The way into the chat: three seed questions and the composer, floating over the map. The composer is the same
+element in both modes — it travels from under the map to the foot of the conversation.
+
+<Canvas of={Stories.OnTheMap} />
+
+## Seeds
+
+Three questions a visitor might not think to ask, as pills: `--plate`, a `--line` border, `--fg-2` words at
+`text-ui`, floating at `--shadow-2`. A press asks the whole question. They leave once a conversation starts.
+
+## The composer
+
+| Part | Value |
+|---|---|
+| Box | `--plate` (a raised control), a `--line` border, `--radius-2xl` (16px), 8px inside — 16px before the words, `--shadow-2` |
+| Input | a textarea one 36px line tall at rest, growing to five lines and then scrolling; `text-body-md` (16px: iOS doesn't zoom into it), `--fg-1` |
+| Hint | `--fg-quiet` — about 6:1 in both themes, plainly lighter than what is typed |
+| Send | 36px, the input's own row; `--accent-fill` with Carbon `arrow-up`, `--radius-lg` (8 inside 16, less the 8px padding) |
+| Focus | the whole border lights in `--accent-fill`, with `--ring` |
+
+**Enter** sends and **Shift+Enter** starts a new line, as in every chat; the Enter that ends a Korean syllable does
+neither. A phone's return key is labelled send (`enterKeyHint`). Send keeps to the last line as the text grows, and the question keeps its lines in the conversation. Send stays dim until there is a question.
+
+There is no search glyph: the composer starts a conversation — answers are written and cited — and a magnifier would
+call it a search box. The hint, the raised box and the ink Send button say what it is.
+
+## While an answer comes
+
+The send button spins in place and takes no press; the seeds are gone.
+
+<Canvas of={Stories.Answering} />
+
+## Read only
+
+A conversation opened from someone else's link: the composer's box holds a sentence and a way to start your own.
+
+<Canvas of={Stories.ReadOnly} />
+
+## Props
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />

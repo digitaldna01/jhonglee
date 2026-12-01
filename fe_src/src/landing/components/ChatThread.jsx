@@ -112,7 +112,9 @@ export default function ChatThread({ sid, messages, missing = false, activeCite,
   }, [messages]);
 
   return (
-    <div className="thread" role="log" aria-live="polite" ref={threadRef}>
+    // while an answer streams in, the log is busy: a screen reader waits for the
+    // whole answer instead of reading it a few words at a time
+    <div className="thread" role="log" aria-live="polite" aria-busy={messages.some((m) => m.streaming)} ref={threadRef}>
       <div className="thread-inner">
         {missing && <p className="thread-note">No conversation at this address.</p>}
         {messages.map((m) =>

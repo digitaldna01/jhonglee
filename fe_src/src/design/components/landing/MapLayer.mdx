@@ -1,0 +1,37 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../../landing/components/MapLayer.stories';
+
+<Meta of={Stories} />
+
+# MapLayer
+
+The landing's map of the work: every post a node, placed by what it is about, with lines between the ones that read
+alike. It is live here — point at a node.
+
+<Canvas of={Stories.Map} />
+
+## What is drawn
+
+| Mark | Look |
+|---|---|
+| Node | the accent, half strength at rest, full when in focus with a ring |
+| Line | a hairline of ink at 16%, the accent where it touches the node in focus |
+| Name | mono at `text-label` (phones: `text-hint`); `--fg-quiet` at rest — about 6:1 in both themes, readable without crowding the map — `--fg-1` in focus |
+| Others, while one is in focus | the remaining nodes and names fade back, so the neighbourhood stands out |
+
+Colours are read from the tokens when the map starts and when the theme turns, so the canvas follows the page.
+Fades at the top and bottom melt the band into the page (`--scrim`, the page's own ground).
+
+## What it does
+
+- Pointing at a node (tapping, on a phone) brings it and its neighbours forward; pressing it opens the post. While a
+  chat answer is read, pointing at a citation lights its node.
+- It fills the band the intro and the dock leave free, measured from the page, so it grows into whatever a screen
+  leaves.
+- It always drifts, gently. A still map read as broken (2026-09-07), so the system's reduced-motion setting is
+  deliberately not followed here; the map pauses when its tab is hidden.
+
+## Accessibility
+
+The canvas is a picture for the eye (`aria-hidden`). Every post on it is reachable from WORK, and the chat answers
+about any of them.

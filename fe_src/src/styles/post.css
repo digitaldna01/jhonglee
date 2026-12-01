@@ -10,9 +10,8 @@
 .post-body {
   /* the column in px, computed once from the body size — `34em` itself would
      re-resolve against each child's own font-size (a heading's 34em ≈ 990px) */
-  --post-fs: clamp(16px, 15.2px + 0.125vw, 17px);
-  --col: calc(34 * var(--post-fs));
-  font-size: var(--post-fs);
+  --col: calc(34 * var(--post-body));
+  font-size: var(--post-body);
   line-height: 1.7;
 }
 .post-head { max-width: var(--col); margin: 0 auto; }
@@ -41,7 +40,7 @@
   margin: 0 0 14px;
   /* --h2 tops out at 48px, sized for the wide WORK header; on a 34em
      column that runs long titles to three heavy lines — 40px holds two */
-  font-size: clamp(28px, 24px + 1.111vw, 40px);
+  font-size: var(--post-title);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.08;
@@ -56,7 +55,7 @@
 .post-body .prose pre { font-size: 0.85em; }
 
 /* section headings (###): ≈1.5–1.75× the body, flowing 24 → 30px */
-.post-body .prose h3 { font-size: clamp(24px, 22px + 0.556vw, 30px); }
+.post-body .prose h3 { font-size: var(--post-h3); }
 
 /* the old `img-wide` class is inert: an image is `content` unless it says `wide`/`full` */
 /* replaced elements keep their intrinsic width and overflow a narrower parent —
@@ -254,7 +253,7 @@
 .related {
   max-width: 34em;
   margin: 64px auto 0;
-  font-size: clamp(16px, 15.2px + 0.125vw, 17px); /* same em as the column */
+  font-size: var(--post-body); /* same em as the column */
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
@@ -301,7 +300,7 @@
 .post-nav {
   max-width: 34em;
   margin: 40px auto 0;
-  font-size: clamp(16px, 15.2px + 0.125vw, 17px); /* same em as the column */
+  font-size: var(--post-body); /* same em as the column */
   padding-top: 24px;
   border-top: 1px solid var(--line);
   display: grid;

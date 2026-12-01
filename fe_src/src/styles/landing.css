@@ -3,13 +3,9 @@
    Page-specific tokens only; base tokens live in index.css. */
 
 :root {
-  --bubble: rgba(22, 24, 40, 0.055);
-  --field: #ffffff;
   --scrim: 244, 245, 248;   /* grey-50, the page: the fades melt into it */
 }
 [data-theme='dark'] {
-  --bubble: rgba(233, 235, 240, 0.075);
-  --field: #1c2130;
   --scrim: 20, 23, 31;      /* grey-900 */
 }
 
@@ -109,7 +105,7 @@
 .intro .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
-  color: var(--fg-3);
+  color: var(--fg-2); /* the only full name on the landing — who the site is, read, not decoration */
   letter-spacing: 0.06em;
   text-transform: none; /* a name must keep its capitals */
   margin: 0 0 14px;
@@ -135,14 +131,14 @@
   all: unset;                /* first — it would reset everything below */
   pointer-events: auto;
   cursor: pointer;
-  color: var(--accent-hover);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
-@media (hover: hover) { .intro .hint:hover { text-decoration-color: currentColor; } }
+@media (hover: hover) { .intro .hint:hover { color: var(--accent-hover); text-decoration-color: currentColor; } }
 .intro.gone .hint { pointer-events: none; }   /* faded out in chat mode → not a target */
 .intro .hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-xs); }
 
@@ -174,6 +170,12 @@
 }
 .landing.is-chat .chat { display: flex; }
 .landing.is-chat .dock { top: auto; bottom: 20px; } /* joins the conversation at its foot */
+/* …beside the contact corner, which stays for the moment a reader wants to
+   reach out: on a narrower screen the composer gives the corner its room
+   (the corner's words ≈ 90px, then 18px of air) — 680 wide from about 940px */
+@media (min-width: 721px) {
+  .landing.is-chat .dock { width: min(680px, calc(100vw - 2 * (var(--gutter) + 108px))); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .landing.is-chat .chat { animation: chatIn var(--dur-slower) var(--ease-out); }
 }
@@ -210,6 +212,7 @@
 /* a tinted bubble is the largest field on screen — neutral, not accent */
 .msg.user .bubble {
   max-width: 80%;
+  white-space: pre-wrap; /* a question keeps the lines it was written in (Shift+Enter) */
   background: var(--bubble);
   color: var(--fg-1);
   border: 1px solid transparent;
@@ -235,14 +238,14 @@
 .msg.bot .body p:last-child { margin-bottom: 0; }
 .msg.bot .body .dim { color: var(--fg-2); }
 .msg.bot .body .icite {
-  color: var(--accent-hover);
+  color: var(--accent);
   font-weight: 500;
   cursor: pointer;
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.msg.bot .body .icite.active { border-color: var(--accent-hover); }
-@media (hover: hover) { .msg.bot .body .icite:hover { border-color: var(--accent-hover); } }
+.msg.bot .body .icite.active { color: var(--accent-hover); border-color: var(--accent-hover); }
+@media (hover: hover) { .msg.bot .body .icite:hover { color: var(--accent-hover); border-color: var(--accent-hover); } }
 
 .caret {
   display: inline-block;
@@ -271,17 +274,18 @@
 .msg.bot .meta .stat { margin-left: auto; white-space: nowrap; }
 .msg.bot .meta .dotsep { color: var(--fg-4); }
 /* a cited title is a link to that post — and, on hover, lights its node */
+/* ink at rest is --accent; --accent-hover is a state (a pointer, the lit source), never the resting colour */
 .cite {
-  color: var(--accent-hover);
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: transparent;
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
-.cite.active { text-decoration-color: currentColor; }
-@media (hover: hover) { .cite:hover { text-decoration-color: currentColor; } }
-.cite.plain { text-decoration: none; cursor: default; } /* a source without a page (the bio): cited, not linked */
+.cite.active { color: var(--accent-hover); text-decoration-color: currentColor; }
+@media (hover: hover) { .cite:hover { color: var(--accent-hover); text-decoration-color: currentColor; } }
+.cite.plain { color: var(--fg-2); text-decoration: none; cursor: default; } /* a source without a page (Interests, All projects): named, not linked — so not ink */
 
 /* seed chips */
 .seeds { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -304,12 +308,12 @@
    so focus lights the whole border in the fill blue (matching its Send button) */
 .composer {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* Send keeps to the last line as the text grows */
   gap: 8px;
-  background: var(--field);
+  background: var(--plate); /* a raised control, like a seed chip — the palette's plate in both themes */
   border: 1px solid var(--line);
   border-radius: var(--radius-2xl);
-  padding: 8px 8px 8px 14px;
+  padding: 8px 8px 8px 16px; /* no glyph: it is a conversation, not a search — the words start at the corner's radius */
   box-shadow: var(--shadow-2);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
@@ -317,7 +321,7 @@
   border-color: var(--accent-fill);
   box-shadow: var(--shadow-2), var(--ring);
 }
-.composer input:focus-visible { outline: none; }
+.composer textarea:focus-visible { outline: none; }
 /* someone else's conversation (or none): the composer's box, a sentence instead */
 .composer.is-readonly {
   justify-content: space-between;
@@ -327,8 +331,8 @@
   letter-spacing: 0.04em;
   color: var(--fg-2);
 }
-.composer.is-readonly a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-hover); text-decoration: none; white-space: nowrap; }
-@media (hover: hover) { .composer.is-readonly a:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.composer.is-readonly a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .composer.is-readonly a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.2em; } }
 .thread-note {
   margin: 0 0 24px;
   font-family: var(--font-mono);
@@ -336,27 +340,31 @@
   letter-spacing: 0.04em;
   color: var(--fg-2);
 }
-.composer .glyph { color: var(--fg-3); display: grid; place-items: center; }
-.composer .glyph svg { width: 16px; height: 16px; }
-.composer input {
+/* a textarea that reads as an input: one 36px line at rest (24 + 6 + 6),
+   growing to five lines (Dock.jsx sets the height), then scrolling */
+.composer textarea {
   flex: 1;
+  min-width: 0;
   border: 0;
   background: transparent;
   outline: none;
+  resize: none;
   font-family: var(--font-sans);
   font-size: var(--text-body-md);
+  line-height: 1.5;
   color: var(--fg-1);
   letter-spacing: -0.006em;
   padding: 6px 0;
+  overflow-y: auto;
 }
-.composer input::placeholder { color: var(--fg-2); }
+.composer textarea::placeholder { color: var(--fg-quiet); }
 .composer .send {
   appearance: none;
   border: 0;
   cursor: pointer;
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 36px;   /* the input's own row, so the two share a top and a bottom */
+  height: 36px;
   border-radius: var(--radius-lg);
   background: var(--accent-fill);
   color: var(--accent-fill-fg);

@@ -34,7 +34,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   letter-spacing: 0.04em;
-  color: var(--accent-hover);
+  color: var(--accent);
   text-transform: lowercase;
 }
 .cv-intro {
@@ -49,12 +49,12 @@
 .cv-contacts a {
   font-family: var(--font-mono);
   font-size: var(--text-ui);
-  color: var(--accent-hover);
+  color: var(--accent);
   letter-spacing: 0.01em;
   text-decoration: none;
   transition: color var(--dur-base) var(--ease-out);
 }
-@media (hover: hover) { .cv-contacts a:hover { color: var(--accent); } }
+@media (hover: hover) { .cv-contacts a:hover { color: var(--accent-hover); } } /* hover moves further from the ground */
 
 /* ---- Sections ---------------------------------------------- */
 .cv-section { margin-top: 48px; }
@@ -69,7 +69,7 @@
   align-items: baseline;
   gap: 10px;
 }
-.cv-label .count { color: var(--accent-hover); font-size: var(--text-hint); }
+.cv-label .count { color: var(--accent); font-size: var(--text-hint); }
 
 .cv-row {
   display: grid;

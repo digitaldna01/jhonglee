@@ -1,0 +1,55 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../../landing/components/ChatThread.stories';
+
+<Meta of={Stories} />
+
+# ChatThread
+
+The conversation: a visitor's questions and the site's answers, each answer citing the work it came from. It fills
+the screen above the docked composer.
+
+<Canvas of={Stories.Conversation} />
+
+## The question
+
+A bubble on the right in `--bubble` — a field one step toward the text from the ground (grey-100 in light, grey-800
+in dark), neutral rather than ink, since it is the largest field on the screen. `text-body-md`, corners
+`--radius-2xl` with a 4px tail at the bottom right. A question written over lines keeps them.
+
+<Canvas of={Stories.LongQuestion} />
+
+## The answer
+
+Not a card: the page speaking. Left, bare, on a reading measure (40em), `text-body-md` at 1.65, in paragraphs.
+
+Where the answer names a work it cited — the exact title — the name becomes a link to it, in ink (`--accent`) and weight 500.
+A pointer over it (or over the same source in the line below, or its node on the map) lights both — the deeper
+`--accent-hover` and an underline — so the reader sees which claim came from where.
+
+<Canvas of={Stories.Cited} />
+
+## Sources and the machine
+
+One footnote line under each answer, in the mono label face and `--fg-2`, like a post's meta: **sources**, then each
+cited title as a link, separated by `--fg-4` dots; at the right, how long the search took and which model wrote the
+answer. When nothing matched well it says so; a source without a page (Interests, All projects) is named in `--fg-2`, not ink, since it is not a link.
+
+<Canvas of={Stories.NoMatch} />
+
+## While an answer comes
+
+First "Reading sources…" in `--fg-2`, then the words as they arrive, with an ink caret blinking after them (it stops
+with reduced motion). The log is marked busy meanwhile, so a screen reader reads the finished answer instead of a few
+words at a time.
+
+<Canvas of={Stories.Streaming} />
+
+## An address with no conversation
+
+<Canvas of={Stories.Missing} />
+
+## Accessibility
+
+- The thread is a log (`role="log"`, `aria-live="polite"`), busy (`aria-busy`) while an answer streams.
+- A citation is a link to the work, carrying the way back to this conversation (the work's page offers "back to
+  chat").

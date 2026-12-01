@@ -59,12 +59,16 @@ docs/     살아 있는 결정 기록 — backend-architecture.md(규칙), rag-d
 - **강조색은 잉크 블루 하나.** 토큰은 `fe_src/src/index.css`(`--accent`, `--accent-hover`, `--accent-fill*`, `--ground-low`, `--mat`).
   두 번째 색조를 들이지 않는다. 얇은 것은 `--accent`, 채운 컨트롤은 `--accent-fill`(Tailwind `text-accent`·`border-accent` / `bg-accent-fill`,
   `text-accent-fill`은 없다). 원칙: 페이지는 비우고 이미지만 채도를 가진다.
+  평상시 잉크는 `--accent`, `--accent-hover`는 상태(가리킴·눌림·켜진 출처·선택)에만. 링크가 아닌 글씨는 잉크로 칠하지 않는다.
   오류·실패도 빨강 없이 `--fg-2` 글씨 + `role="alert"`, 차트의 두 계열은 색이 아니라 선 모양으로 가른다(2026-11-29).
   값은 2층: 팔레트(`--blue-100…900`, `--grey-50…950`, OKLCH로 설계)를 역할 토큰만 가리키고 컴포넌트는 역할만 쓴다.
-  읽는 사람에게 필요한 글씨(캡션·이름표·상태·placeholder 포함)는 `--fg-2`, `--fg-3`은 장식, `--fg-4`는 구분점만.
+  읽는 사람에게 필요한 글씨(캡션·이름표·상태 포함)는 `--fg-2`, `--fg-3`은 장식, `--fg-4`는 구분점만.
+  조용하지만 읽혀야 하는 글씨(입력창 안내 글씨, 지도의 이름)는 `--fg-quiet`(두 테마 약 6:1).
   근거와 수치는 Storybook Foundations/Palette·Colour.
   데모 캔버스 안의 데이터 색(군집 팔레트 등)은 작업물이라 예외.
-- **글자 크기는 Type 사다리에서만.** CSS는 `var(--text-body-sm)`·`var(--text-label)`·`var(--h2)` 같은 토큰, JSX는 같은 이름의 Tailwind 클래스
+- **본문 글꼴은 Avenir(Apple 기기), 없으면 사이트에 실은 Nunito Sans**(600–900은 ExtraBold로 묶음 — Mac에서 600이 Avenir Black이라서).
+  `--font-sans` 순서를 바꾸거나 다른 서체를 앞에 넣지 않는다. 한글은 OS 글꼴.
+- **글자 크기는 Type 사다리에서만.** CSS는 `var(--text-body-sm)`·`var(--text-label)`·`var(--h2)` 같은 토큰(포스트는 읽기용 `--post-title`·`--post-h3`·`--post-body`), JSX는 같은 이름의 Tailwind 클래스
   (`text-body-sm`, `text-caption`, `text-label`…). `font-size: 13px`, `text-[11px]`, `text-xs`처럼 숫자로 쓰지 않는다(작품 안 캔버스·StudyBook은 예외).
   칸은 안 써도 남긴다 — 새 크기는 칸을 고른다. 사다리와 규칙은 Storybook Foundations/Type.
 - **간격은 4px 격자**(16까지 2px, JSX는 Tailwind 클래스), **모서리·그림자·시간은 토큰**(`--radius-*`, `--shadow-1~3`·`--ring`,

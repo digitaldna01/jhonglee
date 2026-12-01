@@ -1,0 +1,34 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../../landing/components/Intro.stories';
+
+<Meta of={Stories} />
+
+# Intro and the contact corner
+
+What the landing says before anything is asked, and the way to reach the owner that stays while the chat goes on.
+
+<Canvas of={Stories.OnTheMap} />
+
+## The intro
+
+| Part | Value |
+|---|---|
+| Name | `--font-mono`, `text-meta`, `--fg-2` — the only full name on the landing, so it is read, not decoration; it keeps its capitals. Only the name: listing roles would answer the "who are you?" seed before it is asked |
+| Title | "Ask me anything." at `--h2`, weight 600 |
+| Lede | `text-body-sm`, `--fg-2`, on a 480px measure |
+| ask below | a button styled as a link: it hands focus to the composer, so the next keystroke is the question |
+
+The intro hangs above the map's band, centred on the page's optical centre (a little above the middle). When the
+first question is asked it fades and rises away; it takes no presses once gone.
+
+<Canvas of={Stories.InAConversation} />
+
+## The contact corner
+
+**email** and **github** in the mono meta face, `--fg-2`, ink on hover; bottom left at the page gutter. It stays in a
+conversation on purpose: having read a few answers is when a visitor may want to write.
+
+| Width | The corner |
+|---|---|
+| below 720px | hidden — the composer takes the width; contacts are on the CV |
+| 720px and up, in a conversation | the docked composer narrows to leave it room (about 500px at 760, 680 again from about 940) |

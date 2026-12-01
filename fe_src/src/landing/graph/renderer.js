@@ -23,9 +23,11 @@ export function readPalette(theme) {
     nodeDim: dark ? 'rgba(233,235,240,0.13)' : 'rgba(22,24,40,0.12)',
     nodeHot: hot,
     ring: `rgba(${rgb},0.31)`,
-    label: dark ? 'rgba(233,235,240,0.82)' : 'rgba(22,24,40,0.78)',
+    // names are read: the one in focus is --fg-1, the rest --fg-quiet (≈6:1 in both themes —
+    // light's old 0.56 ink was 3.96:1); dimming the others while one is in focus stays an effect
+    label: (cs.getPropertyValue('--fg-1') || '#14171f').trim(),
     labelDim: dark ? 'rgba(233,235,240,0.24)' : 'rgba(22,24,40,0.22)',
-    labelIdle: dark ? 'rgba(233,235,240,0.60)' : 'rgba(22,24,40,0.56)',
+    labelIdle: (cs.getPropertyValue('--fg-quiet') || '#5a616e').trim(),
   };
 }
 

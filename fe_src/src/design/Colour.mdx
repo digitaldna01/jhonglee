@@ -1,5 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import Check from './blocks/Check';
 import { TokenTable } from './blocks/TokenTable';
+import { accentAtRestOffLadder } from './blocks/usage';
 
 <Meta title="Foundations/Colour" />
 
@@ -27,10 +29,16 @@ fill, and its Send button is the fill.
 In Tailwind the names carry the rule: `text-accent` and `border-accent` for marks, `bg-accent-fill` for fields
 (and `hover:bg-accent-fill-hover`); there is no `text-accent-fill`. All follow the theme.
 
+Ink at rest is `--accent` — about 6–7:1 on every ground, enough for the smallest text. `--accent-hover` is a **state**:
+a pointer over it, the press, a lit source, the selection. Hover always moves further from the ground, so nothing
+rests on the hover colour; and text that is not a link is not ink at all.
+
+<Check run={accentAtRestOffLadder} what="uses of --accent-hover" pass="are states, none at rest" />
+
 <TokenTable
   rows={[
     { token: '--accent', kind: 'text', role: 'marks: links, underlines, the hot node, focus rings' },
-    { token: '--accent-hover', kind: 'text', role: 'hover / pressed mark — deeper in light, lighter in dark' },
+    { token: '--accent-hover', kind: 'text', role: 'a state of a mark: hover, pressed, lit, selected — deeper in light, lighter in dark; never at rest' },
     { token: '--accent-fill', kind: 'fill', text: '--accent-fill-fg', role: 'fields: filled buttons, large controls that light up' },
     { token: '--accent-fill-hover', kind: 'fill', text: '--accent-fill-fg', role: 'hover of a fill' },
     { token: '--accent-tint', kind: 'tint', role: 'chip tint, selection' },
@@ -65,9 +73,15 @@ themes because they are part of the object. There is no warm wall: the work is t
 
 Four greys from the Palette's grey scale, each a step further from the page. The line that matters is between
 `--fg-2` and `--fg-3`: **anything a reader needs is `--fg-2`** — body, captions, figure labels, the names of
-controls, status and empty-state lines, placeholders. `--fg-3` only decorates — eyebrows, section labels, index
-numbers, a gloss like 이재홍 beside the name — and `--fg-4` only divides (the `·` between items, the `/` before a
+controls, status and empty-state lines. `--fg-3` only decorates — eyebrows, section labels, index
+numbers, a gloss like 이재홍 beside the name (an eyebrow that carries information — the owner's name over the landing — is
+`--fg-2`) — and `--fg-4` only divides (the `·` between items, the `/` before a
 count). Each role has the same APCA contrast in light and dark.
+
+Quiet text that must still be read has its own role, `--fg-quiet`: an input's hint, and the map's names at rest. It
+reads at about 6:1 in both themes and plainly below the text around it. In light it is `--fg-2`'s step; in dark
+`--fg-2` sits too near `--fg-1` for a hint (10.2:1 against typing's 13.7:1) and too loud for eleven names over the
+map, so it steps down to grey-400.
 
 <TokenTable
   rows={[
@@ -75,6 +89,7 @@ count). Each role has the same APCA contrast in light and dark.
     { token: '--fg-2', kind: 'text', role: 'body, and any small text that carries information' },
     { token: '--fg-3', kind: 'text', role: 'decoration only' },
     { token: '--fg-4', kind: 'text', role: 'separators' },
+    { token: '--fg-quiet', kind: 'text', role: 'quiet text that must be read: an input’s hint, the map’s names' },
   ]}
 />
 

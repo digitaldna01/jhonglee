@@ -4,10 +4,24 @@
    text-accent, bg-accent-fill, font-sans …
    accent = the blue as a mark (thin things), accent-fill = as a field. */
 @theme {
-  --font-sans:  Avenir, Inter, Helvetica, Arial, sans-serif;
+  /* Avenir where it is installed (every Apple device: macOS, iOS and iPadOS ship it); elsewhere Nunito Sans,
+     the closest free face (+0.8% width, x-height/cap 0.689 against Avenir's 0.661), served from the site.
+     A browser fetches a web font only when a family before it is missing, so Apple devices download nothing.
+     Korean is left to the system (Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK) — a Korean web font is megabytes */
+  --font-sans:  Avenir, "Nunito Sans", Helvetica, Arial, sans-serif;
   --font-noto:  "Noto Sans KR", Arial, sans-serif;
   --font-mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
+
+/* Nunito Sans (OFL, fonts/nunito-sans/OFL.txt), Latin only. Mapped the way Avenir maps on a Mac, where 600–800
+   all draw Avenir Black: 600–900 take the ExtraBold (800), so the site's 600 headings keep their weight without
+   a single weight value changing. Italic for captions, 400 and 800 */
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-300-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 300 500; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-400-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 600 900; font-display: swap; src: url(./fonts/nunito-sans/nunito-sans-latin-800-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ── Fixed type sizes ────────────────────────────────────
    One ladder for body text and one for the chrome; they don't breathe with the
@@ -78,6 +92,12 @@
   --h2: clamp(28px, 21.33px + 1.852vw, 48px);   /* 28 → 48 */
   --h3: clamp(22px, 17.33px + 1.296vw, 36px);   /* 22 → 36 */
   --h4: clamp(20px, 16.67px + 0.926vw, 30px);   /* 20 → 30 */
+
+  /* A post's own sizes: set for reading, from the body and its column rather than the page —
+     so they sit beside the ladder, not on it. Each is still a straight line to 1440px */
+  --post-body: clamp(16px, 15.2px + 0.125vw, 17px);   /* 16 → 17, flat to 640px: the column is 34 of these, about 75 characters */
+  --post-h3: clamp(24px, 22px + 0.556vw, 30px);       /* 24 → 30: ### at 1.5–1.75× the body (--h4's 20 would be 1.25× on a phone) */
+  --post-title: clamp(28px, 24px + 1.111vw, 40px);    /* 28 → 40: two lines on the column (--h2's 48 runs three titles a line longer) */
   --layout-margin: clamp(20px, 6vw, 80px);          /* page side padding */
   --layout-gutter: clamp(16px, 12px + 1vw, 24px);   /* grid gaps */
 
@@ -138,6 +158,12 @@
 
   /* fg-2 carries information; fg-3 (2.6:1) only decorates; fg-4 only divides */
   --fg-1: var(--grey-900);  --fg-2: var(--grey-600);  --fg-3: var(--grey-400);  --fg-4: var(--grey-300);
+  /* quiet text that must still be read — an input's hint, the map's names at rest: ≈6:1 in
+     both themes, plainly below the text around it. Light shares --fg-2's step; dark's --fg-2
+     sits too near --fg-1 (and too loud over the map), so it steps down */
+  --fg-quiet: var(--grey-600);
+  /* a visitor's question in the chat: a field one step toward the text from the ground */
+  --bubble: var(--grey-100);
   --line: rgba(22,24,40,0.12);
   --line-soft: rgba(22,24,40,0.06);
   --ground: var(--grey-50);     /* cool paper, NOT white */
@@ -175,6 +201,8 @@
   color-scheme: dark;
 
   --fg-1: var(--grey-100);  --fg-2: var(--grey-200);  --fg-3: var(--grey-400);  --fg-4: var(--grey-500);
+  --fg-quiet: var(--grey-400);
+  --bubble: var(--grey-800);
   --line: rgba(233,235,240,0.13);
   --line-soft: rgba(233,235,240,0.07);
   --ground: var(--grey-900);    /* ink-navy: the accent with the colour drained out */
