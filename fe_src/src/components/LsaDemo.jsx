@@ -93,7 +93,7 @@ export default function LsaDemo() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="type a query…"
             maxLength={300}
-            className="h-8 min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 text-body-md text-[var(--fg-1)] outline-none placeholder:text-[var(--placeholder)] focus:border-accent-fill focus:shadow-[var(--ring)]"
+            className="h-8 min-w-0 flex-1 rounded-md border border-[var(--line)] bg-[var(--plate)] px-3 text-body-md text-[var(--fg-1)] outline-none placeholder:text-[var(--fg-quiet)] focus:border-accent-fill focus:shadow-[var(--ring)]"
           />
           <Button variant="fill" type="submit" disabled={busy || !query.trim()}>
             {busy ? "…" : "Search"}

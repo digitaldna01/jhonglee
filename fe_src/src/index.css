@@ -138,9 +138,12 @@
 
   /* fg-2 carries information; fg-3 (2.6:1) only decorates; fg-4 only divides */
   --fg-1: var(--grey-900);  --fg-2: var(--grey-600);  --fg-3: var(--grey-400);  --fg-4: var(--grey-300);
-  /* an input's hint: readable (≈6:1 in both themes) and plainly lighter than what is typed.
-     Light shares --fg-2's step; dark's --fg-2 is too near --fg-1 for a hint, so it steps down */
-  --placeholder: var(--grey-600);
+  /* quiet text that must still be read — an input's hint, the map's names at rest: ≈6:1 in
+     both themes, plainly below the text around it. Light shares --fg-2's step; dark's --fg-2
+     sits too near --fg-1 (and too loud over the map), so it steps down */
+  --fg-quiet: var(--grey-600);
+  /* a visitor's question in the chat: a field one step toward the text from the ground */
+  --bubble: var(--grey-100);
   --line: rgba(22,24,40,0.12);
   --line-soft: rgba(22,24,40,0.06);
   --ground: var(--grey-50);     /* cool paper, NOT white */
@@ -178,7 +181,8 @@
   color-scheme: dark;
 
   --fg-1: var(--grey-100);  --fg-2: var(--grey-200);  --fg-3: var(--grey-400);  --fg-4: var(--grey-500);
-  --placeholder: var(--grey-400);
+  --fg-quiet: var(--grey-400);
+  --bubble: var(--grey-800);
   --line: rgba(233,235,240,0.13);
   --line-soft: rgba(233,235,240,0.07);
   --ground: var(--grey-900);    /* ink-navy: the accent with the colour drained out */

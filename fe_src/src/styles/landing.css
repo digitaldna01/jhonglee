@@ -3,11 +3,9 @@
    Page-specific tokens only; base tokens live in index.css. */
 
 :root {
-  --bubble: rgba(22, 24, 40, 0.055);
   --scrim: 244, 245, 248;   /* grey-50, the page: the fades melt into it */
 }
 [data-theme='dark'] {
-  --bubble: rgba(233, 235, 240, 0.075);
   --scrim: 20, 23, 31;      /* grey-900 */
 }
 
@@ -107,7 +105,7 @@
 .intro .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
-  color: var(--fg-3);
+  color: var(--fg-2); /* the only full name on the landing — who the site is, read, not decoration */
   letter-spacing: 0.06em;
   text-transform: none; /* a name must keep its capitals */
   margin: 0 0 14px;
@@ -172,6 +170,12 @@
 }
 .landing.is-chat .chat { display: flex; }
 .landing.is-chat .dock { top: auto; bottom: 20px; } /* joins the conversation at its foot */
+/* …beside the contact corner, which stays for the moment a reader wants to
+   reach out: on a narrower screen the composer gives the corner its room
+   (the corner's words ≈ 90px, then 18px of air) — 680 wide from about 940px */
+@media (min-width: 721px) {
+  .landing.is-chat .dock { width: min(680px, calc(100vw - 2 * (var(--gutter) + 108px))); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .landing.is-chat .chat { animation: chatIn var(--dur-slower) var(--ease-out); }
 }
@@ -352,7 +356,7 @@
   padding: 6px 0;
   overflow-y: auto;
 }
-.composer textarea::placeholder { color: var(--placeholder); }
+.composer textarea::placeholder { color: var(--fg-quiet); }
 .composer .send {
   appearance: none;
   border: 0;
